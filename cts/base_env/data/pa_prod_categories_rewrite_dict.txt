@@ -1,0 +1,3 @@
+0	cate_1	sub_cate_1	third_cate_1	category	opt_cate_1
+0	cate_1	sub_cate_1	third_cate_1	subCategory	opt_sub_cate_1
+0	cate_1	sub_cate_1	third_cate_1	thirdCategory	opt_third_cate_1

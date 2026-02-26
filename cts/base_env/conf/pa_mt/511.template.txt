@@ -1,0 +1,31 @@
+{
+ "reserved": {
+  "siteid": ${siteid},
+  "sjhAppid": ${sjhAppid}
+ },
+ "app_url": "${DOWNLOAD_IOS_APP_URL}",
+ "app_name": "${DOWNLOAD_APP_NAME}",
+ "title": "${title}",
+ "apk_name": "${DOWNLOAD_APK_NAME}",
+ "pictures": [
+  {
+   "image": "${imgUrl_1}"
+  }
+ ],
+ "brand": "${brand}",
+ "app_id": "${DOWNLOAD_APP_ID}",
+ "mt": 511,
+ "url_type": "${DOWNLOAD_URL_TYPE}",
+ "app_version": "${DOWNLOAD_APP_VERSION}",
+ "developer_name": "${DOWNLOAD_DEVELOPER_NAME}",
+ "has_permission": ${DOWNLOAD_HAS_PERMISSION},
+ "privacy_url": "${DOWNLOAD_PRIVACY_URL}",
+ "score": ${DOWNLOAD_APP_SCORE},
+ "doc_id": "${DOWNLOAD_DOC_ID}",
+ "user_portrait": "${userPortrait}",
+ "exposure_url": "${exposureUrl}",
+ "monitor_url": "${monitorUrl}",
+ "na_url": "${naUrl}",
+ "url": "${DOWNLOAD_IOS_APP_URL}",
+ "permission_hex":"${DOWNLOAD_PERMISSION_HEX}"
+}

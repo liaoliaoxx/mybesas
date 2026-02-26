@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message SessionUserIdToAdsIdDict {
+    required uint32 user_id = 1;
+    required uint32 ads_id = 2;
+    
+    option(xbuiltin.xkey) = "user_id";  
+};

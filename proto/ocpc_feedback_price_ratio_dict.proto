@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message OcpcFeedbackPriceRatioDict {
+    optional uint64 unit_id = 1;
+    optional float price_ratio = 2;
+    optional float bakup1 = 3;
+    optional float bakup2 = 4;
+    option(xbuiltin.xkey) = "unit_id";
+};

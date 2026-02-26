@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message UserTagBasedTradeEshowRatioDict {
+	required uint32 user_tag = 1;
+	required float ratio = 2;
+    option (xbuiltin.xkey) = "user_tag";
+};

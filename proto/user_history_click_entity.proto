@@ -1,0 +1,21 @@
+import "xbox_option.proto";
+package feed.feedas.user_history_click_entity;
+
+message EntityAdvAggItem {
+    optional bytes key                      = 1;
+    optional float shows                    = 2;
+    optional float click                    = 3;
+    optional float conv                     = 4;
+    optional uint32 show_time               = 5;
+    optional uint32 click_time              = 6;
+    optional uint32 show_on_click           = 7;
+};
+
+message EntityAdvAggInfo {
+    repeated EntityAdvAggItem entity_agg_180days    = 1;
+};
+
+message BesAdClickEntityList {
+    optional EntityAdvAggInfo bes_ad_click_entity_list = 1;
+    option (xbox.options).generate_xbox = true;
+};

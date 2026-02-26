@@ -1,0 +1,14 @@
+import "xbox_option.proto";
+package feed.feedas.pa_material;
+
+// feed DPA商品物料xbox
+message ShantouPaadrestNew {
+    repeated bytes key_name = 1;
+    repeated int32 value_index = 2 [packed = true];
+    repeated bytes values = 3;
+    optional bytes field_metas = 4;
+    optional bytes image_metas = 5;
+    optional int32 flag = 6 [default=1];
+    optional bytes huitu_videos = 7;
+    option (xbox.options).generate_xbox = true;
+}

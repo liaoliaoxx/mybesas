@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message FlowProbability {
+    optional string flow_name = 1;
+    optional uint32 hour = 2;
+    optional float probability = 3;
+    option (xbuiltin.xkey) = "flow_name,hour";
+};

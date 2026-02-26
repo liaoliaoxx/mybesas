@@ -1,0 +1,16 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message RtaExpInfo {
+    required bytes  token = 1[(yacl.key) = true];
+    optional uint32 exp_id = 2[default = 0];
+}
+
+message RtaExpInfoConf {
+
+    repeated RtaExpInfo feed_rta_exp = 1;
+    repeated RtaExpInfo bes_rta_exp = 2;
+
+    option (yacl.ovlexp_accelerate_array_depth) = 2;
+    option(yacl.yacl_conf_file) = true;
+};

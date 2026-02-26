@@ -1,0 +1,17 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message NovelLabelUser{
+    optional uint32 userid = 1;
+    option (xbuiltin.xkey) = "userid";
+};
+
+message NovelUserBlackList{
+    optional uint32 userid = 1;
+    option (xbuiltin.xkey) = "userid";
+};
+
+message VideoCdnUserList{
+    optional uint32 userid = 1;
+    option (xbuiltin.xkey) = "userid";
+}

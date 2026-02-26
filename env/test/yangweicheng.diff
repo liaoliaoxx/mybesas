@@ -1,0 +1,22 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+
+# switches.conf -d "DYNC_re_sort_lbs" // TODO: besproxy
+# switches.conf -d "DYNC_multi_rand_xinxin_nodiff" // TODO: besproxy
+# switches.conf -d "DYNC_user_dislike_brand_filter" // TODO: besproxy
+# switches.conf -d "DYNC_record_ori_mt_id" // TODO: besproxy
+# switches.conf -d "DYNC_asplog_record_intent_query" // TODO: besproxy
+# switches.conf -d "DYNC_ocpc_field_from_bs" // TODO: besproxy
+# switches.conf -d "DYNC_user_dislike_trade2_filter" // TODO: besproxy
+# switches.conf -d "DYNC_predict_bsq_add" // TODO: besproxy
+# switches.conf -d "DYNC_add_trade_id" // TODO: besproxy
+# switches.conf -d "DYNC_add_app_category" // TODO: besproxy
+# switches.conf -d "DYNC_ad_word_branch" // TODO: besproxy
+# switches.conf -d "DYNC_ee_field_from_bs" // TODO: besproxy
+
+[besas_conf_nodiff]
+
+
+[besas_data_diff]
+

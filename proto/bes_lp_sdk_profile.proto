@@ -1,0 +1,31 @@
+import "xbox_option.proto";
+package feed.feedas.bes_lp_sdktime_profile;
+message  BesLpSdkTimeProfile{
+    optional string cmatch_lptime_profile = 1;
+    optional string mt_id_lptime_profile = 2;
+    optional string rank_lptime_profile = 3;
+    optional string word_lptime_profile = 4;
+    optional string winfoid_lptime_profile = 5;
+    optional string userid_lptime_profile = 6;
+    optional string brand_lptime_profile = 7;
+    optional string company_lptime_profile = 8;
+    optional string trans_type_lptime_profile = 9;
+    optional string query_lptime_profile = 10;
+    optional string title_lptime_profile = 11;
+    optional string bidword_lptime_profile = 12;
+    optional string trade1_lptime_profile = 13;
+    optional string trade2_lptime_profile = 14;
+    optional string unitid_lptime_profile = 15;
+    optional string atid_lptime_profile = 16;
+    optional string wnettype_lptime_profile = 17;
+    optional string mining_type_lptime_profile = 18;
+    optional string feed_csid_lptime_profile = 19;
+    optional string video_id_lptime_profile = 20;
+    optional string program_adv_flag_lptime_profile = 21;
+    optional string feed_virtual_mt_ids_lptime_profile = 22;
+    optional string feed_ad_entity_tag_lptime_profile = 23;
+    optional string at_flag_lptime_profile = 24;
+    optional string adv_nst_info_lptime_profile = 25;
+
+    option (xbox.options).generate_xbox = true;
+};

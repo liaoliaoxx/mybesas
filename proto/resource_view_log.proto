@@ -1,0 +1,85 @@
+package baidu.feedas.resourceview;
+
+// 语言种类枚举，需要持续补充
+enum LanguageType {
+    ZN_CH = 0;   // 中文
+    THAI = 1;    // 泰文
+    // 以下补充标准列表
+}
+
+// 日志字符编码枚举
+enum CodeType {
+    CODE_TYPE_UNKNOWN = 0;   // 未知
+    UTF8 = 1;      // utf8，建议选用此编码打印
+    GBK = 2;       // gbk
+    GB18030 = 3;   // gb18030
+}
+
+message Common {
+
+//--------------------以下描述日志基础信息--------------------
+
+    // 日志所属产品线名称，此名称不会自动生成
+    optional string product_name = 1[default = "feed"];
+
+    // 日志名称，此名称不会自动生成
+    optional string module_name = 2[default = "feedas"];
+
+    // 标识用户request的唯一id。logid主要用处将处理逻辑能够串联起来。我们强烈建议one action one logid。如果上游传入logid，本地将不要再重复生成，而是将上游的logid设置本字段中。
+    required string logid = 3;
+
+    // 此日志中使用的语言，默认为中文，不需要每行都打印，修改default来实现设置。
+    optional LanguageType language = 4[default = ZN_CH];
+
+    // 日志的字符编码，默认为未知，不需要每行都打印，修改default来实现设置。
+    optional CodeType code_type = 5[default = UTF8];
+
+//--------------------以下描述日志时间信息--------------------
+
+    // 服务器端记录的日志时间戳，单位为毫秒，此字段必打
+    required int64 timestamp = 10;
+
+}
+
+// MetaData信息在提交pb配置后会自动补全minos所需信息
+// 用户请不要进行改动，系统会在提交后自动修改
+message MetaData {
+    optional uint32 log_module_id = 1 [default = 5813];
+    optional string log_name = 2 [default = "resource_view_info"];
+    optional string product_name = 3 [default = "feed"];
+}
+
+message XboxRecord {
+    optional string xbox_name = 1;
+    optional uint32 key_count = 2;
+}
+
+message PredictorRecord {
+    optional string q_name = 1;
+    optional uint32 adv_num = 2;
+}
+
+message ResourceViewInfo {
+    //----------------------------------------------------------------------------------------------------------------
+    //  以下字段用于描述系统级传输信息，用户不需要关心。默认保留。
+    //----------------------------------------------------------------------------------------------------------------
+
+    //  传输配置字段，默认需要保留
+    optional MetaData metadata                     = 25;
+    optional string   log_tag                      = 26;
+
+    // 统一公有字段
+    required Common common = 41;
+
+    //----------------------------------------------------------------------------------------------------------------
+    //  以上id小于128的字段为预留字段，不能添加。用户自有字段id从129开始。
+    //----------------------------------------------------------------------------------------------------------------
+    repeated uint32 cmatch = 129;
+    repeated string tu = 130; //tu
+    optional string eid = 131;
+    optional string platform = 132; // 平台
+    optional string isp = 133; // 机房
+    required uint64 cpu_time = 134; // cpu耗时
+    repeated XboxRecord xbox_records = 135; // 请求下游xbox
+    repeated PredictorRecord predictor_records = 136; // 请求下游观星
+}

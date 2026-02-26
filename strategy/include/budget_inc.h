@@ -1,0 +1,24 @@
+#ifndef APP_ECOM_FEED_FEEDAS_INCLUDE_FEEDAS_BUDGET_INC_H
+#define APP_ECOM_FEED_FEEDAS_INCLUDE_FEEDAS_BUDGET_INC_H
+
+#ifdef CHECK_FATAL_RETURN
+#undef CHECK_FATAL_RETURN
+#endif
+
+#ifdef CHECK_WARNING_RETURN
+#undef CHECK_WARNING_RETURN
+#endif
+
+#include "bcsvr_adv.h"
+#include "bcsvr_lib.h"
+
+#ifdef CHECK_FATAL_RETURN
+#undef CHECK_FATAL_RETURN
+#endif
+
+#ifdef CHECK_WARNING_RETURN
+#undef CHECK_WARNING_RETURN
+#endif
+
+#endif
+

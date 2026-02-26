@@ -1,0 +1,14 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_enable_acb_level_control:1"
+switches.conf -i "DYNC_mt_comp_tu_level_qcali_move:1"
+besas_dict.conf -i "[mt_comp_acb_level_dict]"
+besas_dict.conf -i "mt_comp_acb_level_dict.filename:./data/mt_comp_acb_level_dict.txt"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_acb_level_control:0"
+switches.conf -u "DYNC_mt_comp_tu_level_qcali_move:0"
+
+[besas_data_diff]
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/mt_comp_acb_level_dict.txt/mt_comp_acb_level_dict.txt.2|deploy_name=./data/mt_comp_acb_level_dict.txt|

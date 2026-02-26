@@ -1,0 +1,143 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message MarketlpWhiteList {
+    optional uint32 user_id = 1;
+
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message VideoFloatingLayerInfos {
+    optional uint64 idea_id = 1;
+    optional bytes floating_icon = 2;
+    optional bytes floating_title = 3;
+    optional bytes floating_subtitle = 4;
+    optional bytes floating_button = 5;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message VideoDownloadPreposeInfo {
+    optional uint64 idea_id = 1;
+    optional bytes download_url = 2;
+    optional bytes apk_name = 3;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message VideoMaxImageDict {
+    optional uint64 idea_id = 1;
+    optional bytes background_image = 2;
+    
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message VideoFloatMultiDict {
+    optional uint64 idea_id = 1;
+    optional bytes subtitle = 2;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message FloatingButtonMulti {
+    optional uint64 idea_id = 1;
+    optional bytes button = 2;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message VideoMaxSplitDict {
+    optional bytes ori_url = 1;
+    optional uint32 src_id = 2;
+    optional bytes new_url = 3;
+    optional uint32 duration = 4;
+    optional uint32 videoid = 5;
+
+    option(xbuiltin.xkey) = "ori_url, src_id";
+}
+
+message DownloadTemplateAndroidFloatingCard {
+    optional uint64 idea_id = 1;
+    optional bytes floating_popularity_count = 2;
+    optional double floating_score = 3;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message DownloadTemplateIOSFloatingCard {
+    optional uint64 idea_id = 1;
+    optional bytes floating_popularity_count = 2;
+    optional double floating_score = 3;
+    optional bytes floating_rank = 4;
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message RetailersTemplateFloatingCard {
+    optional uint64 idea_id = 1;
+    optional bytes goods_title = 2;
+    optional bytes goods_pictures = 3;
+    optional bytes goods_tags = 4;
+    optional bytes goods_price = 5;
+    optional bytes goods_origin_price = 6;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message CommonTemplateFloatingCard {
+    optional bytes idea_id = 1;
+    optional uint32 content_type = 2;
+    optional bytes floating_title = 3;
+    optional bytes floating_icon = 4;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message FloatingCardButtonText {
+    optional uint64 idea_id = 1;
+    optional bytes floating_button_text = 2;
+    
+    option(xbuiltin.xkey) = "idea_id";
+}
+message NewCommonTemplateFloatingCard {
+    optional bytes idea_id = 1;
+    optional uint32 content_type = 2;
+    optional bytes floating_title = 3;
+    optional bytes floating_icon = 4;
+    optional bytes floating_subtitle = 5;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message VideoButtonColorByFrame {
+    optional uint64 key = 1;
+    optional bytes button_color_list = 2;
+    option(xbuiltin.xkey) = "key";
+}
+
+message VideoButtonColorByIcon {
+    optional uint64 key = 1;
+    optional bytes button_color = 2;
+    option(xbuiltin.xkey) = "key";
+}
+
+message RetailersDict {
+    optional uint64 key = 1;
+    optional bytes url = 2;
+    option(xbuiltin.xkey) = "key";
+}
+
+message HorizontalVideoBottomPicDict {
+    optional uint64 key = 1;
+    optional bytes title = 2;
+    optional bytes subtitle = 3;
+    optional bytes pic_url = 4;
+    option(xbuiltin.xkey) = "key";
+}
+
+message TopviewTradeMapPoster {
+    optional uint32 trade1 = 1;
+    optional bytes image_url = 2;
+    option(xbuiltin.xkey) = "trade1";
+}
+

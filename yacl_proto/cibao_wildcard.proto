@@ -1,0 +1,8 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message CBWildcardConf {
+    optional bytes cibao_wildcard_list = 1; //叫兽词包通配符列表, 英文","作为分隔符, 如#{年龄},#{地域}
+    optional bytes aod_cibao_wildcard_list = 2; //aod词包通配符列表, 英文","作为分隔符, 如#{反向性别},#{工作地}
+    option(yacl.yacl_conf_file) = true;
+};

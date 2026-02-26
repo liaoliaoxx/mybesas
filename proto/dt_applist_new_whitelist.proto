@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message DtApplistWhitelist {
+    optional string app_name = 1;
+    option (xbuiltin.xkey) = "app_name";
+}
+

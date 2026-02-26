@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message CacheBlackList {
+    optional bytes tu = 1;
+    
+    option (xbuiltin.xkey) = "tu";
+
+};

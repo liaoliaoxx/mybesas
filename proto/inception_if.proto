@@ -1,0 +1,127 @@
+package inception_if;
+
+enum DataCenter {
+    DATACENTER_UNKNOWN = 1;
+    DATACENTER_DX = 2;
+    DATACENTER_YD = 3;
+    DATACENTER_HZ = 4;
+    DATACENTER_GZ = 5;
+    DATACENTER_NJ = 6;
+    DATACENTER_NMG = 7;
+};
+
+enum FlowType {
+    FLOW_TYPE_UNKNOWN = 1;
+    FLOW_TYPE_PC   = 2;
+    FLOW_TYPE_WISE = 3;
+};
+
+// xcube output schema for uflow
+message ResponseCvmSa {
+    required bytes uid  = 1; // userid or baiduid
+    required uint64 sid = 2; // searchid
+    // NOTE: current pv will be treated as prod flow
+    // (not experiment flow), if eid not exist
+    optional string eid = 3; // experiment tag
+    repeated CvmGradient gradients = 4;
+    optional uint64 time = 5;     //  用户点击时间
+    optional uint64 logagent_time = 6; //从logagent拿数据时间
+    optional FlowType flow_type = 7;
+    optional float spamq = 8;
+    optional DataCenter datacenter= 9;
+    optional Timelines timelines = 10;
+    optional DataCenter dest_datacenter = 11;
+};
+
+// timeline
+message Timelines {
+    optional uint32 stime = 1; // logagent time, second, walltime
+    // dstream time
+    optional uint32 dstream_leave_time = 2; // second, walltime
+
+    // xcube, walltime
+    optional uint32 xcube_reach_importer_time = 10; // seconds, walltime
+    optional uint32 xcube_leave_importer_time = 11; // seonds, walltime
+    optional uint32 xcube_leave_exporter_time = 12; // seonds, walltime
+    optional uint32 xcube_predictor_call_cost_ms = 13; // time cost, milliseonds
+    optional uint32 xcube_leave_distributor_time = 14; // seconds, walltime
+    optional uint32 xcube_leave_time = 15; // seconds, walltime
+    
+    // xcube, datatime 
+    optional uint32 xcbue_leave_process_time = 20; // second, datatime
+    optional uint32 xcbue_reach_importer_process_time = 21; // second, datatime
+    optional uint32 xcbue_leave_importer_process_time = 22; // second, datatime
+};
+
+message CvmGradient {
+    required string q_name = 1; // asq, ubmq, ...
+    repeated AdGradient adv_set = 2;
+};
+
+message AdGradient {
+    // rank id
+    required uint64 ad_id = 1;
+    repeated PackedGradient grad_set = 2;
+    // prediction q 
+    required sint32 pred = 3;
+    // log_key
+    optional string log_key= 4;
+};
+
+message PackedGradient {
+    required uint64 fea_key = 1;   
+    optional sint32 lr_grad_clked = 2;
+    optional sint32 lr_grad_unclked = 3;
+    repeated sint32 mf_grad_clked = 4;
+    repeated sint32 mf_grad_unclked = 5;
+};
+
+// ugate output schema for mixer(or predict)
+message ResponseCvmSession {
+    repeated uint64 sid_list = 1;
+    repeated float spamq_list = 2;
+    required CvmSessionData asq_cvm_session = 3;
+    required CvmSessionData ubm_cvm_session = 4;
+    repeated uint32 click_list = 5;
+    repeated uint32 show_num_list = 6;
+};
+
+message CvmSessionData {
+    repeated ConfirmedGradient fea_val = 1;
+};
+
+message ConfirmedGradient {
+    required uint64 fea_key = 1;
+    // 以下字段是经过浮点转定点压缩结果
+    optional sint64 show = 2;
+    optional sint64 click = 3;
+    optional sint32 lr_grad = 4; // click confirmed
+    repeated sint32 mf_grad = 5 [packed = true]; // click confirmed
+};
+
+// training predictor output schema for xcube
+message PredictorCvmGradient {
+    repeated UnpackedGradient grad_set = 1;
+};
+
+message UnpackedGradient {
+    required uint64 fea_key = 1;
+    optional float lr_grad_clked = 2;
+    optional float lr_grad_unclked =3;
+    repeated float mf_grad_clked = 4;
+    repeated float mf_grad_unclked = 5;
+};
+
+// for predictor/predictorproxy stub
+message CvmGradientStubResponse {
+    message CvmGradientInstance {
+        message CvmGradientQuality {
+            // optional gradients
+            optional PredictorCvmGradient gradients = 1;
+        };
+        // multi quality
+        repeated CvmGradientQuality qualities = 1;
+    };
+    // multi instance
+    repeated CvmGradientInstance instances = 1;
+};

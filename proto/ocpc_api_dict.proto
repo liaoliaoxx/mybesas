@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message OcpcApiDict {
+    required uint32 unit_id = 1;
+
+    option (xbuiltin.xkey) = "unit_id";
+};

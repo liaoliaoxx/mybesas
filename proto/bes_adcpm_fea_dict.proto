@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message BesAdcpmFeaDict {
+    required bytes fea_key_sign = 1;
+    required float fea_ratio = 2;
+    
+    option(xbuiltin.xkey) = "fea_key_sign";  
+};

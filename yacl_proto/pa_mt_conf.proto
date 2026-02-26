@@ -1,0 +1,32 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message PaMtConf {
+    message Item {
+        // 内部MTID
+        required uint64 mt_id                   = 1;
+        // mt对字段要求
+        required bytes requirement_dir          = 2;
+        required bytes requirement_fname        = 3;
+        // mt物料模板
+        required bytes template_dir             = 4;
+        required bytes template_fname           = 5;
+
+        // mt类型
+        required uint32 is_download_mt        = 6;
+        required uint32 is_slide_mt           = 7;
+        required uint32 is_1_n_mt             = 8;
+        optional uint32 is_video_mt           = 11;
+
+        // 映射到原生MT
+        required uint64 feedas_mt_id          = 9;
+
+        // 活动MT OR 商品MT
+        required uint32 is_product_mt         = 10;
+    }
+
+    repeated Item mt_items = 1;
+
+    option(yacl.yacl_conf_file) = true;
+}

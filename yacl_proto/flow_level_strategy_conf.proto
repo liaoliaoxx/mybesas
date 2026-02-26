@@ -1,0 +1,65 @@
+import "yacl-options.proto";
+import "bes_level_strategy_conf.proto";
+package feed.feedas;
+
+// from bes_level_strategy_conf.proto
+/*
+ *message ModuleTimeoutParams {
+ *   optional uint32 tu_uas_timeout = 1;
+ *   optional uint32 tu_usercenter_timeout = 2;
+ *   optional uint32 tu_upin_timeout = 3;
+ *   optional uint32 tu_kaiwu_timeout = 4;
+ *   optional uint32 tu_ums_timeout = 5;
+ *   optional uint32 tu_feedproxy_timeout = 7;
+ *   optional uint32 tu_adrest_timeout = 8;
+ *};
+ *message StrategyGroup {
+ *   optional uint32 gid = 1;
+ *  optional string srcid_list = 2;
+ *};
+ *message StrategyGidParams {
+ *   repeated StrategyGroup strategy_group = 1;
+ *};
+ */
+
+message IgnoreParams {
+    optional uint32 ignore_feedas_module = 1;
+    optional uint32 ignore_proxy_module = 2;
+    optional uint32 ignore_downstream = 3;
+    optional uint32 ignore_bs_trigger = 4;
+    optional uint32 kaiwu_client_id = 5;
+
+};
+
+message FlowLevelStrategyDescription {
+    required uint32 strategy_tag = 1[(yacl.key) = true]; // 用作标记
+    required bytes cond_flow_level = 2;
+    optional IgnoreParams ignore_params = 3;
+    optional ModuleTimeoutParams module_timeout_params = 4;
+    optional StrategyGidParams strategy_gid_params = 5;
+};
+
+message FlowLevelGroup {
+    optional uint32 key = 1;
+    optional uint32 flow_level = 2;
+};
+
+message FlowLevelConf {
+    repeated FlowLevelGroup flow_level_group = 1;
+};
+
+message FlowLevelStrategy {
+    required string name = 1[(yacl.key) = true];
+    required string srcids = 2;
+    required uint32 flow_level_tag = 3;
+    optional uint32 is_level_from_conf = 4; // yacl unsupport bool
+    optional FlowLevelConf flow_level_conf = 5;
+    repeated FlowLevelStrategyDescription flow_level_stra_desc = 6;
+};
+
+message FlowLevelStrategyConf {
+    required string flow_level_frame_srcids = 1;
+    repeated FlowLevelStrategy flow_level_stra = 2;
+    
+    option(yacl.yacl_conf_file) = true;
+}

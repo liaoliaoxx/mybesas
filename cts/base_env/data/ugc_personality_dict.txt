@@ -1,0 +1,1 @@
+123456	2	test_name	http://aod-image-material.bj.bcebos.com/image/private/avatar/trade/0.jpg

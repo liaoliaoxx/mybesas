@@ -1,0 +1,9 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+
+global_params.conf -u "aspreq_wildcards:{{DEVICE_ID}},{{DEVICE_ID_TYPE}},{{OS}},{{IP}},{{IPV6}},{{EXTERNAL_FLOW_TYPE}},{{IDFA}},{{IMEI_MD5}},{{CLIENT_IDFA}},{{ANDROID_ID}},{{ANDROID_ID_MD5}},{{SID}},{{UA}},{{PLACE_ID}},{{MEDIA_ID}},{{MAC_MD5}},{{MAC}},{{OAID_MD5}},{{OAID}},{{SIZE}},{{CAID}},{{AAID}},{{DEVICE_INFO}},{{RTA_EXP}},__OS__,__IP__,__IPV6__,__IDFA__,__IMEI__,__ANDROIDID__,__ANDROIDID1__,__MAC1__,__MAC__,__OAID_MD5__,__OAID__,__UA__,__SID__,__PLACE_ID__,__MEDIA_ID__,__EXTERNAL_FLOW_TYPE__,__CUID__,__CP_ID__,__CLIENT_IDFA__,__ANDROID_VER__,__APP_VER__,__BAIDU_ID__,__CHAN_ID__,__SIZE__,__CAID__,__AAID__,__DEVICE_INFO__,__RTA_EXP__,__BT__,__UT__,__MODEL__,{{MODEL}},__OS_TYPE__,{{OS_TYPE}},__OS_VERSION__,{{OS_VERSION}},{{HUAWEI_OAID_MD5}},{{HUAWEI_OAID}},__HUAWEI_OAID_MD5__,__HUAWEI_OAID__"
+
+[besas_conf_nodiff]
+
+global_params.conf -u "aspreq_wildcards:{{DEVICE_ID}},{{DEVICE_ID_TYPE}},{{OS}},{{IP}},{{IPV6}},{{EXTERNAL_FLOW_TYPE}},{{IDFA}},{{IMEI_MD5}},{{CLIENT_IDFA}},{{ANDROID_ID}},{{ANDROID_ID_MD5}},{{SID}},{{UA}},{{PLACE_ID}},{{MEDIA_ID}},{{MAC_MD5}},{{MAC}},{{OAID_MD5}},{{OAID}},{{SIZE}},{{CAID}},{{AAID}},{{DEVICE_INFO}},{{RTA_EXP}},__OS__,__IP__,__IPV6__,__IDFA__,__IMEI__,__ANDROIDID__,__ANDROIDID1__,__MAC1__,__MAC__,__OAID_MD5__,__OAID__,__UA__,__SID__,__PLACE_ID__,__MEDIA_ID__,__EXTERNAL_FLOW_TYPE__,__CUID__,__CP_ID__,__CLIENT_IDFA__,__ANDROID_VER__,__APP_VER__,__BAIDU_ID__,__CHAN_ID__,__SIZE__,__CAID__,__AAID__,__DEVICE_INFO__,__RTA_EXP__,__BT__,__UT__,__MODEL__,{{MODEL}},__OS_TYPE__,{{OS_TYPE}},__OS_VERSION__,{{OS_VERSION}}"

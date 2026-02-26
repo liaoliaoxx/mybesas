@@ -1,0 +1,37 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message ShowSrcExpConf {
+    required uint32 exper_id                    = 1[(yacl.key) = true];
+    optional int32 truncate_num                 = 2[default = 10];
+    optional float simulation_sample_ratio      = 3[default = 0.05];
+    repeated uint32 show_mt                     = 4;
+    optional bytes  newstyle_show_mt_list       = 5; // 该数据源所支持的新样式mt列表, 英文","作为分隔符, 如3,4
+    repeated uint32 filter_bid_type             = 6; // 该数据源不支持的bid_type
+    optional bytes cpm_adv_version_control      = 7; // 需要对cpm竞价广告进行控制的app_version，取前两位，如8.6.10 8.6.0.10取8.6
+    optional uint32 is_simu_sample_by_sess      = 8[default = 0]; // 是否通过上游控制按照session sample simulation日志;
+    optional float funnel_sample_ratio          = 9[default = 0.03];
+};
+
+message ShowSrcExpDesc {
+    required uint32 src_id                      = 1[(yacl.key) = true];
+    required uint32 select_exper                = 2[default = 0];
+    repeated ShowSrcExpConf exper               = 3;
+    optional string pic_transfer_unsupport_mt   = 4;
+    optional bytes program_mt_blacklist         = 5[default = ""];
+    optional uint32 is_need_video_length_filter = 6[default = 0];//是否需要进行时常过滤
+    optional uint32 max_ad_duration             = 7[default = 60];//视频广告最大时长限制
+    optional uint32 min_user_video_length       = 8[default = 15];//需要请求视频广告的最小用户视频时长
+    optional uint32 video_split_limit_duration  = 9[default = 15];//视频拆链分界时长
+    optional uint32 video_split_max_duration    = 10[default = 999];//视频拆链最大时长
+    optional float auto_diagnose_sample_ratio   = 11[default = 0.0];
+    optional string baidulite_mt_blacklist      = 12[default = ""];
+    optional uint32 paw_reason_cpc_filt_ratio              = 13[default = 100];//cpc广告出cpc_filt_ratio的泡泡
+    optional string paw_reason_trans_type_white            = 15[default = ""];//根据trans_type出泡泡
+};
+
+message ShowControlExpConf {
+    repeated ShowSrcExpDesc show_src_exp_conf = 1;
+    option(yacl.ovlexp_accelerate_array_depth) = 3; 
+    option(yacl.yacl_conf_file) = true;
+};

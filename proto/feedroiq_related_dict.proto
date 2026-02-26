@@ -1,0 +1,11 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message SjhGoodinfoIdeaDict {
+    optional uint64 ideaid = 1;
+    optional string spu_id = 2;
+    optional string spu_price = 3;
+    optional string spu_product_name = 4;
+    option(xbuiltin.xkey) = "ideaid";
+};

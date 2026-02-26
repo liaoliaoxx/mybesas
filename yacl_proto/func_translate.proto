@@ -1,0 +1,12 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+message FuncIndexName {
+    optional string name = 1;
+    optional int32 id = 2;
+};
+
+message FuncTranslateConf {
+    repeated FuncIndexName translate_infos = 1;
+    option(yacl.yacl_conf_file) = true;
+}

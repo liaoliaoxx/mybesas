@@ -1,0 +1,28 @@
+package feed.feedas.store;
+
+message StoreInfo { 
+    required uint64 store_id = 1;   // 门店id，作为主键id 
+    required bytes store_name = 2;  // 门店名字 
+    required bytes store_address = 3; // 门店地址 
+    required bytes prov_name = 4;  // 门店所属省份 
+    required bytes city_name = 5;  // 门店所属城市 
+    required bytes district_name = 6;  // 门店所属区县 
+    repeated bytes biz_rgn_names = 7;  // 门店所属商圈 
+    repeated bytes phone_numbers = 8;  // 门店电话 
+    required bytes mk_longitude = 9;  // 门店经度
+    required bytes mk_latitude = 10;  // 门店纬度
+    required bytes biz_rgns = 11;  // 门店所属商圈id
+    required uint64 province_id = 12;  // 门店所属省id
+    required uint64 city_id = 13;      // 门店所属市id
+    // 门店落地页地址 
+    message Page { 
+        required uint64 page_id = 1;  // 业务端page自增id 
+        optional bytes url = 2;      // h5 url 
+        optional bytes mini_program = 3;  // 小程序url 
+        optional bytes clue_url = 4; // 咨询组件url
+    };
+    repeated Page pages = 100; 
+
+    // 咨询组件
+    optional bytes clue_url = 200; // （需迁移至page层级）
+};

@@ -1,0 +1,9 @@
+import "um.proto";
+package rec.uudm;
+
+option cc_generic_services = true;
+
+
+service UserModelRpcService {
+    rpc get_feature(FeatureRequest) returns (FeatureResponse);
+};

@@ -1,0 +1,8 @@
+import "xbox_option.proto";
+package feed.feedas.feed_bes_assistq_xbox;
+
+message BesBsAssistq {
+    repeated uint32 assistq = 1;
+
+    option (xbox.options).generate_xbox = true;
+};

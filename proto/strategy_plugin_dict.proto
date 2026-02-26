@@ -1,0 +1,2137 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message UserTrade {
+    optional uint32 user_id = 1;
+    optional uint32 trade1 = 2;
+    optional uint32 trade2 = 3;
+    repeated uint32 trade3 = 4;
+    option (xbuiltin.xkey) = "user_id";
+};
+
+message TransferStyle {
+    required uint32 baidulite = 1;
+    required uint32 os_type = 2;
+    required string sdk_version = 3;
+    required uint32 cmatch = 4;
+    required uint32 mt_id = 5;
+    required uint32 style = 6;
+
+    option (xbuiltin.xkey) = "baidulite, os_type, sdk_version, cmatch, mt_id";
+};
+
+message BesPicImageTypeDict {
+    optional bytes pic_width = 2;
+    optional bytes pic_height = 3;
+    repeated uint32 image_type_list = 4;
+    option (xbuiltin.xkey) = "pic_width, pic_height";
+}
+
+message BesTuImageTypeDict {
+    optional bytes tu = 1;
+    optional bytes pic_width = 2;
+    optional bytes pic_height = 3;
+    repeated uint32 image_type_list = 4;
+    option (xbuiltin.xkey) = "tu, pic_width, pic_height";
+}
+
+message RoiQThrd {
+    required uint32 version = 1;
+    required uint32 dim = 2;
+    required uint64 id  = 3;
+    required uint64 roiq_thrd = 4;
+    option (xbuiltin.xkey) = "version, dim, id";
+}
+
+message AvgConvqDict {
+    required uint32 version = 1;
+    required uint32 dim = 2;
+    required uint64 id  = 3;
+    required uint32 model_type =4; 
+    required uint64 avg_convq = 5;
+    option (xbuiltin.xkey) = "version, dim, id, model_type";
+};
+
+message ConsumeHourRatio {
+    required uint32 hour = 1;
+    required double ratio = 2;
+    option (xbuiltin.xkey) = "hour";
+};
+
+message ConsumeHourRatioMdict {
+    required uint32 hour = 1;
+    required double ratio = 2;
+    option (xbuiltin.xkey) = "hour";
+};
+
+message ConstSpeedWhiteDict {
+    optional uint64 plan_id = 1;
+    option (xbuiltin.xkey) = "plan_id";
+};
+
+message PvWinRatioModel {
+    required string attr_text = 1;
+    required double weight = 2[default = 0.0];
+    option (xbuiltin.xkey) = "attr_text";
+};
+
+message BaiJiaHaoBlackList {
+    optional string nid = 1[default=""];
+    optional uint64 unit_id = 2[default=0];
+    option (xbuiltin.xkey) = "nid, unit_id";
+}
+
+message OcpcTransTypeDict {
+    required uint64 unit_id = 1;
+    required uint32 trans_type = 2;
+    required uint32 ocpc_bid = 3;
+    required float obid_ratio = 4;
+    required uint32 max_roiq = 5;
+
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message CpcToOcpcDict {
+    required uint64 key = 1;
+    required uint32 trans_type = 2;
+    required uint32 ocpc_bid = 3;
+
+    option (xbuiltin.xkey) = "key";
+};
+
+message ProgTransBlackList{
+    required uint64 blacklist_id = 1;
+    required uint32 id_type = 3;
+    option (xbuiltin.xkey) = "blacklist_id, id_type";
+}
+
+message InstalledAppFilter {
+    required string id_type = 1; 
+    required uint32 id_value = 2;
+    option (xbuiltin.xkey) = "id_type, id_value";
+};
+
+message PlanConsumeHistoryDict {
+    required uint64 plan_id = 1;
+    required uint64 consume = 2;
+    required uint32 t = 3;
+
+    option (xbuiltin.xkey) = "plan_id";
+}
+
+
+message FeedPic3Pic1IdeaImageDict {
+    optional uint64 idea_id = 1;
+    optional bytes images = 2;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message Pic3tobigIdeaidImgSrcDict {
+    optional uint64 ideaid = 1;
+    optional uint32 image_type = 2;
+    optional bytes images = 3;
+
+    option(xbuiltin.xkey) = "ideaid, image_type";
+};
+
+message FeedPic3Pic1BlackList {
+    optional uint64 idea_id = 1;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message FeedPic3Pic1WhiteList {
+    optional uint32 user_id = 1;
+
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message BcpAuthUserid {
+    optional uint32 user_id = 1;
+
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message FeedPic3Pic1PeituList {
+    optional uint64 idea_id = 1;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message AutoAddNewstyleDict {
+    optional uint64 idea_id = 1;
+    optional uint32 newstyle_mt_id = 2;
+    optional uint64 json_id = 3;
+    optional string newstyle_json = 4;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message FormPreposeInfo{
+    optional uint64 url_sign = 1;
+    optional uint32 newstyle_mt_id = 2;
+    optional uint64 json_id = 3;
+    optional string newstyle_json = 4;
+    optional string comment = 5;
+    optional uint32 add_param_to_lp_url = 6;
+
+    option(xbuiltin.xkey) = "url_sign";
+};
+
+message MultiSrcBudgetDict {
+    required uint32 budget_id = 1;
+    required uint64 plan_id = 2;
+    required double ratio = 3;
+
+    option (xbuiltin.xkey) = "budget_id, plan_id"; 
+};
+
+message MultiSrcChargeDict {
+    required uint32 budget_id = 1;
+    required uint64 plan_id = 2;
+    required double ratio = 3;
+
+    option (xbuiltin.xkey) = "budget_id, plan_id"; 
+};
+
+message BesMultiSrcBudgetDict {
+    required uint32 budget_id = 1;
+    required uint64 plan_id = 2;
+    required double ratio = 3;
+
+    option (xbuiltin.xkey) = "budget_id, plan_id"; 
+};
+
+message BesMultiSrcChargeDict {
+    required uint32 budget_id = 1;
+    required uint64 plan_id = 2;
+    required double ratio = 3;
+
+    option (xbuiltin.xkey) = "budget_id, plan_id"; 
+};
+
+message TaxDeductionDict {
+    required uint32  user_id          = 1;
+    optional uint32  tax_total        = 2[default = 0];
+    optional bytes   tax_detail_json  = 3[default = ""];
+
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message ChannelTradeBlackList {
+    required string channel_id          = 1;
+    required uint32 trade1            = 2;
+
+    option(xbuiltin.xkey) = "channel_id, trade1";
+}
+
+message ChannelTradeWhiteList {
+    required string channel_id          = 1;
+    required uint32 trade1            = 2;
+
+    option(xbuiltin.xkey) = "channel_id, trade1";
+}
+
+message UserEntityDict {
+    required uint64 user_id = 1;
+    required uint32 entity_id = 2;
+
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message SrcEntityBlackList {
+    required int32 src_id = 1;
+    required uint32 entity_id = 2;
+
+    option (xbuiltin.xkey) = "src_id, entity_id";
+};
+
+message SuspectPunishRatioDict {
+    required uint32 suspect_level = 1;
+    required float show_prob = 2;
+
+    option (xbuiltin.xkey) = "suspect_level";
+};
+
+message FeedsUserTradeDict {
+    optional uint32 user_id = 1;
+    optional uint32 trade_id = 2;
+    optional double trade_sub_id = 3;
+    
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message AdvCtrqDecay {
+    required string key_attr = 1;
+    required string content = 2[default = ""];
+    option (xbuiltin.xkey) = "key_attr";
+}
+
+message Pic3to1OptSelectDict {
+    required uint64 idea_id = 1;
+    required uint32 select_idx = 2[default = 0];
+    option (xbuiltin.xkey) = "idea_id";
+}
+
+message Pic3to1ThompsonSelectDict {
+    required uint64 idea_id = 1;
+    required uint32 img_idx = 2[default = 0];
+    required uint64 eshow = 3[default = 0];
+    required uint64 click = 4[default = 0];
+    option (xbuiltin.xkey) = "idea_id, img_idx";
+}
+
+message Pic3toBigDict {
+    required uint64 idea_id = 1;
+    required bytes pic1 = 2[default = ""];
+    required bytes pic2 = 3[default = ""];
+    required bytes pic3 = 4[default = ""];
+    required bytes big_pic = 5[default = ""];
+    option (xbuiltin.xkey) = "idea_id";
+}
+
+message PostRoiQ {
+    required uint32 version = 1;
+    required uint32 dim = 2;
+    required uint32 id  = 3;
+    required uint64 post_roiq = 4;
+    option (xbuiltin.xkey) = "version, dim, id";
+};
+
+message OcpcFeedbackSmallFlowDict {
+    required uint64 unit_id = 1;
+    required uint32 trans_type = 2;
+    required uint32 ocpc_bid = 3;
+    required float reach_adjust_coe = 4;
+    required float price_adjust_coe = 5;
+
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message OcpcManualBidratioDict {
+    required uint32 id_dim = 1;
+    required uint64 id_value = 2;
+    required float bidratio = 3;
+    option (xbuiltin.xkey) = "id_dim, id_value";
+};
+
+message OcpcFeedbackFullFlowDict {
+    required uint64 unit_id = 1;
+    required uint32 trans_type = 2;
+    required uint32 ocpc_bid = 3;
+    required float reach_adjust_coe = 4;
+    required float price_adjust_coe = 5;
+
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message OcpcFeedbackSmallFlowDictByCmatchDict {
+    required uint64 unit_id = 1;
+    required uint32 src_id_level = 2;
+    required uint32 trans_type = 3;
+    required uint32 ocpc_bid = 4;
+    required float reach_adjust_coe = 5;
+    required float price_adjust_coe = 6;
+ 
+    option (xbuiltin.xkey) = "unit_id, src_id_level";
+};
+
+
+message OcpcFeedbackCmatchLevelDict {
+    required uint32 src_id = 1;
+    required uint32 level = 2;
+
+    option (xbuiltin.xkey) = "src_id";
+};
+
+message OcpxFeedbackByCmatchDict {
+    required uint64 unit_id = 1;
+    required uint32 src_id_level = 2;
+    required uint32 pricing_type = 3;
+    required uint32 trans_type = 4;
+    required uint32 ocpc_bid = 5;
+    required float reach_adjust_coe = 6;
+    required float price_adjust_coe = 7;
+ 
+    option (xbuiltin.xkey) = "unit_id, src_id_level, pricing_type";
+}
+
+message OcpxFeedbackCmatchLevelDict {
+    required uint32 src_id = 1;
+    required uint32 level = 2;
+    
+    option (xbuiltin.xkey) = "src_id";
+}
+
+message SelectedOcpxUnitFeedback {
+    required uint64 unit_id = 1;
+    required uint32 src_id_level = 2;
+    required uint32 pricing_type = 3;
+    required uint32 trans_type = 4;
+    required uint32 ocpc_bid = 5;
+    required float reach_adjust_coe = 6;
+    required float price_adjust_coe = 7;
+ 
+    option (xbuiltin.xkey) = "unit_id, src_id_level, pricing_type";
+}
+
+message GameSupportRatioCmatchLevelDict {
+    required uint32 src_id = 1;
+    required uint32 level = 2;
+
+    option (xbuiltin.xkey) = "src_id";
+};
+
+message FtrlModel {
+    required uint64 attr_sign = 1;
+    required double weight = 2[default = 0.0];
+    option (xbuiltin.xkey) = "attr_sign";
+};
+
+message IdeaidAdvqDict {
+    required uint64 ideaid = 1;
+    required string criteria_score = 2[default = ""];
+    
+    option (xbuiltin.xkey) = "ideaid";
+};
+
+message VideoMtPosterExtDict {
+    required uint64 ideaid = 1;
+    required string poster_ext = 2; // 横图url
+    required uint64 csid_ext = 3; // 横图csid 
+    required uint64 csid = 4; // 竖图csid
+    option (xbuiltin.xkey) = "ideaid"; 
+}
+
+message V2hPlayerHeightClipRatioDict {
+    required uint64 videoid = 1;
+    required double player_height_clipping_ratio = 2;
+    option (xbuiltin.xkey) = "videoid";
+}
+
+message V2hAutoPicBlacklist {
+    optional uint64 idea_id = 1;
+    optional uint64 program_title_id = 2;
+    optional uint64 csid = 3;
+
+    option (xbuiltin.xkey) = "idea_id, program_title_id, csid";
+}
+
+message OcpcTransidDict {
+    required uint64 unit_id = 1;
+    required uint32 trans_id = 2;
+
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message LpTitleKeywordDict {
+    required uint64 idea_id = 1;
+    optional string lp_title = 2[default = ""];
+    optional string lp_keyword1 = 3[default = ""];
+    optional string lp_keyword2 = 4[default = ""];
+    option (xbuiltin.xkey) = "idea_id";
+};
+
+message UnitidAttentionDict {
+    required uint64 unit_id = 1;
+    optional string unitid_query_profile = 2[default = ""];
+    optional string unitid_secondary_category = 3[default = ""];
+    optional string unitid_attention_video = 4[default = ""];
+    optional string unitid_video_sub_category = 5[default = ""];
+    optional string unitid_short_attentions = 6[default = ""];
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message ReviseOcpmPriceScvr {
+    optional uint32 src_id = 1;
+    optional uint64 scvr_seg = 2;
+    optional float price_revise_ratio = 3;
+    option(xbuiltin.xkey) = "src_id, scvr_seg";
+}
+
+message DownloadLpDict {
+    required uint64 idea_id = 1;
+    optional string slot1 = 2[default = ""];
+    optional string slot2 = 3[default = ""];
+    optional string slot3 = 4[default = ""];
+    optional string slot4 = 5[default = ""];
+    optional string slot5 = 6[default = ""];
+    optional string slot6 = 7[default = ""];
+    optional string slot7 = 8[default = ""];
+    optional string slot8 = 9[default = ""];
+    optional string slot9 = 10[default = ""];
+    optional string slot10 = 11[default = ""];
+    optional string slot11 = 12[default = ""];
+    optional string slot12 = 13[default = ""];
+    optional string slot13 = 14[default = ""];
+    optional string slot14 = 15[default = ""];
+    optional string slot15 = 16[default = ""];
+    option (xbuiltin.xkey) = "idea_id";
+};
+
+message ProgrammaticCreativeSelectMtDict {
+    optional uint64 idea_id = 1;
+    optional uint64 unit_id = 2;
+    repeated bytes pic_title = 3;
+    option (xbuiltin.xkey) = "idea_id, unit_id";
+};
+
+message PicTitleDict {
+    optional string pic_title = 1;
+    optional bytes title = 2;
+    optional uint32 mt_id = 3;
+    repeated bytes pic = 4;
+    option (xbuiltin.xkey) = "pic_title";
+};
+
+message BigPicDict {
+    optional string key = 1;
+    optional bytes pic = 2;
+    option (xbuiltin.xkey) = "key";
+};
+
+message BigPicOptDict {
+    optional uint64 idea_id = 1;
+    repeated bytes keys = 2;
+    option (xbuiltin.xkey) = "idea_id";
+};
+
+message FeedNewUserAdvWhiteList {
+    optional uint64 idea_id = 1;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message OcpcToOcpmDict {
+    optional uint64 unit_id = 1;
+    option(xbuiltin.xkey) = "unit_id";
+};
+
+message SubtitleProcessDict {
+    optional uint64 plan_id = 1;
+    optional string additional_info = 2;
+
+    option(xbuiltin.xkey) = "plan_id";
+};
+
+message QueryRelateDict {
+    optional uint64 key = 1;
+    repeated string word = 2;
+
+    option(xbuiltin.xkey) = "key";
+};
+
+message AfterReadDisplayWindowDict {
+    optional uint64 idea_id = 1;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message CommentMingshiDict {
+    optional uint64 idea_id = 1;
+    optional uint32 comment_flag = 2;
+    optional string additional_info = 3;
+
+    option(xbuiltin.xkey) = "idea_id, comment_flag";
+};
+
+message CpmUnitidTypeDict {
+    optional uint64 unit_id = 1;
+    optional uint32 cpm_unitid_type = 2;
+    option(xbuiltin.xkey) = "unit_id";
+};
+
+message BesSmartBidDict {
+    required uint32 cmatch = 1;
+    optional string app_sid = 2[default = ""];
+    optional string tu = 3[default = ""];
+    optional float bid_ratio = 4[default = 1.0];
+    option(xbuiltin.xkey) = "cmatch, app_sid, tu";
+};
+
+message BesCtrThrDict {
+    required uint32 cmatch = 1;
+    optional string app_sid = 2[default = ""];
+    optional string tu = 3[default = ""];
+    optional uint32 match_type = 4;
+    optional double ctr_thr = 5[default = 0];
+    option(xbuiltin.xkey) = "cmatch, app_sid, tu, match_type";
+};
+
+message BesCpmThrDict {
+    required uint32 cmatch = 1;
+    optional string app_sid = 2[default = ""];
+    optional string tu = 3[default = ""];
+    optional uint32 match_type = 4;
+    optional double cpm_thr = 5[default = 0];
+    option(xbuiltin.xkey) = "cmatch, app_sid, tu, match_type";
+};
+
+message BesCvrThrDict {
+    required uint32 cmatch = 1;
+    optional string app_sid = 2[default = "0"];
+    optional string tu = 3[default = "0"];
+    optional uint32 cvr_thr = 4[default = 1000];
+    option(xbuiltin.xkey) = "cmatch, app_sid, tu";
+};
+
+message BesDeviceFilterDict {
+    required uint32 user_id = 1[default = 0];
+    required uint32 bes_device_type = 2[default = 0];
+    optional uint32 is_valid = 3[default = 0];
+    option(xbuiltin.xkey) = "user_id, bes_device_type";
+};
+
+message DownloadMtDict {
+    optional uint64 idea_id = 1;
+    optional uint32 os_type = 2;
+    optional uint32 newstyle_mt_id = 3;
+    optional uint64 json_id = 4;
+    optional string newstyle_json = 5;
+
+    option(xbuiltin.xkey) = "idea_id, os_type";
+};
+
+message Pic3SelectOrderDict {
+    optional uint64 idea_id = 1;
+    optional uint32 convergence = 2;
+    optional uint32 best_idx_fix_value = 3;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message Pic3SelectOrderUrlDict {
+    optional uint64 url1_sign = 1;
+    optional uint64 url2_sign = 2;
+    optional uint64 url3_sign = 3;
+    optional uint32 convergence = 4;
+    optional uint32 best_idx_fix_value = 5;
+
+    option(xbuiltin.xkey) = "url1_sign, url2_sign, url3_sign";
+};
+
+message WifiMtTradeAdjustCtrq {
+    optional int32 nettype = 1;
+    optional int32 mt_id = 2;
+    optional int32 trade_id = 3;
+    optional float ctrq_correct_ratio = 4;
+
+    option (xbuiltin.xkey) = "nettype, mt_id, trade_id";
+};
+
+message RLUeLoss {
+    optional uint64 state = 1;
+    optional double wctr = 2;
+    optional double wclkq = 3;
+    option (xbuiltin.xkey) = "state";
+};
+
+message AndersenStyleTransferDict {
+    optional uint64 idea_id = 1;
+    optional uint32 andersen_mtid = 2;
+
+    option (xbuiltin.xkey) = "idea_id";
+};
+
+
+message MultiSrcChargeMingshiYouxuan {
+    required uint32 budget_id = 1;
+    required uint32 user_id = 2;
+    required double ratio = 3;
+    option (xbuiltin.xkey) = "budget_id, user_id"; 
+};
+
+message MingshiYouxuanUser {
+    optional uint32 user_id = 1;
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message ReviseOcpmPriceUnitid {
+    optional uint32 src_id = 1;
+    optional uint64 unit_id = 2;
+    optional float price_revise_ratio = 3;
+    option(xbuiltin.xkey) = "src_id, unit_id";
+}
+
+message AppsidTuTagDict {
+    optional string app_sid = 1;
+    optional string tu = 2;
+    optional string tag = 3;
+    option(xbuiltin.xkey) = "app_sid, tu";
+};
+
+message LinkDownloadInfo {
+    optional uint64 idea_id = 1;
+    optional bytes apk_name = 2;
+    optional bytes app_url = 3;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message BesMtTransformTuBlackDict {
+    optional uint32 cmatch = 1;
+    optional string tu = 2;
+    repeated uint32 black_type = 3;
+    option(xbuiltin.xkey) = "cmatch, tu";
+};
+
+message MultiSrcTagChargeControl {
+    optional uint32 budget_id = 1;
+    optional uint64 plan_id = 2;
+    optional string tag = 3;
+    optional double ratio = 4;
+    option (xbuiltin.xkey) = "budget_id, plan_id, tag";
+};
+
+message PaProductCategoryDict {
+    optional uint64 product_id = 1;
+    optional string pa_cate1 = 2;
+    optional string pa_cate2 = 3;
+    optional string pa_cate3 = 4;
+
+    option (xbuiltin.xkey) = "product_id";
+};
+
+message CategorySimFilterWhitelist {
+    optional string video_cate = 1;
+    repeated string pa_cates = 2;
+    repeated uint32 tradeids = 3;
+
+    option (xbuiltin.xkey) = "video_cate";
+};
+
+message BrandSimFilterWhitelist {
+    optional string brand = 1;
+
+    option (xbuiltin.xkey) = "brand";
+};
+
+message MiniProgAppid {
+    optional bytes app_key  = 1;
+    optional uint32 app_id  = 2;
+
+    option (xbuiltin.xkey) = "app_key";
+};
+
+message PaWhiteEntityDict {
+    optional string entity = 1;
+    option(xbuiltin.xkey) = "entity";
+};
+
+message OcpcToOcpmMulSrcDict {
+    optional uint32 src_id = 1;
+    optional uint64 unit_id = 2;
+    option(xbuiltin.xkey) = "src_id, unit_id";
+};
+
+message UseridCategoryDict {
+    optional uint32 user_id = 1;
+    optional uint32 category = 2;
+    option(xbuiltin.xkey) = "user_id";
+}
+
+message Pic_Transfer_BlackList{
+    optional uint64 idea_id = 1;
+    
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message AdjustAdCpmOrBidDict{
+    required uint32 cmatch = 1[default = 0];
+    required uint32 user_id = 2[default = 0];
+    optional float ad_cpm_ratio = 3[default = 1.0];
+    optional float bid_ratio = 4[default = 1.0];
+
+    option(xbuiltin.xkey) = "cmatch, user_id";
+}
+
+message AdaptPictureImageTypeDict {
+    optional uint32 cmatch = 1[default=0];
+    optional string adapt_pic_width = 2[default=""];
+    optional string adapt_pic_height = 3[default=""];
+    optional uint32 image_type = 4;
+
+    option(xbuiltin.xkey) = "cmatch, adapt_pic_width, adapt_pic_height";
+};
+
+message AndersenSelfimgEditDict {
+    optional uint64 ideaid     = 1;
+    optional bytes ori_csid    = 2;
+    optional bytes change_imgs = 3;
+    option (xbuiltin.xkey)     = "ideaid";
+};
+
+message LightFrameworkCombInfo {
+    optional uint64 title_sign = 1[default=0];
+    optional string csid = 2[default=""];
+    optional uint64 video_sign = 3[default=0];
+    optional uint32 mt_id = 4[default=0];
+    optional uint64 eshow = 5[default=0];
+    optional uint64 clk = 6[default=0];
+    optional float cvr = 7[default=0.0];
+};
+
+message ProgLightFrameworkCombDict{
+    optional uint64 ideaid = 1[default=0];
+    optional uint32 prog_flow_level = 2[default=0];
+    repeated LightFrameworkCombInfo prog_light_framework_comb_info = 3;
+    option(xbuiltin.xkey) = "ideaid, prog_flow_level"; 
+};
+
+message ProgLightFlowLevelDict {
+    optional uint32 src_id = 1;
+    optional string tu = 2;
+    optional uint32 prog_flow_level = 3;
+    option(xbuiltin.xkey) = "src_id, tu";
+};
+
+message HuichuanGameQueryInfo {
+    optional string query = 1[default=""];
+    optional uint64 sign = 2[default=0];
+    optional uint32 type = 3[default=0];
+};
+
+message HuichuanGameVerticalInfoDict {
+    optional uint64 sign = 1[default=0];
+    repeated HuichuanGameQueryInfo huichuan_game_query_info = 2;
+
+    option (xbuiltin.xkey)  = "sign";
+};
+
+message EncourageVideoVerticalInfoDict {
+    optional string appsid = 1[default=""];
+    repeated HuichuanGameQueryInfo huichuan_game_query_info = 2;
+
+    option (xbuiltin.xkey)  = "appsid";
+};
+
+message AdvancdeStyleInfo{
+    optional uint64 idea_id   = 1;
+    optional uint32 mt_id     = 2;
+    optional bytes style_json = 3;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message ProtectAdCpmByMincpm {
+    optional string app_sid = 1;
+    optional string tu = 2;
+    optional uint64 mincpm = 3;
+    option(xbuiltin.xkey) = "app_sid, tu";
+};
+
+message IntentkeywordRoiqFilter {
+    optional uint64 unit_id = 1;
+    optional uint32 intent_level = 2;
+    optional uint32 roiq_thr = 3;
+    option (xbuiltin.xkey) = "unit_id, intent_level";
+}
+
+message ProgramMtDict {
+    optional uint64 unit_id = 1;
+    repeated bytes material = 2;
+    option (xbuiltin.xkey) = "unit_id";
+}
+
+message ProgStageEleCombDict {
+    required bytes sign = 1;
+    required uint32 key = 2;
+    required uint32 stage = 3[default = 1];
+    option (xbuiltin.xkey) = "sign, key";
+}
+
+message PicSign {
+    optional bytes csid = 1;
+}
+
+message Material {
+    optional uint64 ideaid = 1[default = 0];
+    optional bytes title_sign = 2;
+    repeated PicSign csids = 3;
+    optional uint32 mtid = 4[default = 0];
+    optional uint32 eshow = 5[default = 0];
+    optional uint32 click = 6[default = 0];
+}
+
+message ProgramMtNewDict {
+    optional uint64 unit_id = 1;
+    repeated Material material = 2;
+    option (xbuiltin.xkey) = "unit_id";
+}
+message Pic3OrderWhtlist {
+    required uint32 id = 1;
+    option (xbuiltin.xkey) = "id";
+}
+
+message CityLevelMap {
+    optional int32 pid = 1;
+    optional int32 cid = 2;
+    required bytes name = 3;
+    optional int32 level = 4;
+
+    option (xbuiltin.xkey) = "pid,cid";
+};
+
+
+message AidTradeSrcMtRatioDict{
+    required uint64 trade_id = 1;
+    required uint32 src_id = 2;
+    required uint32 ori_mt_id = 3;
+    required uint32 mt_id = 4;
+    required float aid_cpm_w = 5[default = 1.0];
+    required uint32 aid_cpm_b = 6[default = 0];
+    option (xbuiltin.xkey) = "trade_id, src_id, ori_mt_id, mt_id";
+}
+message VideoQualityScoreDict{
+    required uint64 videoid = 1;
+    required int32 score = 2[default = -1];
+    option (xbuiltin.xkey) = "videoid";
+}
+
+message VideoQualityScoreRatioDict{
+    required int32 video_quality_score = 1;
+    required uint32 trade_id = 2;
+    required float ratio = 3[default = 1.0];
+    required float mincpm_deta_w = 4[default = 0.0];
+    required float min_video_quality_score_w = 5[default = 1.0];
+    option (xbuiltin.xkey) = "video_quality_score, trade_id";
+}
+
+message UCDict {
+    required string refresh_state = 1;
+    required string session_refresh_num = 2;
+    required uint32 pid = 3;
+    required uint32 cid = 4;
+    required uint32 rank = 5;
+    optional float user_nat_ctrq = 6;
+    optional float clk_rew_thr_ratio_max = 7;
+    optional float clk_rew_thr_ratio_min = 8;
+    option (xbuiltin.xkey) = "refresh_state, session_refresh_num, pid, cid, rank";
+}
+
+message TiebaTitleIndividuation{
+    required string forum_id = 1[default = ""];
+    required string forum_dir = 2[default = ""];
+    required uint32 trade1 = 3[default = 0];
+    required string forum_second_dir = 4[default = ""];
+    required uint32 trade2 = 5[default = 0];
+    optional string title_pre1 = 6;
+    optional string title_pre2 = 7;
+    optional string title_pre3 = 8;
+    option (xbuiltin.xkey) = "forum_id, forum_dir, trade1, forum_second_dir, trade2";
+}
+
+message TiebaTitleIndividuationSec{
+    required string forum_id = 1[default = ""];
+    required string forum_sec_dir = 2[default = ""];
+    optional string title_pre = 3;
+    option (xbuiltin.xkey) = "forum_id, forum_sec_dir";
+}
+
+message TiebaTitleWhitelist{
+    required uint64 unit_id = 1;
+    option (xbuiltin.xkey) = "unit_id";
+}
+
+message EncourageVideoPriceAdjustDict {
+    optional string appsid = 1;
+    optional uint32 ad_id = 2[default = 0];
+    optional float price_ratio = 3[default = 1.0];
+    optional uint32 is_open = 4[default = 1];
+
+    option(xbuiltin.xkey) = "appsid, ad_id";
+}
+
+message EncourageVideoOcpcBidAdjustDict {
+    optional string appsid = 1;
+    optional string tu = 2;
+    optional float ocpc_bid_ratio = 3[default = 1.0];
+    option(xbuiltin.xkey) = "appsid, tu";
+}
+
+message OcpcLevelBidratioDict {
+    required uint64 unit_id = 1;
+    required uint32 ocpc_ad_state = 2;
+    required float bid_ratio = 3;
+    option (xbuiltin.xkey) = "unit_id";
+}
+
+message EncourageVideoReduceCost {
+    required uint32 cmatch = 1;
+    required uint64 plan_id = 2;
+    required float consume = 3;
+    option (xbuiltin.xkey) = "cmatch, plan_id";
+}
+
+message EncourageVideoDurationFileDict {
+    optional uint32 src_id = 1;
+    optional string appsid = 2;
+    optional uint32 video_file_size = 3[default = 0];
+    optional uint32 max_video_duration = 4[default = 0];
+
+    option(xbuiltin.xkey) = "src_id, appsid";
+};
+
+message EncourageVideoMingtouSupport{
+    required uint32 cmatch = 1[default = 0];
+    required uint32 user_id = 2[default = 0];
+    required uint32 is_reward = 3[default = 0];
+    required string appsid = 4;
+    optional float ad_cpm_ratio = 5[default = 1.0];
+    optional float adv_sort_ratio = 6[default = 1.0];
+    optional float adv_price_ratio = 7[default = 1.0];
+
+    option(xbuiltin.xkey) = "cmatch, user_id, is_reward, appsid";
+}
+
+message ThreePicTransformBlackDict {
+    required uint64 idea_id = 1;
+    required uint32 key_type = 2;
+    required uint32 filter_level = 3;
+    option(xbuiltin.xkey) = "idea_id, key_type, filter_level";
+};
+
+message CtrqSrcIdAdjustDict {
+    optional uint32 src_id = 1;
+    optional float ctrq_src_id_adjust_coe = 2[default = 1.0];
+
+    option(xbuiltin.xkey) = "src_id";
+};
+
+message CloseqBucketAdjustDict {
+    required uint32 src_id = 1;
+    required uint32 bucket_id = 2;
+    optional float closeq_bucket_adjust_coe = 3[default = 1.0];
+
+    option(xbuiltin.xkey) = "src_id, bucket_id";
+}
+
+message EncourageVideoControlCPADict {
+    optional uint32 cmatch = 1[default = 0];
+    optional string device_id = 2;
+    optional uint64 plan_id = 3;
+    option(xbuiltin.xkey) = "cmatch, device_id, plan_id";
+};
+
+message IdeaShowClkDelayDict {
+    required uint64 idea_id = 1;
+    optional uint32 show_clk_delay = 2;
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message ShowClkDelayDict {
+    required string key = 1;
+    optional uint32 show_clk_delay = 2;
+    option(xbuiltin.xkey) = "key";
+};
+
+message LieBiaoChargeControlDict {
+    required uint32 budget_id = 1;
+    required uint64 plan_id = 2;
+    required double ratio = 3;
+
+    option (xbuiltin.xkey) = "budget_id, plan_id";
+}
+
+message NewBesQualityLevelBdRatioDict{
+    required uint32 budget_id = 1;
+    required uint64 plan_id = 2;
+    required double ratio = 3;
+    option (xbuiltin.xkey) = "budget_id, plan_id";
+};
+
+message BesQualityLevelBdRatioDict{
+    required uint32 budget_id = 1;
+    required double ratio = 2;
+    option (xbuiltin.xkey) = "budget_id";
+};
+
+message BesQualityLevelPlanidDict{
+    required uint64 plan_id = 1;
+    option (xbuiltin.xkey) = "plan_id";
+};
+
+message NovelForceCuidDict{
+    required string cuid = 1[default = "-"];
+    option (xbuiltin.xkey) = "cuid";
+};
+
+message RefreshStateCountBlk {
+    required uint32 src_id = 1;
+    required string refresh_state = 2;
+    required string session_refresh_count = 3;
+    required uint32 id_type = 4;
+    required uint64 id_val = 5;
+    required uint32 rank = 6;
+
+    option (xbuiltin.xkey) = "src_id, refresh_state, session_refresh_count, id_type, id_val, rank";
+}
+
+message RefreshStateCountBlkWhite {
+    required uint32 src_id = 1;
+    required string refresh_state = 2;
+    required string session_refresh_count = 3;
+    required uint32 id_type = 4;
+    required uint64 id_val = 5;
+    required uint32 rank = 6;
+
+    option (xbuiltin.xkey) = "src_id, refresh_state, session_refresh_count, id_type, id_val, rank";
+}
+
+message PositionControlBlkWhite {
+    required uint32 src_id = 1;
+    required string refresh_state = 2;
+    required string session_refresh_count = 3;
+    required uint32 id_type = 4;
+    required uint64 id_val = 5;
+    required uint32 rank = 6;
+    required int32 position_step = 7;
+
+    option (xbuiltin.xkey) = "src_id, refresh_state, session_refresh_count, id_type, id_val, rank, position_step";
+};
+
+message OcpmFeedbackDict {
+    required uint64 unit_id = 1;
+    required uint32 trans_type = 2;
+    required uint32 o_bid = 3;
+    required float reach_adjust_coe = 4;
+    required float price_adjust_coe = 5;
+
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message GbdtScvrqCoecDict {
+    required uint32 type = 1; // 1: unitid + cmatch  2: trans_type + cmatch
+    required uint64 id = 2; // unitid or trans_type
+    required uint32 cmatch = 3;
+    required uint32 coec_pv = 4;
+    required uint32 coec_clk = 5;
+    required uint32 coec_trans = 6;
+
+    option (xbuiltin.xkey) = "type, id, cmatch";
+};
+
+message OcpcDeepWhiteDict {
+    required uint64 unit_id = 1;
+    required uint32 deep_trans_type = 2;
+    required uint32 ocpc_target_deep_cvr = 3;
+
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message OptimizeDeepcvrAdsDict {
+    required uint32 dim = 1;
+    required uint64 ad_id = 2;
+    required float opt_deepcvr_coef = 3;
+    option (xbuiltin.xkey) = "dim, ad_id";
+};
+
+message OcpcDeepCoecInfo {
+    required uint32 dim = 1;
+    required uint32 cmatch = 2;
+    required string key = 3;
+    required uint32 deep_trans_type = 4;
+    required uint32 coec_click = 5;
+    required uint32 coec_trans = 6;
+    
+    option (xbuiltin.xkey) = "dim, cmatch, key, deep_trans_type";
+};
+
+message OcpcDeepHisDict {
+    required uint32 dim = 1;
+    required uint32 cmatch = 2;
+    required uint64 id = 3;
+    required uint32 deep_trans_type = 4;
+    required uint32 ocpc_his_deeproiq = 5;
+    required uint32 ocpc_his_deep_click = 6;
+    required uint32 ocpc_his_deep_trans = 7;
+    
+    option (xbuiltin.xkey) = "dim, cmatch, id, deep_trans_type";
+};
+
+message OcpcDeepBidCoefDict {
+    required uint32 dim = 1;
+    required uint32 cmatch = 2;
+    required uint64 id = 3;
+    required float pk_ratio = 4;
+    required float thr_max = 5;
+    required float thr_min = 6;
+    
+    option (xbuiltin.xkey) = "dim, cmatch, id";
+};
+
+message BesMediaPackageDict {
+    required string media_package_key = 1;
+    required string tag_version = 2;
+    option (xbuiltin.xkey) = "media_package_key";
+}; 
+
+message PgCtrqCorrectRatioDict {
+    required uint64 idea_id = 1;
+    required float ctrq_correct_ratio = 2[default = 1.0];
+    option (xbuiltin.xkey) = "idea_id";
+};
+
+// ???????--Q??
+message CtrqSupportDict {
+    optional uint32 id_type = 1;
+    optional uint64 id_value = 2;
+    optional float ctrq_adust_ratio = 3;
+    option (xbuiltin.xkey) = "id_type, id_value";
+};
+
+message UnitLevelRoiqFilter {
+    optional uint64 unit_id = 1; 
+    optional uint32 src_id = 2;
+    optional uint32 match_type = 3;
+    optional uint32 roiq_thr = 4;
+    option (xbuiltin.xkey) = "unit_id, src_id, match_type";
+}; 
+
+message UserLevelRoiqFilter {
+    optional uint64 user_id = 1; 
+    optional uint32 src_id = 2;
+    optional uint32 roiq_thr = 3;
+    option (xbuiltin.xkey) = "user_id, src_id";
+};
+
+message MulLevelRoiqFilter {
+    optional uint32 src_id = 1;
+    optional string app_sid = 2;
+    optional string tu = 3;
+    optional uint32 flag = 4;
+    optional uint64 id = 5;
+    optional uint32 roiq_thr = 6; 
+    option (xbuiltin.xkey) = "src_id, app_sid, tu, flag, id";
+};
+
+message DeepRoiqFilter {
+    optional uint32 key = 1;
+    optional uint32 cmatch = 2;
+    optional uint32 deep_trans_type = 3;
+    optional uint64 ad_id = 4;
+    optional uint32 deeproiq_thr = 5;
+    option (xbuiltin.xkey) = "key, cmatch, deep_trans_type, ad_id";
+};
+
+message RemainDeepRoiqFilter {
+    optional uint32 key = 1;
+    optional uint32 cmatch = 2;
+    optional uint32 deep_trans_type = 3;
+    optional uint64 ad_id = 4;
+    optional uint32 deeproiq_thr = 5;
+    option (xbuiltin.xkey) = "key, cmatch, deep_trans_type, ad_id";
+};
+
+message OcpcDeepBidWeight {
+    optional uint32 dim = 1;
+    optional uint32 cmatch = 2;
+    optional uint32 deep_trans_type = 3;
+    optional uint64 ad_id = 4;
+    optional float weight_value = 5;
+    option (xbuiltin.xkey) = "dim, cmatch, deep_trans_type, ad_id";
+};
+
+message BesOcpcDeepBidCoefDict {
+    required uint32 dim = 1;
+    required uint32 cmatch = 2;
+    required uint64 id = 3;
+    required float pk_ratio = 4;
+    required float thr_max = 5;
+    required float thr_min = 6;
+    option (xbuiltin.xkey) = "dim, cmatch, id";
+};
+
+message BesOcpcDeepBidWeightDict {
+    optional uint32 dim = 1;
+    optional uint32 cmatch = 2;
+    optional uint32 deep_trans_type = 3;
+    optional uint64 ad_id = 4;
+    optional float weight_value = 5;
+    option (xbuiltin.xkey) = "dim, cmatch, deep_trans_type, ad_id";
+};
+
+message BesDeepRoiqFilterDict {
+    optional uint32 key = 1;
+    optional uint32 cmatch = 2;
+    optional uint32 deep_trans_type = 3;
+    optional uint64 ad_id = 4;
+    optional uint32 deeproiq_thr = 5;
+    option (xbuiltin.xkey) = "key, cmatch, deep_trans_type, ad_id";
+};
+
+message PurchaseAmountTransNumDict {
+    optional uint32 dim = 1;
+    optional uint64 ad_id = 2;
+    optional uint32 post_sum_pay = 3;
+    optional uint32 post_trans_num = 4;
+    option (xbuiltin.xkey) = "dim, ad_id";
+};
+
+message AuthorAdIntegrateDict {
+    optional string nid = 1;
+    optional uint64 ideaid = 2;
+    optional uint32 min_bid = 3;
+    optional uint32 source_media_type = 4;
+    optional uint32 component_type = 5;
+    option (xbuiltin.xkey) = "nid, ideaid";
+};
+
+message DeeproiqCoecDict {
+    required uint32 dim = 1;
+    required string adinfo = 2;
+    required uint32 deep_trans_type = 3;
+    optional string oneday_coec_info = 4;
+    optional string threeday_coec_info = 5;
+    optional string hour_coec_info = 6;
+    option(xbuiltin.xkey) = "dim, adinfo, deep_trans_type";
+}
+
+message OcpcReshowDict {
+    optional bytes  cuid = 1;
+    repeated uint64  user_ids = 2;
+    option (xbuiltin.xkey) = "cuid";
+};
+
+message UnitLevelCtrFilter {
+    optional uint64 unit_id = 1;
+    optional uint32 src_id = 2;
+    optional uint32 match_type = 3;
+    optional uint32 ctr_thr = 4;
+    option (xbuiltin.xkey) = "unit_id, src_id, match_type";
+};
+
+message ImageqCalibDict {
+    required string calib_key = 1;
+    required float  calib_ratio = 2[default = 1.0];
+    option (xbuiltin.xkey) = "calib_key";
+}
+
+message ProgImageqCalibDict {
+    required string material_key = 1;
+    required float cvr_ratio = 2[default = 1.0];
+    option (xbuiltin.xkey) = "material_key";
+}
+
+message TuMappingMediaId {
+    required string tu = 1[default = ""];
+    required uint64 media_id = 2;
+
+    option (xbuiltin.xkey) = "tu";
+}
+
+message EncourageVideoChargeControlDict {
+    optional uint32 budget_id = 1;
+    optional uint32 user_id = 2;
+    optional uint64 plan_id = 3[default = 0];
+    optional uint32 charge = 4;
+
+    option(xbuiltin.xkey) = "budget_id, user_id, plan_id";
+}
+
+message BesUserAdjustBidDict{
+    required uint32 user_id = 1[default = 0];
+    required uint32 ad_lib_src = 2[default = 0];
+    required uint32 cmatch = 3[default = 0];
+    optional float adv_bid_ratio = 4[default = 1.0];
+
+    option(xbuiltin.xkey) = "user_id, ad_lib_src, cmatch";
+}
+
+message BesAdjustRatioSupport {
+    required uint32 cmatch = 1;
+    required uint64 key_1 = 2;
+    required string key_2 = 3[default=""];
+    required uint32 ad_lib_src = 4;
+    optional float ad_cpm_ratio = 5[default = 1.0];
+    optional float adv_sort_ratio = 6[default = 1.0];
+    optional float adv_price_ratio = 7[default = 1.0];
+
+    option(xbuiltin.xkey) = "cmatch, key_1, key_2, ad_lib_src";
+}
+
+
+message ViticalAdjustRatioSupport {
+    optional uint32 cmatch = 1;
+    optional uint64 key_1 = 2;
+    optional float ad_cpm_ratio = 3[default = 1.0];
+    optional float adv_sort_ratio = 4[default = 1.0];
+    optional float adv_price_ratio = 5[default = 1.0];
+
+    option(xbuiltin.xkey) = "cmatch, key_1";
+}
+
+message BesBidRatioAdjustAnnMiningtype {
+    required uint32 match_type = 1;
+    required uint32 miningtype = 2;
+    required uint64 key_1 = 3;
+    required uint32 cmatch = 4;
+    required string key_2 = 5[default=""];
+    optional float bid_ratio = 6[default = 1.0];
+
+    option(xbuiltin.xkey) = "match_type, miningtype, key_1, cmatch, key_2";
+}
+
+message BesAdcpmForAdx {
+    required string tu_ideaid = 1;
+    optional uint32 eshow = 2[default = 0];
+    optional float ratio = 3[default = 0.0];
+    optional float std = 4[default = 0.0];
+    option(xbuiltin.xkey) = "tu_ideaid";
+}
+
+message FeedStoreRoiqWhiteList {
+  required uint32 user_id = 1[default = 0];
+
+  option(xbuiltin.xkey) = "user_id";
+};
+
+message TuMappingMediaIdUpdate {
+    required uint32 src_id = 1[default = 0];
+    required string tu = 2[default = ""];
+    repeated uint64 media_id = 3;
+
+    option (xbuiltin.xkey) = "src_id, tu";
+}
+
+message OcpcExploreWhitelist {
+    required uint64 unit_id = 1[default = 0];
+    option(xbuiltin.xkey) = "unit_id";
+};
+
+message LowBudgetWhiteList {
+    optional uint32 id_type = 1;
+    optional uint64 id_value = 2;
+    optional uint32 bid = 3;
+    option(xbuiltin.xkey) = "id_type, id_value";
+}
+
+message LowBudgetCtrlDict {
+    optional uint32 id_type = 1;
+    optional uint32 id_value = 2;
+    option(xbuiltin.xkey) = "id_type, id_value";
+};
+
+message SrcMingtouPlanDict {
+    optional uint32 src_id = 1;
+    optional uint64 plan_id = 2;
+    option(xbuiltin.xkey) = "src_id, plan_id";
+}
+
+message FeedRoiqGameMode {
+    optional uint64 unit_id = 1;
+    optional uint32 q_mode = 2;
+    option(xbuiltin.xkey) = "unit_id";
+}
+
+message ProgElementQDict {
+    optional uint64 element_id = 1;
+    optional float element_q = 2;
+    option(xbuiltin.xkey) = "element_id";
+}
+
+message ProgCombQDict {
+    optional string comb_q_key = 1;
+    optional float comb_q = 2;
+    option(xbuiltin.xkey) = "comb_q_key";
+}
+
+message ScvrqCoecDict {
+    optional string id_type  = 1;
+    optional float ctr       = 2;
+    optional float cvr       = 3;
+    optional float ctcvr     = 4;
+    optional uint64 show     = 5;
+    optional uint64 clk      = 6;
+    optional uint64 conv_num = 7;
+    option(xbuiltin.xkey) = "id_type";
+};
+
+message PicSizeInfo {
+    optional uint32 width = 1;
+    optional uint32 height = 2;
+}
+
+message MtGroupSizeInfoDict {
+    optional string mt_id = 1;
+    repeated PicSizeInfo pic_info = 2;
+    option(xbuiltin.xkey) = "mt_id";
+}
+
+message BesColdBootSupportDict {
+    optional string tu = 1;
+    optional uint32 trans_type = 2;
+    optional uint32 def_roiq = 3;
+    option(xbuiltin.xkey) = "tu, trans_type";
+}
+
+message MaxCtrqDict {
+    optional string qtype   = 1;
+    optional uint64 unit_id = 2;
+    optional uint32 q       = 3;
+    option(xbuiltin.xkey) = "qtype, unit_id";
+}
+
+message UseridRrateDict {
+    required uint32 user_id = 1;
+    optional float rrate = 2;
+    option (xbuiltin.xkey) = "user_id";
+};
+
+message TuTradeMapDict {
+    optional string tu = 1[default = ""];
+    optional string app_trade1 = 2;
+    optional string app_trade2 = 3;
+    optional string site_trade = 4;
+    option(xbuiltin.xkey) = "tu";
+}
+
+//appsid+tu粒度的标题控制逻辑（trunc_bottom~trunc_top个字符范围内）
+message AppsidTuTitleTruncDict {
+    optional string app_sid = 1[default = ""];
+    optional string tu = 2[default = ""];
+    optional uint32 trunc_bottom = 3[default = 6];  //短于则过滤广告
+    optional uint32 trunc_top = 4[default = 26];  //长于则截断标题
+    option(xbuiltin.xkey) = "app_sid, tu";
+}
+
+message BidLayerCpmThrDict {
+    optional bytes tu = 1;
+    optional uint64 bid_layer = 2;
+    optional uint64 ad_cpm_thr = 3;
+    option(xbuiltin.xkey) = "tu, bid_layer";
+};
+
+message TiebaLongTitleReplace {
+    required uint64 unit_id = 1[default = 0];
+    optional string long_title = 2[default = ""];
+    option(xbuiltin.xkey) = "unit_id"; 
+}
+
+message BesTuBasedMinbidDict {
+    required uint32 src_id = 1;
+    optional bytes app_sid = 2;
+    optional bytes tu = 3;
+    optional bytes trans_type = 4;
+    optional uint32 tu_based_minbid = 5;
+    option(xbuiltin.xkey) = "src_id, app_sid, tu, trans_type";
+
+}
+
+message BesLevelBasedMinbidDict {
+    required uint32 src_id = 1;
+    required uint32 bes_level = 2;
+    optional uint32 level_based_minbid = 5;
+    option(xbuiltin.xkey) = "src_id, bes_level";
+}
+
+message ScvrqUnitidBlacklistDict {
+    required uint64 unit_id = 1;
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message BudgetPacingExpPlanDict {
+    required uint64 plan_id = 1;
+    option (xbuiltin.xkey) = "plan_id";
+};
+
+message BudgetPacingRoiqDisDict {
+    required uint32 src_id = 1;
+    required uint32 level = 2;
+    required uint32 roiq_threshold = 3;
+    option (xbuiltin.xkey) = "src_id, level";
+};
+
+message ConstSpeedRoiqDisDict {
+    required uint32 src_id = 1;
+    required uint32 level = 2;
+    required uint32 roiq_threshold = 3;
+    option (xbuiltin.xkey) = "src_id, level";
+};
+
+message BudgetPacingHourRatio {
+    required uint32 hour = 1;
+    required double ratio = 2;
+    option (xbuiltin.xkey) = "hour";
+};
+
+message CorrectDeeproiqDict {
+    required uint32 cmatch = 1;
+    required uint32 deep_trans_type = 2;
+    required int32 deeproiq = 3;
+
+    required uint32 correct_bias = 4;
+    required uint32 correct_grad = 5;
+
+    option (xbuiltin.xkey) = "cmatch, deep_trans_type, deeproiq";
+}
+
+message UserQratioAdjustDict {
+    required uint32 id_type = 1;
+    required uint64 id_value = 2;
+
+    optional float user_ctrq_adjust_ratio = 3[default = 1.0];
+    optional float user_ocpc_bid_adjust_ratio = 4[default = 1.0];
+
+    option(xbuiltin.xkey) = "id_type, id_value";
+}
+
+message ChapterPriceCpmRatioDict {
+    required uint32 cmatch = 1;
+    required uint32 os_id = 2;
+    required uint64 chapter_price = 3;
+    optional float ratio = 4[default = 0];
+    option(xbuiltin.xkey) = "cmatch, os_id, chapter_price";
+};
+
+message GameUserSupportDict {
+    optional uint64 unit_id = 1;
+    optional float ctrq_support_ratio = 2;
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message PreconvqDict {
+    optional uint32 dim = 1;
+    optional uint32 preconvq_usage_type = 2;
+    optional uint32 cmatch = 3;
+    optional uint32 trans_type = 4;
+    optional uint64 id = 5;
+
+    optional uint32 value = 6;
+    option (xbuiltin.xkey) = "dim, preconvq_usage_type, cmatch, trans_type, id";
+};
+
+message ReachqDict {
+    optional uint32 dim = 1;
+    optional uint32 reachq_usage_type = 2;
+    optional uint32 cmatch = 3;
+    optional uint32 trans_type = 4;
+    optional uint64 id = 5;
+    optional uint32 value = 6;
+    option (xbuiltin.xkey) = "dim, reachq_usage_type, cmatch, trans_type, id";
+};
+
+message UserQratioAdjustRandomDict {
+    required uint32 id_type = 1;
+    required uint64 id_value = 2;
+
+    optional float user_ctrq_adjust_ratio = 3[default = 1.0];
+    optional float user_ocpc_bid_adjust_ratio = 4[default = 1.0];
+    optional uint32 adjust_rate = 5[default = 0];
+
+    option(xbuiltin.xkey) = "id_type, id_value";
+};
+
+message OcpmCmatchFeedbackDict{
+    required uint64 unit_id = 1;
+    required uint32 cmatch = 2;
+    required uint32 trans_type = 3;
+    required uint32 o_bid = 4;
+    required float reach_adjust_coe = 5;
+    required float price_adjust_coe = 6;
+
+    option (xbuiltin.xkey) = "unit_id, cmatch";
+};
+message GrayscaleOcpcFeedbackDict {
+    required uint64 unit_id = 1;
+    required uint32 src_id_level = 2;
+    required uint32 trans_type = 3;
+    required uint32 ocpc_bid = 4;
+    required float reach_adjust_coe = 5;
+    required float price_adjust_coe = 6;
+ 
+    option (xbuiltin.xkey) = "unit_id, src_id_level";
+};
+
+
+message GrayscaleOcpcCmatchLevelDict {
+    required uint32 src_id = 1;
+    required uint32 level = 2;
+
+    option (xbuiltin.xkey) = "src_id";
+}
+
+message PositionControlBlk {
+    required uint32 src_id = 1;
+    required string refresh_state = 2;
+    required string session_refresh_count = 3;
+    required uint32 id_type = 4;
+    required uint64 id_val = 5;
+    required uint32 rank = 6;
+    required int32 position_step = 7;
+
+    option (xbuiltin.xkey) = "src_id, refresh_state, session_refresh_count, id_type, id_val, rank, position_step";
+};
+
+message PositionShowRatioCoe {
+    required int32 src_id = 1;
+    required uint32 adv_position = 2;
+    required int32 feed_charge_level = 3;
+    required double ratio_coe = 4;
+
+    option (xbuiltin.xkey) = "src_id, adv_position, feed_charge_level";
+};
+
+message PositionShowRatioCoeByArpu {
+    required int32 src_id = 1;
+    required int32 refresh_ceiling_state = 2;
+    required string session_refresh = 3;
+    required uint32 adv_position = 4;
+    required int32 feed_charge_level = 5;
+    required double ratio_coe = 6;
+
+    option (xbuiltin.xkey) = "src_id, refresh_ceiling_state, session_refresh, adv_position, feed_charge_level";
+};
+
+message AdjustAdloadCoeByArpuLevel {
+    required int32 src_id = 1;
+    required string refresh_state = 2;
+    required string session_refresh = 3;
+    required int32 feed_arpu_level = 4;
+    required double ratio_coe = 5;
+
+    option (xbuiltin.xkey) = "src_id, refresh_state, session_refresh, feed_arpu_level";
+};
+
+message PositionShowRatioByChannelid {
+    required int32 src_id = 1;
+    required uint32 position = 2;
+    required string channel_id = 3;
+    required double ratio_coe = 4;
+
+    option (xbuiltin.xkey) = "src_id, position, channel_id";
+};
+
+message PositionCtrThrRatioByChannelid {
+    required int32 src_id = 1;
+    required uint32 position = 2;
+    required string channel_id = 3;
+    required double ratio_coe = 4;
+
+    option (xbuiltin.xkey) = "src_id, position, channel_id";
+};
+
+message RefreshStateRankWhitelist {
+    required uint32 src_id = 1;
+    required string refresh_state = 2;
+    required uint32 id_type = 3;
+    required uint64 id_val = 4;
+    required uint32 rank = 5;
+
+    option (xbuiltin.xkey) = "src_id, refresh_state, id_type, id_val, rank";
+};
+
+message PositionControlWhitelist {
+    required uint32 src_id = 1;
+    required string refresh_state = 2;
+    required uint32 id_type = 3;
+    required uint64 id_val = 4;
+    required uint32 rank = 5;
+    required uint32 position_step = 6;
+
+    option (xbuiltin.xkey) = "src_id, refresh_state, id_type, id_val, rank, position_step";
+};
+
+message PidCidBlklist {
+    required int32 pid = 1;
+    required int32 cid = 2;
+    
+    option (xbuiltin.xkey) = "pid, cid";
+};
+
+message ProgramIdeaVideoMtPosterExtDict {
+    required uint64 ideaid = 1;
+    required uint64 program_title_id = 2;  //标题title_id
+    required uint64 csid = 3;              //竖图csid_64
+    required string poster_ext = 4;        // 横图url
+    required uint64 csid_ext = 5;          // 横图csid_64 
+    required string bottom_pic = 6;        //底图url
+    required uint32 cover_tag = 7[default=1]; //是否有蒙层标记 默认为1
+    required float width_heigth_ratio = 8;    // 播放器宽高比
+    required float right_margin_ratio = 9;    // 右边缘占比
+    option (xbuiltin.xkey) = "ideaid, program_title_id, csid"; 
+            
+};
+
+message EntityidRrateDict {
+    required uint64 entity_id = 1;
+    optional float rrate = 2;
+    optional string eneity_name = 3;
+    option (xbuiltin.xkey) = "entity_id";
+};
+
+message EncourageVideoOcpcBidAdjustNewDict {
+    optional uint32 cmatch = 1;
+    optional string appsid = 2;
+    optional string tu = 3;
+    optional float ocpc_bid_ratio = 4[default = 1.0];
+    option(xbuiltin.xkey) = "cmatch, appsid, tu";
+}
+
+message BesOcpcBidRatioAdjustDict {
+    optional uint32 cmatch = 1;
+    optional string appsid = 2;
+    optional string tu = 3;
+    optional float ocpc_bid_ratio = 4[default = 1.0];
+    option(xbuiltin.xkey) = "cmatch, appsid, tu";
+}
+
+message NewAdvFlagWhitelistDict {
+    optional uint64 adv_id = 1;
+    optional uint32 id_type = 2;
+    optional string bakup1 = 3;
+    optional float bakup2 = 4;
+    option(xbuiltin.xkey) = "adv_id, id_type";
+}
+
+message LastClkNewsTradeDict {
+    required string category = 1;
+    repeated uint64 trade1 = 2;
+    option(xbuiltin.xkey) = "category";
+}
+
+message OvlIdKfieldWhiteList {
+    optional int32 key = 1;
+    optional bytes ovlid = 2;
+
+    option(xbuiltin.xkey) = "key";
+};
+
+
+message PopViewBlackList {
+    optional uint64 idea_id = 1;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message BesRemarketCpmThrDict {
+    optional uint32 user_id = 1;
+    optional double cpm_ratio_thr = 2;
+    option (xbuiltin.xkey) = "user_id";
+};
+
+message DeepTradeIdDict {
+    optional uint32 deep_trans_type = 1;
+    optional uint32 trade1 = 2;
+    optional uint32 value = 3;
+
+    option(xbuiltin.xkey) = "deep_trans_type, trade1";
+}
+
+message MtSizeInfo {
+    optional string mt_id = 1;
+    optional uint32 width = 2[default=0];
+    optional uint32 height = 3[default=0];
+}
+
+message BesMtGroupListDict {
+    optional uint32 src_id = 1;
+    optional string tu = 2;
+    repeated MtSizeInfo mt_size_info = 3;
+    option(xbuiltin.xkey) = "src_id, tu";
+}
+
+message EleQuality {
+    optional uint64 adv_ele = 1;
+    optional uint32 ele_quality_level = 2;
+
+    option(xbuiltin.xkey) = "adv_ele";
+};
+
+message BesRtaUseridTagDict {
+    optional uint64 userid = 1;
+    optional uint32 is_rta = 2;
+    repeated uint32 user_tag_list = 3;
+    option(xbuiltin.xkey) = "userid, is_rta";
+}
+
+message TransferVideoQratioAdjustDict {
+    optional uint64 idea_id = 1;
+    optional uint32 src_id = 2;
+
+    optional float ctrq_adjust_ratio = 3[default = 1.0];
+    optional float ocpc_bid_adjust_ratio = 4[default = 1.0];
+
+    option(xbuiltin.xkey) = "idea_id, src_id";
+}
+
+message VideoInsightAdjustDict {
+    optional string video_id = 1;
+    optional uint32 src_id = 2;
+
+    optional float ctrq_adjust_ratio = 3[default = 1.0];
+    optional float ocpc_bid_adjust_ratio = 4[default = 1.0];
+
+    option(xbuiltin.xkey) = "video_id, src_id";
+}
+
+message BesOcpcFeedbackSmallFlowDictByCmatchDict {
+    required uint64 unit_id = 1;
+    required uint32 src_id_level = 2;
+    required uint32 trans_type = 3;
+    required uint32 ocpc_bid = 4;
+    required float reach_adjust_coe = 5;
+    required float price_adjust_coe = 6;
+ 
+    option (xbuiltin.xkey) = "unit_id, src_id_level";
+};
+
+message BesOcpcFeedbackCmatchLevelDict {
+    required uint32 src_id = 1;
+    required uint32 level = 2;
+
+    option (xbuiltin.xkey) = "src_id";
+};
+
+message UnitEndFrameDict {
+    required uint64 plan_id = 1;
+    required uint64 unit_id = 2;
+    optional bytes  end_frame  = 3[default = ""];
+    option(xbuiltin.xkey) = "plan_id, unit_id";
+};
+
+message PcBesTransformMtWH {
+    required uint32 src_id = 1;
+    required uint32 mt_id = 2;
+    required uint32 ratio = 3;
+    optional uint32 image_type  = 4[default = 0];
+    option (xbuiltin.xkey) = "src_id, mt_id, ratio";
+};
+
+message EnableFirstFloorTradeWhitelist {
+    optional uint32 trade2 = 1;
+    option(xbuiltin.xkey) = "trade2";
+};
+
+message BesThirdAdxPriceBidRatio {
+    required uint32 src_id = 1;
+    optional bytes app_sid = 2;
+    optional bytes tu = 3;
+    optional uint64 userid = 4;
+    optional float ad_price_bid_ratio = 5[default = 0.6];
+    option(xbuiltin.xkey) = "src_id, app_sid, tu, userid";
+}
+
+message BesThirdAdxPriceBidRatioNew {
+    optional uint32 bid_type = 1;
+    optional uint32 src_id = 2;
+    optional bytes app_sid = 3;
+    optional bytes tu = 4;
+    optional uint64 userid = 5;
+    optional uint32 select_coe = 6;
+    optional float ad_price_bid_coe = 7[default = 0.6];
+    option(xbuiltin.xkey) = "bid_type, src_id, app_sid, tu, userid, select_coe";
+}
+
+message IdeaCmatchCPMDict {
+    required uint64 idea_id = 1;
+    required uint32 cmatch = 2;
+    required double cpm = 3;
+    
+    option(xbuiltin.xkey) = "idea_id, cmatch";
+}
+
+message AreaPriceCvrRatioDict {
+    required uint32 user_id = 1;
+    required uint32 trade2 = 2;
+    required uint32 cca = 3;
+    required double area_cvr_ratio = 4;
+    option(xbuiltin.xkey) = "user_id, trade2, cca";
+}
+
+message BesColdbootQuitThrDict {
+    required uint64 user_id = 1;
+    required uint32 click_thr = 2;
+    required uint32 conv_thr = 3;
+    optional uint64 cpm_thr = 4;
+ 
+    option (xbuiltin.xkey) = "user_id"; 
+}
+
+message BesColdbootQuitWhitelist {
+    required uint64 unit_id = 1;
+    option (xbuiltin.xkey) = "unit_id"; 
+}
+
+message FeedpayqDict {
+    optional uint32 dim = 1;
+    optional uint32 feedpayq_usage_type = 2;
+    optional uint64 id = 3;
+
+    optional uint32 value = 4;
+    option (xbuiltin.xkey) = "dim, feedpayq_usage_type, id";
+}
+
+message VideoColdbootSupportDict {
+    required uint64 ad_key = 1;
+    optional float support_ratio = 2[default = 0.0];
+
+    option (xbuiltin.xkey) = "ad_key";
+}
+
+message VideoContentTagDict {
+    optional uint64 url_sign = 1;
+    optional bytes mmdict_subid_all = 2;
+    optional bytes format = 3;
+    optional bytes content_type = 4;
+
+    option (xbuiltin.xkey) = "url_sign";
+};
+
+message BoostTimePvRatioDict {
+    required uint32 src_id = 1;
+    required uint32 curr_minute = 2;
+    optional float pv_ratio = 3;
+    option(xbuiltin.xkey) = "src_id, curr_minute";
+}
+
+message IdeaNextPvCpmDecay {
+    optional uint64 idea_id = 1;
+    optional double cpm_decay = 2;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message RankControlIdea {
+    optional uint64 idea_id = 1;
+    
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message CpcHourBidRatioDict {
+    optional uint32 dim = 1;
+    optional uint64 id = 2;
+    optional int32 hour = 3;
+
+    optional float value = 4;
+    option (xbuiltin.xkey) = "dim, id, hour";
+}
+message MultargetWeightPriceDict{
+    required uint64 freq_idea_id = 1[default=0];
+    required uint64 candidate_idea_id = 2[default=0];
+    optional float multarget_score = 3[default=0];
+    option(xbuiltin.xkey) = "freq_idea_id, candidate_idea_id"; 
+};
+
+message BesColdbootTagDict {
+    required uint64 user_id = 1;
+    optional uint64 bes_coldboot_tag = 2;
+
+    option (xbuiltin.xkey) = "user_id";
+}
+
+message EplayBlacklistDict {
+    optional uint32 dim = 1;
+    optional uint64 id = 2;
+
+    option(xbuiltin.xkey) = "dim, id";
+}
+
+message AiqiyiTagIdToTagDict {
+    optional uint32 tag_id = 1;
+    optional string tag = 2;
+    option(xbuiltin.xkey) = "tag_id";
+}
+
+message ColdbootCpmSupportDict {
+    required uint64 unit_id = 1;
+    optional uint32 stage = 2;
+    optional uint32 label = 3;
+    optional uint64 cpm_delta = 4;
+    option (xbuiltin.xkey) = "unit_id";
+}
+
+message BesUnitSupportDict{
+    required uint64 unit_id = 1;
+    repeated uint64 unit_ids = 2;
+    option (xbuiltin.xkey) = "unit_id";
+};
+
+message RefreshStateRankTrueviewTimeDict {
+    required uint32 refresh_state = 1;
+    required uint32 rank = 2;
+    optional uint32 trueview_time = 3;
+    option (xbuiltin.xkey) = "refresh_state, rank";
+};
+
+message TopviewAdvWhitelist {
+    optional uint64 field_id = 1;
+    optional uint32 field_type = 2;
+    option (xbuiltin.xkey) = "field_id, field_type";
+}
+
+message RefreshStatePosRankTrueviewTimeDict {
+    required uint32 refresh_state = 1;
+    required uint32 afd_floor = 2;
+    required uint32 rank = 3;
+    optional uint32 trueview_time = 4;
+    option (xbuiltin.xkey) = "refresh_state, afd_floor, rank";
+};
+
+message AssistqHistoryAvgDict {
+    optional uint32 ad_type = 1;
+    optional uint64 ad_tid = 2;
+    optional uint32 avg_his_q = 3;
+    
+    option(xbuiltin.xkey) = "ad_type, ad_tid";
+};
+
+message LiveroiqBidRatioDict {
+    required uint32 src_id = 1;
+	required uint32 trans_type = 2;
+    optional uint32 avg_his_q = 3;
+	optional float liveroiq_bid_ratio_max = 4[default=1.0];
+	optional float liveroiq_bid_ratio_min = 5[default=1.0];
+	optional float liveroiq_right_slope = 6[default=1.0];
+	optional float liveroiq_left_slope = 7[default=1.0];
+
+    option (xbuiltin.xkey) = "src_id, trans_type";
+}
+
+message BesDevicePvSupportDict{
+    required uint64 user_id = 1;
+    required uint32 pv_count = 2;
+    optional uint64 cpm_delta = 3;
+    option (xbuiltin.xkey) = "user_id, pv_count";
+};
+
+message DuxiaodianWhitelistDict {
+    required uint64 user_id = 1;
+    option (xbuiltin.xkey) = "user_id";
+};
+
+message ProductRoiFltProdGmv {
+    optional bytes dxd_product_id = 1;
+    optional uint32 gmv = 2;
+
+    option (xbuiltin.xkey) = "dxd_product_id";
+}
+
+message ProductRoiFltUserAcp {
+    optional uint64 user_id = 1;
+    optional float acp = 2;
+
+    option (xbuiltin.xkey) = "user_id";
+}
+
+message ProductRoiFltRoiLimit {
+    optional uint64 user_id = 1;
+    optional uint32 trans_type = 2;
+    optional float roi_limit = 3;
+
+    option (xbuiltin.xkey) = "user_id, trans_type";
+}
+
+message BesUserMtUrlDict {
+    optional uint32 user_id = 1;
+    optional bytes mt_name = 2;
+    repeated bytes url_list = 3;
+    option (xbuiltin.xkey) = "user_id, mt_name";
+}
+
+message BesYaoBlacklistDict {
+    optional uint32 user_id = 1;
+    option (xbuiltin.xkey) = "user_id";
+}

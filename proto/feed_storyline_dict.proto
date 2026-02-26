@@ -1,0 +1,15 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedStorylineDict {
+    optional uint64 idea_id = 1;
+    optional uint32 version = 2;
+    optional bytes title = 3;
+    optional bytes image_url0 = 4;
+    optional bytes image_url1 = 5;
+    optional bytes image_url2 = 6;
+
+    option(xbuiltin.xkey) = "idea_id, version";
+};
+

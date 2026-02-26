@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedSmartTitleUserWhitelist {
+    optional uint64 user_id = 1;
+
+    option(xbuiltin.xkey) = "user_id";
+};
+

@@ -1,0 +1,94 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+// elatic_id 在feedas中可以指定gid，用于feedas的策略降级
+message ElasticConfDesc {
+    required uint32 elastic_id = 1[(yacl.key) = true];
+    required uint32 gid = 2;
+}
+
+message ModuleConfDesc {
+    required uint32 timeout = 1[(yacl.key) = true];
+    optional uint32 elastic_id = 2;
+    optional uint32 rtaserver_deadline = 3[default = 0];
+    optional uint32 uas_deadline = 4[default = 0];
+    optional uint32 intentservice_deadline = 5[default = 0];
+    optional uint32 litegoldengate_deadline = 6[default = 0];
+    optional uint32 liteintentservice_deadline = 7[default = 0];
+    optional uint32 feedproxy_deadline = 8[default = 0];
+    optional uint32 feedpat_deadline = 10[default = 0];
+    optional uint32 besannq_switch = 11[default = 0];
+    optional uint32 scvrannq_switch = 12[default = 0];
+    optional uint32 bsuserq_switch = 13[default = 0];
+    optional uint32 cvrq_switch = 14[default = 0];
+    optional uint32 ctrq_switch = 15[default = 0];
+    optional uint32 wconvq_switch = 16[default = 0];
+    optional uint32 deeproiq_switch = 17[default = 0];
+    optional uint32 payq_switch = 18[default = 0];
+    optional uint32 rawdeeproiq_switch = 19[default = 0];
+    optional uint32 intent_level = 20[default = 0];
+    optional uint32 predictor_deadline = 21[default = 0];
+    optional uint32 user_embedding_deadline = 22[default = 0];
+    optional uint32 predictor_package_num = 23[default = 0];
+}
+
+message CacheFlowIgnoreDownstream {
+    required uint32 cache_type = 1;
+    optional uint32 cache_product = 2;
+    optional uint32 ignore_uas = 3[default = 0];
+    optional uint32 ignore_intentservice = 4[default = 0];
+    optional uint32 ignore_goldengate = 5[default = 0];
+    optional uint32 ignore_besbs = 6[default = 0];
+    optional uint32 ignore_besadplus = 7[default = 0];
+    optional uint32 ignore_pa = 9[default = 0];
+    optional uint32 ignore_besannq = 10[default = 0];
+    optional uint32 ignore_scvrannq = 11[default = 0];
+    optional uint32 ignore_bsuserq = 12[default = 0];
+    optional uint32 ignore_ctrq = 13[default = 0];
+    optional uint32 ignore_cvrq = 14[default = 0];
+    optional uint32 ignore_wconvq = 15[default = 0];
+    optional uint32 ignore_deeproiq = 16[default = 0];
+    optional uint32 ignore_payq = 17[default = 0];
+    optional uint32 ignore_rawdeeproiq = 18[default = 0];
+}
+
+message DegradeConfDesc {
+    optional uint32 ignore_besbs = 1[default = 0, (yacl.yacl_field_condition) = true];
+    optional uint32 ignore_besadplus = 2[default = 0, (yacl.yacl_field_condition) = true];
+    optional uint32 ignore_pa = 4[default = 0, (yacl.yacl_field_condition) = true];
+}
+
+message EpvqFlowDegradedConf {
+    required int32 epvq_level_upper_limit = 1[(yacl.yacl_field_condition) = true];
+    optional uint32 besannq_switch = 2[default=0];
+    optional uint32 scvrannq_switch = 3[default=0];
+    optional uint32 bsuserq_switch = 4[default=0];
+    optional uint32 cvrq_switch = 5[default=0];
+    optional uint32 ctrq_switch = 6[default=0];
+    optional uint32 wconvq_switch = 7[default=0];
+    optional uint32 deeproiq_switch = 8[default=0];
+    optional uint32 payq_switch = 9[default=0];
+    optional uint32 rawdeeproiq_switch = 10[default=0];
+    optional uint32 assistq_switch = 11[default=0];
+}
+
+message FlowTagDegradedDesc {
+    repeated uint32 flow_tag = 1;
+    repeated EpvqFlowDegradedConf epvq_flow_degraded_conf = 2;
+}
+
+// 流量优先查tu降级配置 再找srcid降级配置
+message FlowDegradedDesc {
+    repeated FlowTagDegradedDesc beslvl_flow_degraded_desc = 1;
+    repeated FlowTagDegradedDesc src_flow_degraded_desc = 2;
+}
+
+message BesFrameWorkConf {
+    repeated ElasticConfDesc elastic_conf_desc = 1;
+    repeated ModuleConfDesc tmo_module_deadline_desc = 2;
+    repeated ModuleConfDesc eid_module_deadline_desc = 3;
+    repeated CacheFlowIgnoreDownstream cache_flow_ignore_downstreams = 4;
+    optional DegradeConfDesc degrade_desc = 5;
+    optional FlowDegradedDesc flow_degraded_conf = 6;
+    option(yacl.yacl_conf_file) = true;
+}

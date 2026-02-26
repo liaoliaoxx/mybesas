@@ -1,0 +1,23 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+// huitu video updater配置
+message PaHuituVideoConf {
+    
+    // 慧图视频cache配置
+    // 缓冲区最大支持的item数量
+    optional uint32 max_buffer_size             = 1;
+
+    // 慧图视频updater配置
+    // 线程数量
+    optional uint32 thread_num                  = 51;
+    // 单次最大推送数量
+    optional uint32 max_item_per_time           = 52;
+    // 请求时间间隔(ms)
+    optional uint32 update_interval_ms          = 53;
+    // 慧图视频服务路径
+    optional bytes path                         = 54;
+
+    option(yacl.yacl_conf_file) = true;
+}

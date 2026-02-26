@@ -1,0 +1,47 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message DeeplinkUserFreqDict {
+    optional uint32 srcid = 1;
+    optional bytes appsid = 2;
+    optional bytes tu = 3;
+    optional uint32 userid = 4;
+    optional uint32 freq_time_interval = 5;
+    option(xbuiltin.xkey) = "srcid, appsid, tu, userid";
+};
+
+message CrowdRemarketImeiUseridFreqDict{
+    optional bytes imei = 1;
+    repeated uint32 userid = 2;
+    option(xbuiltin.xkey) = "imei";
+};
+
+message CrowdRemarketClickFreqDict{
+    optional uint32 userid = 1;
+    optional uint32 eshow_count = 2;
+    optional uint32 eshow_freq_time_interval = 3;
+    optional uint32 click_count = 4;
+    optional uint32 click_freq_time_interval = 5;
+    option(xbuiltin.xkey) = "userid";
+};
+
+message DeeplinkCompanyFreqDict {
+    optional uint32 userid = 1;
+    optional bytes company = 2;
+    optional uint32 freq_time_interval = 3;
+    optional bool need_same_company_freq = 4; 
+    option(xbuiltin.xkey) = "userid";
+};
+
+message DeeplinkUserListFreqDict {
+    optional bytes company = 1;
+    repeated uint64 userid_list = 2;
+    option(xbuiltin.xkey) = "company";
+}
+
+message DeeplinkPlanWinfoFreqUserDict {
+    optional uint32 src_id = 1;
+    optional uint32 userid = 2;
+    optional uint32 freq_type = 3;
+    option(xbuiltin.xkey) = "src_id, userid";
+}

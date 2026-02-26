@@ -1,0 +1,14 @@
+import "xbox_option.proto";
+package feed.feedas;
+
+message RoiqFeaIdMapping {
+    optional uint32 mp_userid = 1;
+    optional uint64 mp_planid = 2;
+    optional uint64 mp_unitid = 3;
+    optional uint64 mp_ideaid = 4;
+    optional uint32 mp_transid = 5;
+    optional uint32 mp_mtid = 6;
+    optional string mp_brand = 7;
+    optional string mp_title = 8;
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+ 
+message BesFeedbackMaxCtrqDict {
+    required bytes tu = 1;
+    optional uint64 user_id = 2[default = 0];
+    required uint64 ctrq = 3;
+ 
+    option(xbuiltin.xkey) = "tu, user_id";
+} 

@@ -1,0 +1,18 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message StoreMtCompConf {
+    // 电话组件
+    
+    // 咨询组件
+    
+    // 卡券组件
+
+    // 导航组件
+    // 导航组件展示的最大距离
+    optional double navigator_dist_limit            = 401;
+
+    option(yacl.yacl_conf_file) = true;
+}
+

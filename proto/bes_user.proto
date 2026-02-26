@@ -1,0 +1,75 @@
+import "xbox_option.proto";
+package feed.feedas.bes_user;
+
+message BesUserVector {
+    optional int32 idx = 1;
+    optional float weight = 2;
+};
+
+message BesUserqRes {
+    repeated float user_vector = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message CliqueGraphUserqRes {
+    repeated float user_vector = 1;
+    repeated bytes similar_users = 2;
+    repeated uint32 user_tags = 3;
+    repeated bytes user_labels = 4;
+    repeated uint32 user_profiles = 5;
+    option (xbox.options).generate_xbox = true;
+};
+
+
+// 强信号标签，用于分层触发。
+message HierarchyTriggerSignals {
+    optional bytes signal_type = 1;
+    repeated bytes signals = 2;
+};
+
+// 网赚相关的统计数据
+message WangzhuanStatistics{
+    optional uint32 app_inst_num = 1;                               // 网赚app安装个数
+    optional uint32 app_act_num_in7days = 2;                        // 网赚app近7天活跃个数
+    optional uint32 app_act_num_in30days = 3;                       // 网赚app近30天活跃个数
+    optional uint32 app_act_days_in7days = 4;                       // 网赚app近7天有多少天有活跃
+    optional uint32 app_act_days_in30days = 5;                      // 网赚app近30天有多少天有活跃
+    optional uint32 app_act_minutes_in7days_from_media_req = 6;     // 网赚app近7天内活跃时长(分钟)     
+    optional uint32 app_act_minutes_in30days_from_media_req = 7;    // 网赚app近30天内活跃时长(分钟)    
+    optional uint32 app_act_hours_in7days_from_media_req = 8;       // 网赚app近7天内有多少小时有活跃   
+    optional uint32 app_act_hours_in30days_from_media_req = 9;      // 网赚app近30天内有多少小时有活跃  
+    optional uint32 app_act_minutes_in7days_from_jingyu = 10;       // 网赚app近7天内活跃时长(分钟)     
+    optional uint32 app_act_minutes_in30days_from_jingyu = 11;      // 网赚app近30天内活跃时长(分钟)    
+    optional uint32 app_act_hours_in7days_from_jingyu = 12;         // 网赚app近7天内有多少小时有活跃   
+    optional uint32 app_act_hours_in30days_from_jingyu = 13;        // 网赚app近30天内有多少小时有活跃  
+};
+
+message UserUnderstandSignal {
+    optional uint32 first_pv_date = 1;                              // 设备第一次广告检索pv的日期（与北京时间1970年1月1日0点的间隔天数）。0或空表示未知。
+    optional uint32 last_pv_date = 2;                               // 设备最近一次广告检索pv的日期（与北京时间1970年1月1日0点的间隔天数）。0或空表示未知。
+    repeated WangzhuanStatistics wangzhuan_statistics = 3;          // 网赚相关的统计数据，最多一个元素有效。
+    repeated HierarchyTriggerSignals hierarchy_trigger_signals = 4; // 分层触发信号。
+    option (xbox.options).generate_xbox = true;
+};
+
+message ModelVector {
+    optional bytes q_name = 1;
+    repeated float vector = 2;
+    optional bytes qtype = 3;
+};
+
+message BesRecallModelVector {
+    repeated ModelVector model_vector = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message BesDeviceEntityList {
+    repeated uint64 entity_id = 1;
+
+    option (xbox.options).generate_xbox = true;
+};
+
+message YifangCrowdDeviceid {
+    repeated uint64 crowdid = 1; 
+    option (xbox.options).generate_xbox = true;
+}

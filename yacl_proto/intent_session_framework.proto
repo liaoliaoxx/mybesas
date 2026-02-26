@@ -1,0 +1,14 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message Field {
+    required uint32 field_idx = 1 [(yacl.key) = true]; // idx start from 1
+    optional string field_name = 2;
+    optional string schema_name = 3;
+    optional uint32 is_parse = 4[default = 0];
+}
+
+message IntentSessionFrameworkConf {
+    repeated Field fields = 1;
+    option(yacl.yacl_conf_file) = true;
+}

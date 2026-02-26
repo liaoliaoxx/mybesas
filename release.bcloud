@@ -1,0 +1,49 @@
+#!/bin/bash
+# Module needs to adjust compilation output
+
+# Track the running of the script
+set -x
+
+# The release.bcloud script needs to return a value,
+# 0 for success and 1 for failure.
+ERR=1
+OK=0
+
+function ut_prepare() {
+    rm unittest/conf/gflags.conf
+    echo "--yacl" >> unittest/conf/gflags.conf
+    echo "--xbuiltin" >> unittest/conf/gflags.conf
+    echo "--xmulti" >> unittest/conf/gflags.conf
+    echo "--noenable_predictor_gst" >> unittest/conf/gflags.conf
+    echo "--feedas_mri_log" >> unittest/conf/gflags.conf
+    echo "--noreload_hang_trace" >> unittest/conf/gflags.conf
+    echo "--nosentry_sleep_before_reload" >> unittest/conf/gflags.conf
+    sed -i 's/COMLOG_LEVEL : 16/COMLOG_LEVEL : 4/g' unittest/conf/feedas.conf
+    sed -i 's/HealthyCheckInterval : 300/HealthyCheckInterval : 1/g' unittest/conf/rtaserver_gstransport.conf
+    sed -i 's/TransportReloadInterval : 1500/TransportReloadInterval : 1/g' unittest/conf/rtaserver_gstransport.conf
+    sed -i 's/TestMode : 0/TestMode : 1/g' unittest/conf/rtaserver_gstransport.conf
+    # copy data
+    cp -r ../cts/base_env/data/ ./unittest
+
+}
+
+function main() {
+
+    # At this point the working path is already in the output directory.
+    # Create a release directory with release, copy the relevant files to the corresponding directory
+
+    # Delete useless files and release.bcloud itself files
+    ut_prepare
+    rm -rf include && \
+    rm -rf lib && \
+    rm -rf ut && \
+    rm -rf release.bcloud
+    if [ $? -ne 0 ];then
+        return $ERR
+    fi
+
+    return $OK
+
+}
+
+main "$@"

@@ -1,0 +1,10 @@
+option cc_generic_services = true;
+ 
+message HttpRequest {
+};
+message HttpResponse {
+};
+ 
+service UnionIdService {
+      rpc GetUnionid(HttpRequest) returns (HttpResponse);
+};

@@ -1,0 +1,11 @@
+import "xbox_option.proto";
+package feed.feedas.novel_webp_video;
+
+message NovelWebpVideo {
+    required bytes resolution = 1;
+    required bytes aspect_ratio = 2;
+    required bytes key_frames = 3;
+    required bytes high_light_4s = 4;
+    required bytes high_light_4s_webp = 5;
+    option (xbox.options).generate_xbox = true;
+};

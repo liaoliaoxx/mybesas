@@ -1,0 +1,44 @@
+{
+ "reserved": {
+  "siteid": ${siteid},
+  "sjhAppid": ${sjhAppid}
+ },
+  "mt": 522,
+  "header": "${header}",
+  "origin": "${origin}",
+  "pictures": [
+    {
+      "image": "${imgUrl_1}",
+      "width": 150,
+      "height": 100
+    }
+  ],
+  "title": "${title}",
+  "price_text": "${priceText}",
+  "price_value": "${priceValue}",
+  "desc1": "${desc1}",
+  "buttion": "${button}",
+  "button": "${button}",
+  "url": "${targetUrl}",
+  "na_url": "${naUrl}",
+ "exposure_url": "${exposureUrl}",
+  "monitor_url": "${monitorUrl}",
+  "tabs": [
+    {
+      "text": "${tabText_1}",
+      "url": "${tabUrl_1}"
+    },
+    {
+      "text": "${tabText_2}",
+      "url": "${tabUrl_2}"
+    },
+    {
+      "text": "${tabText_3}",
+      "url": "${tabUrl_3}"
+    },
+    {
+      "text": "${tabText_4}",
+      "url": "${tabUrl_4}"
+    }
+  ]
+}

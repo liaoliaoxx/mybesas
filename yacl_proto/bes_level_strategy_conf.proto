@@ -1,0 +1,82 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message IgnoreProxymoduleParams {
+    optional uint32 ignore_pamixer = 1;
+    optional uint32 ignore_feedbs = 2;
+    optional uint32 ignore_pafeedbs = 3;
+    optional uint32 ignore_gd = 4;
+    optional uint32 kaiwu_client_id = 5;
+    optional uint32 ignore_feedadplus = 6;
+};
+
+message IgnoreDownstreamParams {
+    optional uint32 ignore_feedannq = 1;
+    optional uint32 ignore_feedwconvq = 2;
+    optional uint32 ignore_feedbesq = 3;
+    optional uint32 ignore_feedbeslq = 4;
+    optional uint32 ignore_feeddnnbesq = 5;
+    optional uint32 ignore_feedas_module = 6;
+    optional uint32 ignore_besannq = 7;
+    optional uint32 ignore_besctcvruserq = 8;
+    optional uint32 ignore_besscvrannq = 10;
+};
+
+message ConfigParams {
+    optional uint32 strategy_gid = 1;
+};
+
+message IgnoreBsTriggerParams {
+    optional uint32 ignore_match_type_lbs = 2;
+    optional uint32 ignore_match_type_looklike = 3;
+    optional uint32 ignore_match_type_search_keywords = 4;
+};
+
+message ModuleTimeoutParams {
+    optional uint32 tu_uas_timeout = 1;
+    optional uint32 tu_usercenter_timeout = 2;
+    optional uint32 tu_upin_timeout = 3;
+    optional uint32 tu_kaiwu_timeout = 4;
+    optional uint32 tu_ums_timeout = 5;
+    optional uint32 tu_feedproxy_timeout = 7;
+    optional uint32 tu_adrest_timeout = 8;
+};
+
+message StrategyGroup {
+    optional uint32 gid = 1;
+    optional string srcid_list = 2;
+};
+
+message StrategyGidParams {
+    repeated StrategyGroup strategy_group = 1;
+};
+
+message BesLevelStrategyDescription {
+    required uint32 strategy_tag = 1; // 用作标记
+    required bytes cond_bes_level = 2[(yacl.key) = true];
+    optional IgnoreProxymoduleParams ignore_proxymodule_params = 3;
+    optional IgnoreDownstreamParams ignore_downstream_params = 4;
+    optional ConfigParams conf_params = 5;
+    optional IgnoreBsTriggerParams ignore_bs_trigger_params = 6;
+    optional ModuleTimeoutParams module_timeout_params = 7;
+    optional StrategyGidParams strategy_gid_params = 8;
+};
+
+message QualityLevel {
+    optional string low_quality_level = 1;
+    optional string medium_quality_level = 2;
+    optional string high_quality_level = 3;
+};
+
+message QualityLevelBudgetControl {
+    optional string bcn_cmatch_list1 = 1;
+    optional string bcn_cmatch_list2 = 2;
+};
+
+message BesLevelStrategyConf {
+    repeated BesLevelStrategyDescription bes_level_stra_desc = 1;
+    optional QualityLevel quality_level_desc = 2;
+    optional QualityLevelBudgetControl quality_level_budget_control = 3;
+    
+    option(yacl.yacl_conf_file) = true;
+}

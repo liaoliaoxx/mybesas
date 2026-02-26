@@ -1,0 +1,16 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message StrategyItem{
+    required uint32 cache_type = 1;
+    optional uint32 ignore_proxy_module = 2[default=0];
+    optional uint32 ignore_downstream = 3[default=0];
+    optional uint32 ignore_feedas_module = 4[default=0];
+    optional uint32 cache_product = 5[default=0]; // session cache使用字段，不同产品线，需要跳过的逻辑不同
+};
+message CacheTypeStrategyConf {
+    repeated StrategyItem cache_type_stra_desc = 1;
+    optional string allow_bes_levels = 2;
+    optional uint32 cache_truncate_num = 3[default=0];
+    option(yacl.yacl_conf_file) = true;
+};

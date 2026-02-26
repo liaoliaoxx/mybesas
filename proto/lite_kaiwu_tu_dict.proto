@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message LiteKaiwuTuDict{
+    required bytes tu = 1;
+    option (xbuiltin.xkey) = "tu";
+};

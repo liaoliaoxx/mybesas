@@ -1,0 +1,44 @@
+import "yacl-options.proto";
+import "strategy_plugin_conf.proto";
+package feed.feedas;
+
+message DownstreamParam {
+    // 下游模块
+    optional uint32 ignore_intentservice = 1[default=0];        // 是否跳过意图 
+    optional uint32 ignore_liteintentservice = 2[default=0];    // 是否跳过意图人群包
+    optional uint32 intent_level = 3[default=0];                // 意图数据分档
+    optional uint32 ignore_feedpat = 4[default=0];              // 是否跳过 feedpat
+
+    // 观星模型是否访问
+    optional uint32 ignore_besannq = 11[default=0];             // ANNQ
+    optional uint32 ignore_besscvrannq = 12[default=0];         // ANNQ
+    optional uint32 ignore_besctcvruserq = 13[default=0];       // CTR、CVR用户侧Q
+    optional uint32 ignore_besdnnbesq = 14[default=0];          // CTRQ
+    optional uint32 ignore_besroiq = 15[default=0];             // CVRQ
+    optional uint32 ignore_beswconvq = 16[default=0];           // DEEPROIQ
+
+    optional uint32 intentservice_tmo = 21[default=0];          // 意图tmo
+    optional uint32 liteintentservice_tmo = 22[default=0];      // 意图人群包tmo
+    optional uint32 feedpat_tmo = 23[default=0];                // feedpat tmo
+    optional uint32 besproxy_tmo = 24[default = 0];             // besproxy tmo
+    optional uint32 ignore_besu2iq = 25[default = 0];                   // ANNQ
+    optional uint32 ignore_appstoreq = 26[default = 0];                   // ANNQ
+    optional uint32 ignore_besdeepannq = 27[default = 0];                   // ANNQ
+    optional uint32 stra_predictor_tmo = 28[default = 0];       // 精排阶段观星tmo
+
+    optional uint32 interact_rtaserver_cmd = 29[default=4];      // 交互 rtaserver cmd
+};
+
+message TrochiIndexConf {
+    required uint32 index = 1[(yacl.key) = true];
+    optional DownstreamParam downstream_param = 2;              // 访问下游控制
+    repeated StrategyDescription strategy_descriptions = 3;     // 正排请求前策略插件
+    optional uint32 need_pv_com_cache = 4[default=0];           // 是否需要流量压缩缓存,通路级别
+};
+
+message TrochiFrameworkConf {
+    repeated TrochiIndexConf trochi_index = 1;
+
+    option (yacl.yacl_conf_file) = true;
+    option (yacl.ovlexp_accelerate_array_depth) = 1;
+};

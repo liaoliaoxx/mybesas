@@ -1,0 +1,40 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message RegionMap {
+    optional uint32 pid = 1;
+    optional uint32 cid = 2;
+    optional bytes region_name = 3;
+    option (xbuiltin.xkey) = "pid, cid";
+}
+
+message CollegeAbbrWildcardList {
+    optional bytes key = 1;
+    optional bytes college = 2;
+    optional bytes college_abbr = 3;
+    option (xbuiltin.xkey) = "key";
+}
+
+//省份、城市、行政区、商圈的各自包含关系词典
+message LBSContainDict {
+    optional bytes wildcard = 1;
+    optional bytes wildcard_be_contained = 2;
+    option (xbuiltin.xkey) = "wildcard,wildcard_be_contained";
+}
+
+// 词包通用化词典
+message CBGeneralDict {
+    optional bytes wildcard = 1;            
+    optional bytes key = 2;                
+    optional bytes res = 3;
+    option (xbuiltin.xkey) = "wildcard,key";
+}
+
+// 词包基础信息
+message CBBaseInfoDict {
+    optional bytes wildcard = 1;
+    optional uint32 type_id = 2;
+    optional bytes default_value = 3;
+    option (xbuiltin.xkey) = "wildcard";
+}

@@ -1,0 +1,14 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_simulation_sample_by_appsid_tu:1"
+
+besas_dict.conf -i "[simulation_sample_by_appsid_tu]"
+besas_dict.conf -i "simulation_sample_by_appsid_tu.filename:./data/simulation_sample_by_appsid_tu.txt"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_simulation_sample_by_appsid_tu:0"
+
+[besas_data_diff]
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/simulation_sample_by_appsid_tu.txt/simulation_sample_by_appsid_tu.txt.1|deploy_name=./data/simulation_sample_by_appsid_tu.txt|
+

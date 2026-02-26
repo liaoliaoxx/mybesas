@@ -1,0 +1,13 @@
+import "xbox_option.proto";
+package feed.feedas.bes.interest;
+
+message BesInterestItem {
+    required uint64 id      = 1;
+    required uint32 weight  = 2;
+    optional uint32 source = 3;
+};
+
+message BesInterestIds {
+    repeated BesInterestItem interest_ids  = 1;
+    option (xbox.options).generate_xbox       = true;
+};

@@ -1,0 +1,32 @@
+## -- coding: gbk --
+<add_k_field_apr_prd>
+switches.conf -i "DYNC_k_field_aix_pitcher:1"
+switches.conf -i "DYNC_k_field_project_id:1"
+kfield_keys_info.conf -i "[@kfield_keys_info]"
+kfield_keys_info.conf -i "kfield_keys_info[-1].key:prd"
+kfield_keys_info.conf -i "kfield_keys_info[-1].rd:baisichen"
+kfield_keys_info.conf -i "kfield_keys_info[-1].sample:491539512"
+kfield_keys_info.conf -i "kfield_keys_info[-1].meaning:project_id"
+kfield_keys_info.conf -i "kfield_keys_info[-1].max_value_length:20"
+kfield_keys_info.conf -i "kfield_keys_info[-1].kfield_flow_type:3"
+kfield_keys_info.conf -i "[@kfield_keys_info]"
+kfield_keys_info.conf -i "kfield_keys_info[-1].key:apr"
+kfield_keys_info.conf -i "kfield_keys_info[-1].rd:baisichen"
+kfield_keys_info.conf -i "kfield_keys_info[-1].sample:1"
+kfield_keys_info.conf -i "kfield_keys_info[-1].meaning:aix_pitcher"
+kfield_keys_info.conf -i "kfield_keys_info[-1].max_value_length:1"
+kfield_keys_info.conf -i "kfield_keys_info[-1].kfield_flow_type:3"
+
+
+<add_k_field_apr_prd_nodiff>
+switches.conf -u "DYNC_k_field_aix_pitcher:0"
+switches.conf -u "DYNC_k_field_project_id:0"
+
+[besas_conf_diff]
+INCLUDE add_k_field_apr_prd
+
+[besas_conf_nodiff]
+INCLUDE add_k_field_apr_prd_nodiff
+
+[besas_data_diff]
+

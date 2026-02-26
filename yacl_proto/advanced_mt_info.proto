@@ -1,0 +1,20 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message StylePlugInfo {
+    required string mt_desc = 1;
+    required uint32 plug_id = 2;
+};
+
+message AdvancedMtProcessInfo {
+    required uint32 mt_id            = 1[(yacl.key) = true];
+    required string srcid_list       = 2[default = "1092"];
+    repeated StylePlugInfo plug_info = 3;
+    optional uint32 degraded_mt_id   = 4;
+    optional uint32 degraded_image_idx = 5;
+};
+
+message AdvancedMtInfoConf {
+    repeated AdvancedMtProcessInfo advanced_mt_info = 1;
+    option(yacl.yacl_conf_file) = true;
+};

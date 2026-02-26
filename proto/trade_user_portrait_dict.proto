@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message TradeUserPortrait {
+    required uint32 trade_id = 1;
+    optional bytes user_portrait = 2;
+
+    option (xbuiltin.xkey) = "trade_id";
+};

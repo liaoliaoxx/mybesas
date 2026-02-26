@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas;
+
+message EplayIdeaid30days {
+    repeated uint64 ideaid_list_30days = 1;
+    option (xbox.options).generate_xbox = true;
+};

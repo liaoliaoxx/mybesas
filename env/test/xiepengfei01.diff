@@ -1,0 +1,14 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_enable_one_click_inherit_coe:1"
+switches.conf -i "DYNC_enable_boost_type_bit:1"
+besas_dict.conf -i "[one_click_inherit_coe_whitelist]"
+besas_dict.conf -i "one_click_inherit_coe_whitelist.filename:./data/one_click_inherit_coe_whitelist.txt"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_one_click_inherit_coe:0"
+switches.conf -u "DYNC_enable_boost_type_bit:0" 
+
+[besas_data_diff]
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/one_click_inherit_coe_whitelist.txt/one_click_inherit_coe_whitelist.txt.2|deploy_name=./data/one_click_inherit_coe_whitelist.txt|

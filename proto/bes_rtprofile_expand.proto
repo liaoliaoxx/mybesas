@@ -1,0 +1,60 @@
+package feed.feedas;
+
+message BesRtprofileExpand {
+    repeated ExposedCmatchInfo exposed_cmatch_info = 1;
+    repeated ExposedTuInfo exposed_tu_info = 2;
+    repeated ExposedAppsidInfo exposed_appsid_info = 3;
+    repeated ExposedUseridInfo exposed_userid_info = 4;
+    repeated ExposedIdeaidInfo exposed_ideaid_info = 5;
+    repeated ExposedTitleInfo exposed_title_info = 6;
+    repeated ExposedBrandInfo exposed_brand_info = 7;
+    repeated ExposedMtInfo exposed_mt_info = 8;
+}
+
+message ExposedCmatchInfo {
+    optional uint32 id = 1;
+    optional int32 show_num = 2;
+    optional int32 click_num = 3;
+}
+
+message ExposedTuInfo {
+    optional bytes id = 1;
+    optional int32 show_num = 2;
+    optional int32 click_num = 3;
+}
+
+message ExposedAppsidInfo {
+    optional bytes id = 1;
+    optional int32 show_num = 2;
+    optional int32 click_num = 3;
+}
+
+message ExposedUseridInfo {
+    optional uint64 id = 1;
+    optional int32 show_num = 2;
+    optional int32 click_num = 3;
+}
+
+message ExposedIdeaidInfo {
+    optional uint64 id = 1;
+    optional int32 show_num = 2;
+    optional int32 click_num = 3;
+}
+
+message ExposedBrandInfo {
+    optional uint64 id = 1;
+    optional int32 show_num = 2;
+    optional int32 click_num = 3;
+}
+
+message ExposedTitleInfo {
+    optional uint64 id = 1;
+    optional int32 show_num = 2;
+    optional int32 click_num = 3;
+}
+
+message ExposedMtInfo {
+    optional uint32 id = 1;
+    optional int32 show_num = 2;
+    optional int32 click_num = 3;
+}

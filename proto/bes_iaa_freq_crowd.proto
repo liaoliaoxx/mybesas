@@ -1,0 +1,8 @@
+import "xbox_option.proto";
+package feed.feedas.bes_iaa_freq_crowd;
+
+message BesIaaFreqCrowd {
+    optional uint64 shuaci_pv = 1;
+    option (xbox.options).generate_xbox = true;
+}
+

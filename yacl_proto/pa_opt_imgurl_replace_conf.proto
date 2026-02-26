@@ -1,0 +1,17 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message PaOptImgurlReplaceConf {
+    message DictExpidList {
+        repeated uint32 expid_list = 1;
+    }
+
+    optional uint32 opt_img_exp_id = 1;
+    repeated bytes opt_img_replaced_keys = 2;
+    repeated uint64 opt_img_mt_id = 3;
+    optional uint32 dict_exp_id = 4;
+    repeated DictExpidList dict_expid_list = 5;
+
+    option(yacl.yacl_conf_file) = true;
+}

@@ -1,0 +1,669 @@
+#edit-mode: -*- python -*-
+#coding:gbk
+
+WORKROOT('../../../')
+
+standard_gdbflag='-finline-functions -std=gnu++17'
+standard_cxxflag='-O2 -ggdb -pipe -fPIE -pthread -Wall -Wno-unused-parameter -Wno-unused-variable -Wformat -Wdeprecated -Wwrite-strings -Wc++0x-compat -Wconversion -Wcpp -Wformat-extra-args -Wignored-qualifiers -Wnarrowing -Woverflow -Wparentheses -Wsign-compare -Wunused-but-set-variable -Wunused-parameter -Wunused-variable -Werror=return-type -std=gnu++17 -fno-lto'
+standard_linkflag='-pthread -lcrypto -lrt -lcrypt -lssl -lz -ldl -fno-lto -lstdc++fs'
+standard_cppflag='-D_GNU_SOURCE -D_REENTRANT -DNDEBUG -D__64BIT__ -Dtypeof=__typeof__ -DMEMPOOL_MAX_CAPACITY=2147483648 -DUSE_NEW_MODULE_REGISTER -DSMART_FLOW_MAX_DUP_NODE_SIZE=200 -DBAIDU_OBJECT_POOL_NEED_FREE_ITEM_NUM'
+simulation_cppflag='-D_GNU_SOURCE -D_REENTRANT -DNDEBUG -D__64BIT_ -D_SIMULATION -Dtypeof=__typeof__'
+SET_BCLOUD_MACRO('XBUILTIN_COMPACT')
+if GET_BCLOUD_MACRO('XBUILTIN_COMPACT'):
+    standard_cxxflag += ' -mavx -DXBUILTIN_COMPACT'
+
+if GET_BCLOUD_MACRO('NEED_PROFILE'):
+    standard_cxxflag += ' -fno-omit-frame-pointer'
+    standard_cppflag += ' -DBAIDU_RPC_ENABLE_CPU_PROFILER -DBAIDU_RPC_ENABLE_HEAP_PROFILER'
+    CONFIGS("baidu/third-party/tcmalloc@tcmalloc_V2.7.0.7_GCC820_4U3_K3_GEN_PD_BL@git_tag",  Libraries('libtcmalloc_and_profiler.a'))
+    CONFIGS('baidu/third-party/jemalloc@5.2.0-feed-gr-opp@git_branch', Libraries(''))
+    pass
+else:
+    CONFIGS('baidu/third-party/jemalloc@5.2.0-feed-gr-opp@git_branch')
+    CONFIGS('thirdsrc/tcmalloc@2.5.0.5977',Libraries(""))
+    CONFIGS('baidu/third-party/tcmalloc@tcmalloc_V2.7.0.7_GCC820_4U3_K3_GEN_PD_BL@git_tag',Libraries(""))
+    pass
+
+
+SET_GLOBAL_FLAG("BCLOUD_USE_PB3_CPP")
+if GET_GLOBAL_FLAG("BCLOUD_USE_PB3_CPP"):
+    standard_cppflag += ' -DECOM_DEBUGPF_NO_SNAPPY_IN_HEADERS'
+    xbox_generator = '$WORK_ROOT/baidu/im/xbox-client/plugin/xbox_generator_pb3'
+    xbuiltin_generator_2 = '../../../bc_out/baidu/im-as/xbuiltin/output/bin/xbuiltin-generator'
+    xbuiltin_generator_3 = '../../../bc_out/baidu/im-as/xbuiltin/output/bin/dict_code_gen_cpp'
+    yacl_generator = '../../../bc_out/baidu/im-as/yacl/output/bin/yacl_codegen_cpp'
+    mango_cgen = '../../../bc_out/baidu/im-as/mango/output/bin/cgen_cpp'
+
+    CONFIGS('baidu/im-as/mango@stable', NeedPreBuild())
+    if GET_BCLOUD_MACRO('XBUILTIN_COMPACT'):
+        CONFIGS('baidu/im-as/xbuiltin@expt-opt-v2', NeedPreBuild())
+    else:
+        CONFIGS('baidu/im-as/xbuiltin@stable', NeedPreBuild())
+    CONFIGS('baidu/im-as/yacl@stable',  NeedPreBuild())
+    CONFIGS('baidu/third-party/protobuf@3.18.0.arenastring.im@git_branch')
+    CONFIGS('baidu/third-party/toft@stable')
+    
+    DELETE_AUTO_LIBS(module="thirdsrc/protobuf", libs=["libprotobuf.a"])
+
+else:
+    xbox_generator = '$WORK_ROOT/baidu/im/xbox-client/plugin/xbox_generator'
+    xbuiltin_generator_2 = '../../../baidu/im-as/xbuiltin/tools/xbuiltin-generator'
+    xbuiltin_generator_3 = '../../../baidu/im-as/xbuiltin/dict_code_gen.py'
+    yacl_generator = '../../../baidu/im-as/yacl/yacl_codegen.py'
+    mango_cgen = '../../../baidu/im-as/mango/zcopy/cgen.py'
+
+    CONFIGS('baidu/im-as/mango@stable')
+    #CONFIGS('baidu/im-as/xbuiltin@stable')
+    if GET_BCLOUD_MACRO('XBUILTIN_COMPACT'):
+        CONFIGS('baidu/im-as/xbuiltin@expt-opt-v2')
+    else:
+        CONFIGS('baidu/im-as/xbuiltin@stable')
+    CONFIGS('baidu/im-as/yacl@stable')
+    CONFIGS('third-64/protobuf@protobuf_V2.4.1.1100_GCC820_4U3_K3_GEN_PD_BL')
+    CONFIGS('bdg/log/build-64/libs/toft@toft_1-0-3-0_PD_BL')
+    CONFIGS('bdg/log/build-64/libs/thirdparty/curl@1.0.0.0')
+    CONFIGS('bdg/log/build-64/libs/thirdparty/libdatrie@1.0.0.0')
+    CONFIGS('bdg/log/build-64/libs/thirdparty/stringencoders@1.0.0.0')
+
+#使用硬链接copy.
+CopyUsingHardLink(True)
+
+CONFIGS('baidu/ecom/debugpf@stable')
+#C预处理器参数.
+CPPFLAGS('-D_GNU_SOURCE -D__STDC_LIMIT_MACROS -DVERSION=\\\"1.9.8.7\\\"')
+CPPFLAGS('-D__const__= ')
+CPPFLAGS(r'-Dtypeof=__typeof__') #because the keyword typeof was replace by auto in c++11,so use __typeof__ instead
+
+#C编译参数.
+CFLAGS('-g -pipe -W -Wall -fPIC -fno-omit-frame-pointer')
+#C++编译参数.
+CXXFLAGS('-g -pipe -W -Wall -fPIC -fno-omit-frame-pointer -std=gnu++17')
+
+#IDL编译参数
+IDLFLAGS('--compack')
+
+#UBRPC编译参数
+UBRPCFLAGS('--compack --language=cxx')
+
+# cpu 打点必须打开
+SET_GLOBAL_FLAG('IM_CARRIER')
+
+#头文件路径.
+INCPATHS('$OUT_ROOT/baidu/native-ads/flow-control-lib')
+INCPATHS('$OUT_ROOT/baidu/native-ads/flow-control-lib/proto/')
+INCPATHS('$OUT_ROOT/baidu/native-ads/flow-control-lib/yacl_proto/')
+INCPATHS('. $OUT_ROOT/baidu/cm/interface/output/include/cm_interface '
+    './tools/include ./tools/pa/include ./framework/include ./strategy/include')
+#链接参数.
+LDFLAGS('-lpthread -lcrypto -lrt')
+
+#protobuf
+PROTOFLAGS('--proto_path=../../../baidu/im-as/xbuiltin/proto/',
+    '--proto_path=../../../baidu/im/xbox-client/proto/',
+    '--proto_path=$OUT_ROOT/baidu/im/xbox-client/output/include/',
+    '--proto_path=$OUT_ROOT/baidu/im-as/yacl/output/include/',
+    '--proto_path=../../../baidu/third-party/protobuf/include/',
+    '--proto_path=../../../baidu/uap-proto/dmp',
+    '--proto_path=../../../baidu/uap-utility/mizongsdk',
+    '--proto_path=../../../baidu/cm/interface',
+    '--proto_path=$WORK_ROOT/baidu/native-ads/rtaserver-interface/proto',
+    '--proto_path=$WORK_ROOT/baidu/native-ads/eyeserver-proto/proto',
+    '--proto_path=$WORK_ROOT/baidu/native-ads/tianlu-interface/proto',
+    '--proto_path=../../../baidu/feed-predictor/interface/proto',
+    '--proto_path=../../../baidu/native-ads/usercenter-interface/proto',
+    '--proto_path=../../../baidu/paddle-serving/sdk-cpp/proto',
+    '--proto_path=../../../baidu/base/baidu-rpc/protocol',
+    '--proto_path=../../../baidu/base/mcpack2pb',
+    '--proto_path=$OUT_ROOT/baidu/pa/dsp-interface/output/include',
+    '--proto_path=$OUT_ROOT/baidu/im/im-proto/proto/',
+    '--proto_path=$OUT_ROOT/baidu/native-ads/flow-control-lib/yacl_proto'
+    '--proto_path=$WORK_ROOT/public/mcpack2pb/',
+    '--proto_path=./proto',
+    '--plugin=protoc-gen-xbuiltin=%s --xbuiltin_out proto' % (xbuiltin_generator_2),
+    '--plugin=protoc-gen-xbox_generator=%s --xbox_generator_out proto' % (xbox_generator))
+
+COMPILER('gcc12')
+ENABLE_GLOBAL_FLAGS()
+
+CONFIGS('thirdsrc/snappy@1.0.5.100')
+
+CONFIGS('baidu/anti/enc-lib@master@git_branch')
+CONFIGS('baidu/app-search-webgis-lib/spatial-base@stable')
+CONFIGS("baidu/anti/antiservice-interface@master@git_branch")
+#CONFIGS('baidu/base/baidu-rpc@expt-proxyless-stable5')
+#CONFIGS('baidu/base/baidu-rpc@stable')
+CONFIGS('baidu/base/baidu-rpc@expt-hulu-arena')
+CONFIGS('baidu/base/bthread@stable')
+CONFIGS('baidu/base/bsl@stable')
+CONFIGS("baidu/base/ccode@ccode_3-5-47-3_PD_BL@git_tag")
+CONFIGS('baidu/base/common@stable')
+CONFIGS('baidu/base/comlog-plugin@stable')
+CONFIGS("baidu/base/compack@stable")
+CONFIGS('baidu/base/expframework@stable')
+CONFIGS('baidu/base/galileo@stable')
+CONFIGS("baidu/base/idlcompiler@stable")
+CONFIGS('baidu/base/mcpack2pb@stable')
+CONFIGS('baidu/base/protobuf-json@stable')
+CONFIGS('baidu/base/sofa-pbrpc@stable')
+CONFIGS('baidu/base/ub@stable')
+CONFIGS('baidu/base/ullib@stable')
+CONFIGS("baidu/base/urlparser@stable")
+
+CONFIGS("baidu/third-party/boost@boost_V1.63.0.1011_GCC82_4U3_K3_GEN_PD_BL@git_tag")
+CONFIGS('baidu/third-party/tbb@tbb_V2022.3.0.1_GCC12_6U3_K3_GEN_PD_BL@git_branch')
+#CONFIGS('third-64/boost@boost_1-63-0-101_PD_BL')
+CONFIGS('lib2-64/wordseg@1.2.6.22053@BCLOUD')
+
+#CONFIGS('baidu/rec-arch/rapidjson@rapidjson_1-0-1-2_PD_BL@git_tag')
+CONFIGS('baidu/rec-arch/flatbuffers-32bits@stable')
+CONFIGS('baidu/rec-arch/meditation-schema@stable')
+
+CONFIGS('baidu/im/im-lib@stable')
+CONFIGS('baidu/im/im-b2log@stable')
+CONFIGS('baidu/bdg/b2log_old@stable')
+CONFIGS('baidu/im/im-proto@stable', NeedPreBuild())
+CONFIGS("baidu/im/xbox-common@stable")
+CONFIGS('baidu/im/xbox-client@stable')
+
+CONFIGS('baidu/im-as/AServer@master@git_branch')
+CONFIGS('baidu/im-common/remix@master@git_branch')
+CONFIGS('baidu/im-common/fugue-lite@stable')
+CONFIGS('baidu/im-common/fugue@stable')
+CONFIGS('baidu/im-common/smart-flow@stable')
+
+CONFIGS('baidu/elib/ecommon-lib@stable')
+CONFIGS('baidu/im-common/mempool@stable')
+CONFIGS('baidu/im-common/bftl@master@git_branch')
+CONFIGS('baidu/im-common/lib@stable') 
+CONFIGS('baidu/im-common/ap-lib@stable')
+CONFIGS('baidu/im-common/ap-bs-lib@stable')
+CONFIGS('baidu/im-common/ap-ui-lib@stable')
+CONFIGS('baidu/im-common/route-lib@stable')
+CONFIGS('baidu/im-common/utlib@stable')
+CONFIGS('baidu/im-data/bcsvr-lib@stable')
+CONFIGS('baidu/native-ads/flow-control-lib@master@git_branch')
+CONFIGS('baidu/bes-engine/nearline-lib@stable')
+
+CONFIGS('baidu/native-ads/tiptop-interface@stable')
+CONFIGS('baidu/native-ads/tianlu-interface@stable')
+CONFIGS('baidu/fc-native-server/afd-bes-interface@master@git_branch')
+CONFIGS('baidu/cm/interface@master@git_branch')
+#CONFIGS('app/ecom/asp/asp-ui-proto@trunk')
+CONFIGS("baidu/im-common/asp-ui-proto@stable")
+CONFIGS('baidu/im-common/interface@stable') #v2
+CONFIGS('baidu/native-ads/feedas-proto@stable')
+CONFIGS('baidu/native-ads/interface@stable')
+CONFIGS('baidu/native-ads/tianlu-interface@stable')
+CONFIGS('baidu/native-ads/feedproxy-interface@stable')
+CONFIGS('baidu/native-ads/usercenter-interface@stable')
+CONFIGS('baidu/native-ads/customercenter-interface@stable')
+#CONFIGS('baidu/content-server/content-interface@master@git_branch')
+CONFIGS("baidu/content-server/content-interface@stable")
+CONFIGS('baidu/im-arm/mserver-interface@stable')
+CONFIGS('baidu/mbd-stgy-framework/sp-proto@stable')
+
+CONFIGS('baidu/native-ads/rtaserver-client@pre-stable')
+CONFIGS("baidu/native-ads/rtaserver-interface@stable");
+CONFIGS("baidu/native-ads/eyeserver-proto@stable");
+
+#CONFIGS('baidu/im-as/gstransport@expt-brpc-7')
+CONFIGS('baidu/im-as/gstransport@stable')
+#CONFIGS('baidu/im-as/gst-rpc@expt-brpc-4')
+CONFIGS('baidu/im-as/gst-rpc@stable')
+
+CONFIGS('baidu/im-goldengate/interface@stable')
+CONFIGS('baidu/im-goldengate/intentservice-interface@stable')
+CONFIGS('app/ecom/im/personal-center/base64-decode@base64-decode_1-0-3-370983_PD_BL')
+CONFIGS('app/ecom/im/upin/interface@trunk@BCLOUD')
+CONFIGS('baidu/uap-kaiwu/interface@stable')
+CONFIGS('baidu/uap-proto/dmp@stable')
+CONFIGS('baidu/uap-utility/mizongsdk@stable')
+CONFIGS('baidu/uas/interface@stable')
+
+CONFIGS('baidu/im-bs-lib/xdict@stable')
+
+CONFIGS('app/ecom/fcr/model/cvm-gbdt-predict@trunk@BCLOUD')
+CONFIGS("baidu/paddle-serving/sdk-cpp@stable")
+CONFIGS('baidu/im-predictor/predictor-api@stable')
+CONFIGS('baidu/nad-model/feeduserq-if@master@git_branch')
+CONFIGS("baidu/feed-predictor/interface@stable")
+
+CONFIGS('baidu/im-as/asplog-proto@master@git_branch')
+CONFIGS('baidu/cm-dc/interface@master@git_branch')
+CONFIGS('baidu/im-mri/trace@stable')
+CONFIGS('baidu/im-mri/interface@stable')
+CONFIGS('baidu/sonar/libtrace@stable')
+CONFIGS('baidu/im-as/fengsui-lib@stable')
+CONFIGS('baidu/im/tear@stable')
+
+CONFIGS("baidu/im/feedpat-interface@master@git_branch")
+CONFIGS('baidu/pa/dsp-utility@stable')
+CONFIGS('baidu/pa/dsp-interface@master@git_branch')
+CONFIGS('baidu/pa/pds-interface@stable')
+CONFIGS('baidu/pa/pdr-interface@stable')
+
+SET_GLOBAL_FLAG('ASERVER_2.0')
+
+svn_info = REPO_URL() 
+svn_revision = REPO_REVISION()
+
+if svn_info.find("trunk") != -1: 
+    feedas_version = "bcloud-feedas-trunk," + svn_revision
+else:
+    feedas_version = svn_info.split('/')[-1] + "," + svn_revision
+
+feedas_version = '-D__FEEDAS_VERSION_ID__=\'\"' + feedas_version + '\"\''
+
+feedas_incpath = '. $INC/yacl_proto $INC/dict_proto $INC/proto $OUT_ROOT/app/ecom/feed/feedas/proto $OUT_ROOT/app/ecom/feed/feedas/yacl_proto $OUT_ROOT/baidu/bes-se/adx-if/output/include/adx_interface $OUT_ROOT/baidu/cm/interface/output/include/cm_interface $OUT_ROOT/baidu/fc-native-server/afd-bes-interface/output/include/afd-bes-interface $OUT_ROOT/app/ecom/im/interface ./predictor/include ./tools/include ./tools/pa/include ./framework/include ./strategy/include/ $OUT_ROOT/baidu/sonar/interface/output/include/sonar/interface main/ $OUT_ROOT/baidu/cm-dc/interface ./smart_flow/base ./smart_flow/common ./smart_flow/node/DataPrepareStra ./smart_flow/node/MainStage $OUT_ROOT/baidu/native-ads/flow-control-lib/yacl_proto/ $OUT_ROOT/baidu/native-ads/flow-control-lib/proto/ $OUT_ROOT/baidu/native-ads/flow-control-lib $OUT_ROOT/baidu/anti/antiservice-interface/proto/anti_service'
+
+#==========================================
+# proto
+#==========================================
+proto_srcs = GLOB("./proto/*.proto")
+StaticLibrary('feedas_proto', 
+        Sources(proto_srcs,
+               CppFlags(standard_cppflag),
+               CxxFlags(standard_cxxflag, standard_gdbflag)
+            )
+        )
+
+HEADERS(GLOB_GEN_SRCS("./proto/*.h"), '$INC/proto')
+INCPATHS("$INC/proto")
+
+#==========================================
+# yacl_proto
+#==========================================
+protoc = '../../../baidu/third-party/protobuf/bin/protoc'
+protoc_gen_yacl_params = ' --proto_path=../../../baidu/third-party/protobuf/include --proto_path=./yacl_proto  --proto_path=../../../baidu/im-as/xbuiltin/proto --proto_path=../../../baidu/im-as/yacl/proto --plugin=protoc-gen-yacl=%s --yacl_out ./yacl_proto ' % (yacl_generator)
+protoc_gen_dependency = ' ./yacl_proto ../../../baidu/third-party/protobuf/include ../../../baidu/im-as/yacl/proto ../../../baidu/im-as/xbuiltin/proto ./proto ./yacl_proto ../../../baidu/third-party/protobuf/bin/protoc ../../../baidu/im-as/yacl/ %s' % (yacl_generator) 
+
+for proto in GLOB('yacl_proto/*.proto').split():
+    GenSources(protoc, protoc_gen_yacl_params + proto, proto + protoc_gen_dependency)
+
+if GET_GLOBAL_FLAG("BCLOUD_USE_PB3_CPP"):
+    GenSources('./feedas_gen_switches.py', '--enable_cpp_plugin true', './feedas_switches.conf' + protoc_gen_dependency)
+else:
+    GenSources('./feedas_gen_switches.py', '', './feedas_switches.conf' + protoc_gen_dependency)
+
+StaticLibrary('feedas_yacl_proto',
+    Sources(
+        GLOB_GEN_SRCS('./yacl_proto/*.yacl.cc'),
+        IncludePaths(feedas_incpath),
+        CppFlags(standard_cppflag),
+        CxxFlags(standard_cxxflag, standard_gdbflag)
+    ),
+)
+HEADERS(GLOB_GEN_SRCS("./yacl_proto/*.h"), '$INC/yacl_proto')
+INCPATHS("$INC/yacl_proto")
+
+#==========================================
+## dict_proto
+##==========================================
+protoc_gen_dict_params = ' --proto_path=../../../third-64/protobuf/include --proto_path=./dict_proto --proto_path=../../../baidu/im-as/xbuiltin/proto --plugin=protoc-gen-dict=%s --dict_out=dict_proto ' % (xbuiltin_generator_3)
+protoc_gen_dependency_for_dict = ' ./dict_proto ../../../third-64/protobuf/include ../../../baidu/im-as/xbuiltin/proto ../../../third-64/protobuf/bin/protoc ../../../baidu/im-as/xbuiltin/ %s' % (xbuiltin_generator_3)
+for proto in GLOB('dict_proto/*.proto').split():
+    GenSources(protoc, protoc_gen_dict_params + proto, proto + protoc_gen_dependency_for_dict)
+
+StaticLibrary('common_dict_proto',
+    Sources(
+        GLOB_GEN_SRCS("./dict_proto/*.dict.cc"),
+        CppFlags(standard_cppflag),
+        CxxFlags(standard_cxxflag, standard_gdbflag)))
+
+HEADERS(GLOB_GEN_SRCS('./dict_proto/*.h'), '$INC/dict_proto')
+INCPATHS("$INC/dict_proto")
+
+#==========================================
+# protoz
+#==========================================
+protoc = '../../../baidu/third-party/protobuf/bin/protoc'
+protoz_proto_paths = [
+    '--proto_path=../../../baidu/third-party/protobuf/include/',
+    '--proto_path=../../../baidu/base/mcpack2pb',
+    '--proto_path=./proto/',
+    '--proto_path=../../../baidu/im-as/mango/proto',
+    '--proto_path=../../../baidu/im-as/mango/zcopy',
+    '--proto_path=../../../baidu/feed-predictor/interface/proto',
+    '--proto_path=../../../baidu/paddle-serving/sdk-cpp/proto',
+    '--proto_path=../../../baidu/base/baidu-rpc/protocol',
+    '--proto_path=../../../baidu/native-ads/usercenter-interface/proto',
+    '--proto_path=../../../baidu/content-server/content-interface/proto',
+]
+if GET_GLOBAL_FLAG("BCLOUD_USE_PB3_CPP"):
+    gen_code = ' --cpp_out ./proto/ --plugin=protoc-gen-protoz=' + mango_cgen + ' --protoz_out=true:./proto/ '
+else:
+    gen_code = ' --cpp_out ./proto/ --plugin=protoc-gen-protoz=' + mango_cgen + ' --protoz_out ./proto/ '
+gen_protoz = gen_code + ' '.join(protoz_proto_paths) + ' '
+gen_protoz_dependency = [
+    '../../../baidu/third-party/protobuf/include/',
+    '../../../baidu/base/mcpack2pb',
+    './proto',
+    '../../../baidu/im-as/mango/zcopy/',
+    '../../../baidu/im-as/mango/proto',
+    '../../../baidu/feed-predictor/interface/proto',
+    '../../../baidu/paddle-serving/sdk-cpp/proto',
+    '../../../baidu/base/baidu-rpc/protocol/baidu/rpc',
+    '../../../baidu/native-ads/usercenter-interface/proto',
+    '../../../baidu/content-server/content-interface/proto',
+    mango_cgen
+]
+gen_protoz_protos = [
+    '../../../baidu/feed-predictor/interface/proto/eureka_user_session_interface.proto',
+    '../../../baidu/feed-predictor/interface/proto/predictor_interface.proto',
+    '../../../baidu/feed-predictor/interface/proto/predictor_api.proto',
+    '../../../baidu/base/mcpack2pb/idl_options.proto',
+    '../../../baidu/paddle-serving/sdk-cpp/proto/pds_option.proto',
+    '../../../baidu/third-party/protobuf/include/google/protobuf/descriptor.proto',
+    '../../../baidu/base/baidu-rpc/protocol/baidu/rpc/itp_header.proto',
+    '../../../baidu/native-ads/usercenter-interface/proto/usercenter_interface.proto',
+    '../../../baidu/content-server/content-interface/proto/content_server.proto',
+]
+for proto in gen_protoz_protos:
+    GenSources(protoc, gen_protoz + proto, proto + ' ' + ' '.join(gen_protoz_dependency) + ' ')
+
+HEADERS(GLOB_GEN_SRCS("./proto/*.pbz.h"), '$INC/proto')
+HEADERS(GLOB_GEN_SRCS("./proto/baidu/rpc/*.h"), '$INC/proto/baidu/rpc')
+HEADERS(GLOB_GEN_SRCS("./proto/google/protobuf/*.h"), '$INC/proto/google/protobuf')
+
+StaticLibrary('feedas_protoz',
+              Sources(GLOB_GEN_SRCS('./proto/*.pbz.cc ./proto/baidu/rpc/*.pbz.cc ./proto/google/protobuf/*.pbz.cc'),
+              IncludePaths('$OUT/include/proto'),
+              CppFlags(standard_cppflag),
+              CxxFlags(standard_cxxflag, standard_gdbflag)
+              ),
+)
+
+user_sources = GLOB('src/*.cpp predictor/src/*.cpp tools/src/*.cpp tools/*/src/*.cpp '
+'framework/src/*.cpp strategy/src/*.cpp main/feedas_service.cpp '
+'smart_flow/*/*.cpp smart_flow/*/*/*.cpp '
+)
+
+##==========================================
+## feedas 
+##==========================================
+
+StaticLibrary('feedas_version',
+        Sources(
+            'main/version.cpp',
+            IncludePaths(feedas_incpath),
+            CppFlags(standard_cppflag, feedas_version),
+            CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        LinkFlags(standard_linkflag),
+)
+
+##=========================================
+## lib feedas
+##=========================================
+StaticLibrary('feedas',
+        Sources(
+            user_sources,
+            IncludePaths(feedas_incpath),
+            CppFlags(standard_cppflag, " -DENABLE_BESPROXY_NANO_SERVICE"),
+            CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        LinkFlags(standard_linkflag),
+)
+
+SET_BCLOUD_MACRO('ENABLE_BESPROXY_NANO_SERVICE')
+if GET_BCLOUD_MACRO('ENABLE_BESPROXY_NANO_SERVICE'):
+    ### bb --with-patch-list='baidu/native-ads/besproxy' --set-bcloud-macro='ENABLE_BESPROXY_NANO_SERVICE'
+    
+    CONFIGS('baidu/native-ads/besproxy@stable')
+    DELETE_AUTO_LIBS(module="baidu/native-ads/besproxy")
+
+    Application('feedas',
+            Sources(
+                'main/main.cpp',
+                IncludePaths(feedas_incpath),
+                CppFlags(standard_cppflag),
+                CxxFlags(standard_cxxflag, standard_gdbflag)
+            ),
+            AheadWholeArchives('$OUT/lib/libfeedas.a'),
+            AheadWholeArchives('$OUT/lib/libfeedas_version.a'),
+            Libraries('$OUT_ROOT/baidu/im-common/remix/output/lib/libremix_no_main.a'),
+            Libraries('$OUT/lib/libfeedas_proto.a'),
+            Libraries('$OUT/lib/libfeedas_yacl_proto.a'),
+            Libraries('$OUT/lib/libfeedas_protoz.a'),
+            Libraries('$OUT/lib/libcommon_dict_proto.a'),
+            AheadWholeArchives('$OUT_ROOT/baidu/native-ads/besproxy/output/lib/libbesproxy.a'),
+            Libraries('$OUT_ROOT/baidu/native-ads/besproxy/output/lib/libbesproxy_yacl_proto.a'),
+            LinkFlags(standard_linkflag),
+    )
+else:
+    Application('feedas',
+            Sources(
+                'main/main.cpp',
+                IncludePaths(feedas_incpath),
+                CppFlags(standard_cppflag),
+                CxxFlags(standard_cxxflag, standard_gdbflag)
+            ),
+            AheadWholeArchives('$OUT/lib/libfeedas.a'),
+            WholeArchives('$OUT/lib/libfeedas_version.a'),
+            Libraries('$OUT_ROOT/baidu/im-common/remix/output/lib/libremix_no_main.a'),
+            Libraries('$OUT/lib/libfeedas_proto.a'),
+            Libraries('$OUT/lib/libfeedas_yacl_proto.a'),
+            Libraries('$OUT/lib/libfeedas_protoz.a'),
+            Libraries('$OUT/lib/libcommon_dict_proto.a'),
+            LinkFlags(standard_linkflag),
+    )
+
+#StaticLibrary('feedas_simulation',
+#        Sources(
+#            GLOB('src/*.cpp tools/src/*.cpp tools/*/src/*.cpp framework/src/*.cpp '),
+#            IncludePaths(feedas_incpath),
+#            CppFlags(simulation_cppflag),
+#            CxxFlags(standard_cxxflag)
+#        ),
+#        Libraries(''),
+#        LinkFlags(standard_linkflag),
+#)
+
+#==========================================
+# stub_tools
+#==========================================
+#parser_cxxflag='-ggdb -pipe -fPIE -pthread -Wall -Wno-unused-parameter -Wformat -Wconversion -Wdeprecated'
+#Application('../../simulator/simulator_mapper',
+#        Sources(
+#           GLOB('simulator/src/simulation_parser_map.cpp'),
+#           IncludePaths('simulator/include $OUT/include/proto', feedas_incpath),
+#           CppFlags(simulation_cppflag),
+#           CxxFlags(parser_cxxflag, standard_gdbflag)
+#        ),
+#        Libraries('$OUT/lib/libfeedas_proto.a'),
+#        Libraries('$OUT/lib/libfeedas_protoz.a'),
+#        Libraries('$OUT_ROOT/baidu/im-common/remix/output/lib/libremix_no_main.a'),
+#        LinkFlags(standard_linkflag),
+#)
+
+#Application('../../simulator/simulator_reducer',
+#        Sources(
+#           GLOB('simulator/src/reducer.cpp'),
+#           IncludePaths('simulator/include $OUT/include/proto $OUT/include/yacl_proto strategy/src', feedas_incpath),
+#           CppFlags(simulation_cppflag),
+#           CxxFlags(parser_cxxflag, standard_gdbflag)
+#        ),
+#        Libraries('$OUT/lib/libfeedas_proto.a'),
+#        Libraries('$OUT/lib/libfeedas_yacl_proto.a'),
+#        Libraries('$OUT/lib/libfeedas_simulation.a'),
+#        Libraries('$OUT_ROOT/baidu/im-common/remix/output/lib/libremix_no_main.a'),
+#        LinkFlags(standard_linkflag),
+#)
+
+Application('all_stubs/feed_proxy_stub', 
+        Sources(
+           GLOB('stub_tools/feed_proxy_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries(''),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/new_predictor_stub',
+        Sources(
+           GLOB('stub_tools/new_predictor_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries(''),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/feedpat_stub', 
+        Sources(
+           GLOB('stub_tools/feedpat_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries(''),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/pa_jd_updater_stub', 
+        Sources(
+           GLOB('stub_tools/pa_jd_updater_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries(''),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/rtaserver_stub',
+        Sources(
+           GLOB('stub_tools/rtaserver_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries('$OUT/lib/libfeedas_proto.a'),
+        Libraries('$OUT/lib/libfeedas_yacl_proto.a'),
+        Libraries('$OUT/lib/libfeedas_protoz.a'),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/eyeserver_stub',
+        Sources(
+           GLOB('stub_tools/eyeserver_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries('$OUT/lib/libfeedas_proto.a'),
+        Libraries('$OUT/lib/libfeedas_yacl_proto.a'),
+        Libraries('$OUT/lib/libfeedas_protoz.a'),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/adrest_stub', 
+        Sources(
+           GLOB('stub_tools/adrest_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries(''),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/mixer_tester',
+        Sources(
+           GLOB('stub_tools/mixer_tester.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries('$OUT/lib/libfeedas_proto.a'),
+        Libraries('$OUT/lib/libfeedas_yacl_proto.a'),
+        Libraries('$OUT/lib/libfeedas_protoz.a'),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/xbm_pb_stub',
+        Sources(
+           GLOB('stub_tools//xbm_pb_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries(''),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/client_redis_stub',
+        Sources(
+           GLOB('stub_tools/redis_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries('$OUT/lib/libfeedas_proto.a'),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/ls_client_redis_stub',
+        Sources(
+           GLOB('stub_tools/litesearch_redis_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries('$OUT/lib/libfeedas_proto.a'),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/meta_info_stub',
+        Sources(
+           GLOB('stub_tools/meta_info_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries(''),
+        LinkFlags(standard_linkflag),
+)
+
+Application('all_stubs/intentservice_stub', 
+        Sources(
+           GLOB('stub_tools/intentservice_stub.cpp'),
+           IncludePaths(feedas_incpath),
+           CppFlags(standard_cppflag),
+           CxxFlags(standard_cxxflag, standard_gdbflag)
+        ),
+        Libraries(''),
+        LinkFlags(standard_linkflag),
+)
+
+OUTPUT("env","$OUT")
+OUTPUT("cts/base_env/conf","$OUT/unittest")
+
+DELETE_AUTO_LIBS(module="baidu/im-common/asp-interface", libs=["libasp_im.a"])
+DELETE_AUTO_LIBS(module="thirdsrc/openssl", libs=["libcrypto.a"])
+DELETE_AUTO_LIBS(module="baidu/im-common/fugue-lite", exclude=["libfugue-lite-bthread.a"])
+DELETE_AUTO_LIBS(module="thirdsrc/libcurl", libs=["libcurl.a"])
+DELETE_AUTO_LIBS(module="thirdsrc/glog", libs=["libglog.a"])
+DELETE_AUTO_LIBS(module="baidu/third-party/libcurl", libs=["libcurl.a"])
+DELETE_AUTO_LIBS(module="baidu/third-party/openssl", libs=["libcrypto.a"])
+
+
+DISABLE_NEED_PREBUILD('baidu/cm/interface')
+DISABLE_NEED_PREBUILD('baidu/im/rf-interface')
+DISABLE_NEED_PREBUILD('baidu/native-ads/tianlu-interface')
+DISABLE_NEED_PREBUILD('baidu/simpledb/upin-interface')
+DISABLE_NEED_PREBUILD('baidu/sonar/interface')
+DISABLE_NEED_PREBUILD('baidu/uap-proto/dmp')
+DISABLE_NEED_PREBUILD('baidu/bes-se/adx-if')
+DISABLE_NEED_PREBUILD('baidu/im-predictor/predictor-api')
+DISABLE_NEED_PREBUILD('baidu/im/feedpat-interface')
+DISABLE_NEED_PREBUILD('baidu/im/lurlq-interface')
+DISABLE_NEED_PREBUILD('baidu/impl-model/portrait-interface')
+DISABLE_NEED_PREBUILD('baidu/native-ads/interface')
+DISABLE_NEED_PREBUILD('baidu/pa/common-interface')
+DISABLE_NEED_PREBUILD('baidu/pa/pdr-interface')
+DISABLE_NEED_PREBUILD('baidu/pa/pds-interface')
+DISABLE_NEED_PREBUILD('baidu/pa/dsp-interface')

@@ -1,0 +1,19 @@
+import "xbox_option.proto";
+package feed.feedas.user_intention;
+
+message UserIntentionQueryItem {
+    required bytes entity = 1;
+    required float click = 2;
+    required uint32 click_timestamp = 3;
+}
+
+message UserIntentionQueryList {
+    repeated UserIntentionQueryItem user_intention_query_items = 1;
+    option (xbox.options).generate_xbox = true;
+}
+
+message UserIntentionQuery2Entity {
+    repeated bytes query_entities = 1;
+    option (xbox.options).generate_xbox = true;
+}
+

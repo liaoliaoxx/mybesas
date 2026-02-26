@@ -1,0 +1,24 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message FlowControlBusiness {
+    // 0 代表观星 GPU 流控
+    required uint32 business_index = 1[(yacl.key) = true];                 // 业务编号
+    optional uint32 need_flow_control = 2[default = 1];                    // 1 代表需要流控，2 代表不需要流控
+}
+
+message BesasIsp {
+    required bytes besas_isp_name = 1[(yacl.key) = true];                  // 机房名称
+    repeated FlowControlBusiness business = 2;                             // 业务信息
+}
+
+message BesasPlat {
+    required bytes besas_plat_name = 1[(yacl.key) = true];                 // 平台名称
+    repeated BesasIsp besas_isp = 2;                                       // 机房信息
+}
+
+// besas 中主要流控 message
+message FlowControlConf {
+    repeated BesasPlat besas_plat = 1;                                      // 平台信息
+    option (yacl.yacl_conf_file) = true;
+};

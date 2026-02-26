@@ -1,0 +1,22 @@
+import "xbox_option.proto";
+package feed.feedas.video.feature;
+
+message VideoOccasion {
+    required uint32 position_x      = 1;    //位置参数x
+    required uint32 position_y      = 2;    //位置参数y
+    required uint32 start_time      = 3;    //开始时间
+    required uint32 duration        = 4;    //展现时长
+    required uint32 type            = 5;    //广告类型
+};
+
+message VideoKeyword {
+    required bytes text             = 1;
+    required uint32 weight          = 2;
+    required uint32 source          = 3;
+}
+
+message VideoFeature{
+    repeated VideoOccasion occasions        = 1;
+    repeated VideoKeyword keywords          = 2;
+    option (xbox.options).generate_xbox     = true;
+};

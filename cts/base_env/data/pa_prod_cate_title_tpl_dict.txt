@@ -1,0 +1,3 @@
+0	1978292722	862459259	82942092	cate_1	sub_cate_1	third_cate_1	[	2126688130	opt_title_1_${category}	1.6	788498398	opt_title_2_${thirdCategory}	1.5	1992777452	buy ${name} in ${brand}	1.2	1456361580	opt_title_4	1.1	]
+0	1978292722	862459259	82942093	cate_1	sub_cate_1	third_cate_2	[	2126688130	opt_title_1_${category}	0.6	788498398	opt_title_2_${thirdCategory}	0.5	1992777452	buy ${name} in ${brand}	0.2	1456361580	opt_title_4	0.1	]
+0	1978292723	862459260	82942094	cate_2	sub_cate_2	third_cate_3	[	1898791619	opt_title_1_${non_exist_key}	1.6	]

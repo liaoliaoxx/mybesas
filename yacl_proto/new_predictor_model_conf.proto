@@ -1,0 +1,77 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message NewSchemaSet {
+    repeated string schemas = 1;
+    optional string reserved = 2;
+};
+
+message QNameSet {
+    repeated string name = 1;
+};
+
+message PredictorCacheModelSrcConf {
+    required uint32 src_id = 1[(yacl.key) = true];
+    // model内配置准入use_predictor_cache，打开后允许存写redis, 并且使用cache结果填充, 只允许配置0/1
+    optional uint32 use_predictor_cache = 2;
+    // qdiff模式，打开后会同时访问redis和观星，取两者的结果比较并且落日志,只允许配置0/1
+    optional uint32 qdiff_mode = 3;
+    // time to live, redis存储生命周期,单位秒
+    optional uint32 ttl_sec = 4;
+}
+
+message NewSeparateModelConf {
+    required string     model_name = 1[(yacl.key) = true];
+    optional string     cmd = 2;
+    optional uint32     enabled = 3;
+    optional NewSchemaSet  query_schemas = 4;
+    optional NewSchemaSet  pair_schemas = 5;
+    //非来源于广告的pair数据需要自定义handler处理
+    optional NewSchemaSet  extra_pair_schemas = 6;
+    optional string     response_handler = 7;
+    optional string     predict_condition = 8;
+    // 模块名
+    optional string     module_name = 9;
+    optional uint32     model_id = 10[default=0];
+    optional uint32     model_gid = 11[default=0];
+    optional uint32     adv_list = 12[default=0];
+    optional uint32     package_size = 13[default=40, (yacl.yacl_field_condition) = true];
+    optional string     adv_list_name = 14;
+    optional string     gst_id = 15;
+    optional string     subcmd = 16;
+    optional uint32     send_priority = 17[default=500];
+    optional uint32     recv_priority = 18[default=500];
+    optional QNameSet   q_name_set = 19;
+    optional string     predict_condition_ad = 20;
+    optional uint32     assistq_type = 21[default=0];
+    optional uint32     antiq_type = 22[default=0];
+    optional uint32     vvq_type = 23[default=0];
+ 
+    optional uint32     ignore_set_ovlexp = 24[default = 0];
+    optional string     adv_response_handler = 25;
+    optional uint32     enable_pack = 26[default = 0];
+
+    optional uint32     trace_latency = 27[default = 0]; // 开启鹰眼 latency 记录
+    repeated PredictorCacheModelSrcConf predictor_cache_model_src_conf = 28; // 启用观星cache配置
+    optional uint32     model_stage = 29; // 模型请求阶段
+    optional uint32     is_skipping_inheritor_advs = 30; // 是否跳过不需要请求观星的广告
+    optional NewSchemaSet auto_query_schemas = 31;
+    optional string gpucmd = 32;
+    optional string a30_gpucmd = 33;
+    optional int32 flow_control_buz_idx = 34[default = -1];
+};
+
+// NewPredictPhase的含义是某一个请求阶段，每一个阶段可以请求多个q
+message NewPredictPhase {
+    required string            phase_name = 1[(yacl.key) = true];
+    repeated NewSeparateModelConf models = 2;
+}
+
+message NewPredictorModelConf {
+
+    // 类似于mixer中的qs_if阶段，整体统一请求一批q
+    repeated NewPredictPhase new_predict_phases = 1;
+
+    option (yacl.ovlexp_accelerate_array_depth) = 2;
+    option(yacl.yacl_conf_file) = true;
+};

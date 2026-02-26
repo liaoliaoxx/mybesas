@@ -1,0 +1,8 @@
+import "xbox_option.proto";
+package feed.feedas.cuidrichqratio;
+
+message UserRichqRatio {
+    required float richq_ratio = 1;
+    optional uint32 source = 2;
+    option (xbox.options).generate_xbox = true;
+};

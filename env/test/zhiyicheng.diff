@@ -1,0 +1,12 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_dynamic_quota:1"
+
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_dynamic_quota:0"
+
+
+[besas_data_diff]
+

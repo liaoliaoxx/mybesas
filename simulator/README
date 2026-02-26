@@ -1,0 +1,39 @@
+1.模拟实验
+1)修改./conf_diff，配置好实验参数
+2)修改./autogen.sh 中的HADOOP_HOME,INPUT_HDFS_PATH,OUTPUT_HDFS_PATH
+3)修改./taihang.sh 中的hadoop
+4)执行 sh autogen.sh thrd_exp    ,备注(thrd_exp为conf_diff中的参数组名字)
+最后结果在./result.txt
+cmatch  rank    quota_name      base    param1
+585     1       pcharge      15.768500       15.768500
+585     1       cpm          4.475420        4.475420
+585     1       ctr          13163.000000    13163.000000
+585     1       ocpm         4.475420        4.475420
+585     1       show         1.000000        1.000000
+585     1       pcpm         33.299938       33.299938
+585     1       orictr       13163.000000    13163.000000
+585     1       charge       2.119243        2.119243
+585     1       ocharge      2.119243        2.119243
+
+
+2.排查
+在1的基础上，还需要执行的步骤
+1)./conf/data_prepare.diff, 将simulator_output_type改成对应值
+例
+gflags.conf -d "simulator_output_type=4"
+gflags.conf -u "simulator_output_type=3"
+说明:
+enum simulator_output_type {
+     ALL = 1, 输出请求信息， 线上返回广告信息，线下模拟结果信息
+     ONLINE = 2, 输出请求信息， 线上返回广告信息，
+     SIMULATOR = 3, 输出请求信息， 线下模拟结果信息
+     ONLY_QUOTA = 4 输出实验结果，默认值
+};
+
+2)修改./autogen.sh中map,reducer任务个数
+结果在./autogen.sh中指定的output中
+
+3. 高级使用
+./conf/data_prepare.diff
+1)当data_prepare中新增插件后，需要将对应插件设置alive:0的逻辑写入./conf/data_prepare.diff中
+2)./conf/data_prepare.diff,可以设置参数组公共配置。 但不可以ci到svn

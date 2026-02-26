@@ -1,0 +1,6 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message MinbidWhitelist{
+    optional uint32 ideaid = 1;
+    option (xbuiltin.xkey) = "ideaid";
+};

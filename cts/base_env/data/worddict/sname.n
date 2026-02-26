@@ -1,0 +1,3 @@
+hash_num : 91
+node_num : 180
+cur_code : 180

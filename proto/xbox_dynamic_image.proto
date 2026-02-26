@@ -1,0 +1,17 @@
+import "xbox_option.proto";
+package feed.feedas.dynamic_image;
+
+message ImageInfo {
+    required bytes csid         = 1; // image csid
+    required bytes url          = 2; // image url
+    optional uint32 ver         = 3; // image exp version
+    optional uint32 pos         = 4; // image position for storyline
+    optional uint32 src         = 5; // image source 
+    optional bytes ext_info     = 6; // placeholder
+};
+message DynamicImageContent {
+    repeated ImageInfo img_info = 1;
+    optional bytes idea_info    = 2; // placeholder
+
+    option (xbox.options).generate_xbox = true;
+};

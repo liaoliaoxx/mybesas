@@ -1,0 +1,12 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+// 标题替换实验配置
+message PaTitleCheckReplaceConf {
+
+    // 实验版本号
+    optional uint32 title_check_replace_version = 1;
+
+    option(yacl.yacl_conf_file) = true;
+}

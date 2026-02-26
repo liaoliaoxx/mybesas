@@ -1,0 +1,6 @@
+import "xbox_option.proto";
+package feed.feedas.xbox_material_content;
+message MaterialContent{
+    required bytes material = 1;
+    option (xbox.options).generate_xbox = true;
+}

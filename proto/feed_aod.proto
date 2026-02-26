@@ -1,0 +1,15 @@
+import "xbox_option.proto";
+package feed.feedas.aod.user;
+
+message ReplaceWord {
+    optional bytes anti_sex       = 1;  // 反向性别
+    optional bytes work_place     = 2;  // 工作地
+    optional bytes hot_game       = 3;  // 热门游戏
+    optional bytes close_person   = 4;  // 亲密人群
+    optional bytes money_scene    = 5;  // 用钱场景
+    optional bytes subway_station = 6;  // 地铁站
+    optional bytes social_circle  = 7;  // 社交圈
+    optional bytes mall           = 8;  // 商场
+
+    option (xbox.options).generate_xbox = true;
+};

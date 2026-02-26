@@ -1,0 +1,47 @@
+package feed.feedas.style_optimization_request;
+
+message StyleCandidates { 
+    repeated TemplateCandidates template_candidates = 1;    // 主模板候选集，筛选出其中之一
+}
+
+// 主模板
+message TemplateCandidates {
+    optional bytes template_id = 1; // 主模板ID
+    repeated ChildTemplateGroup child_template_groups = 2; // 主模板下可能有多个子模板组，每个子模板组筛选出一个子模板
+    repeated SlotCandidates slot_candidates = 3; // 可优选槽位，每个槽位都筛选出一个组件
+    repeated Plugin legal_plugins = 4;    // 合规组件，上游下发，不用筛选
+    optional uint32 template_type = 5; // 主模板类型，1 图片，2 视频
+}
+
+// 子模板组
+message ChildTemplateGroup {
+    optional bytes child_template_group_id = 1; // 子模板组ID
+    repeated ChildTemplateCandidates child_template_candidates = 2; // 子模板候选集，筛选出其中之一
+}
+
+// 子模板
+message ChildTemplateCandidates {
+    optional bytes child_template_id = 1; // 子模板ID
+    repeated SlotCandidates slot_candidates = 2; // 可优选槽位，每个槽位都筛选出一个组件
+    repeated Plugin legal_plugins = 3;    // 合规组件，上游下发，不用筛选
+    optional uint32 template_type = 4; // 子模板类型，1 图片，2 视频
+}
+
+// 可优选槽位
+message SlotCandidates {
+    optional bytes slot_id = 1;  // 槽位ID
+    repeated Plugin plugin_candidates = 2;    //优选组件，筛选出其中之一
+}
+
+// 组件
+message Plugin {
+    optional bytes plugin_id = 1;    // 组件ID 
+    repeated PluginParam plugin_param_candidates = 2;   // 组件参数组，每个参数组筛选出一个参数
+    repeated PluginParam legal_params = 3; // 合规参数，上游下发，不用筛选
+}
+
+// 参数
+message PluginParam {
+    optional bytes name = 1;    // 参数名
+    repeated bytes val = 2; // 参数取值
+}

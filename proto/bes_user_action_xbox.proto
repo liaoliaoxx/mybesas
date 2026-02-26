@@ -1,0 +1,56 @@
+import "xbox_option.proto";
+package feed.feedas.bes_user_action_xbox;
+
+message BesUserActionData {
+    optional bytes visit_days = 1;
+    optional bytes visit_days_last_week = 2;
+    optional bytes visit_seq_last_week_by_weekday = 3;
+    optional bytes visit_seq_last_week_by_time = 4;
+    optional bytes visit_hours = 5;
+    optional bytes visit_hours_last_week = 6;
+    optional bytes visit_hours_holiday = 7;
+    optional bytes visit_hours_1day_ago_holiday = 8;
+    optional bytes visit_hours_1day_later_holiday = 9;
+    optional bytes top_freq_visit_hour = 10;
+    optional bytes top_freq_visit_weekday = 11;
+    optional bytes visit_hours_by_weekday = 12;
+    optional bytes data_date = 13;
+    optional bytes data_type = 14;
+};
+
+message BesUserAction {
+    optional bytes bes_user_action_info = 1;
+    repeated BesUserActionData user_action_data = 2;
+    optional bytes k_appsid_visit_count = 3;
+    optional bytes k_appsid_visit_days = 4;
+    optional bytes k_appsid_visit_days_last_week = 5;
+    optional bytes k_appsid_visit_hours = 6;
+    optional bytes k_appsid_visit_hours_last_week = 7;
+    repeated bytes k_appsid_visit_hours_by_weekday = 8;
+    optional bytes k_appsid_visit_gap_first_days = 9;
+    optional bytes k_appsid_visit_gap_last_days = 10;
+    optional bytes k_novel_visit_days = 11;
+    optional bytes k_novel_visit_hours = 12;
+    optional bytes k_shop_visit_days = 13;
+    optional bytes k_shop_visit_gap_last_days = 14;
+    optional bytes k_shop_visit_top_freq_hour = 15;
+    optional bytes watch_video_gap_first_day = 16;
+    optional bytes watch_pay_video_gap_first_day = 17;
+    optional bytes watch_video_gap_last_day = 18;
+    optional bytes watch_pay_video_gap_last_day = 19;
+    optional bytes watch_length_lw = 20;
+    optional bytes watch_pay_length_lw = 21;
+    optional bytes watch_length_lm = 22;
+    optional bytes watch_pay_length_lm = 23;
+    optional bytes watch_free_pay_days_lw = 24;
+    optional bytes watch_video_id_lm = 25;
+    optional bytes watch_video_id_lw = 26;
+    optional bytes watch_pay_video_days_lw = 27;
+    optional bytes watch_pay_video_days_lm = 28;
+    optional bytes gs_pay_userid_fea = 29;
+    optional bytes gs_pay_trade2_fea = 30;
+
+    option (xbox.options).generate_xbox = true;
+}
+
+

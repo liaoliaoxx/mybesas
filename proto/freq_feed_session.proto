@@ -1,0 +1,48 @@
+package user_gate.freq_feed_session;
+
+message SrcInfo {
+    optional uint32 cmatch = 1;
+    repeated Adv    advs   = 2;
+    repeated Pv     pvs    = 3;
+};
+
+message Pv {
+    optional uint64 search_time = 1;  // search time
+    optional bytes  query       = 2;  // ASPLog(pv)
+};
+
+message PaFeedAdvInfo {
+    repeated uint64 product_list = 1;
+};
+
+message Adv {
+    optional uint64 show_time  = 1;       // show time
+    optional uint64 eshow_time = 2;       // eshow time
+    optional bytes  query      = 3;       // ASPLog
+    optional uint64 winfoid    = 4;       // wd
+    optional uint64 ideaid     = 5;       // apres(0)
+    optional uint64 planid     = 6;       // apres(8)
+    optional uint32 userid     = 7;       // apres(9)
+    repeated uint32 mt_id      = 8;       // apres(1)
+    optional bytes  title      = 9;       // apres(2)
+    optional bytes  subject    = 10;      // apres(19)
+    optional bytes  brand      = 11;      // apres(20)
+    optional bytes  fdmcid     = 12;      // apres(17)
+    optional uint32 match_type = 13;      // apres(14)
+    optional bytes  word       = 14;      // apres(16)
+    optional bytes  triggered_query = 15; // apres(18)
+    optional PaFeedAdvInfo pa_feed_adv_info = 16; // pa
+    repeated uint64 csids     = 17;
+    optional bool is_click     = 18[default = false];
+    optional uint64 title_sign = 19;
+    optional uint64 brand_sign = 20;
+    optional uint64 streaming_start_time = 21;
+    optional uint64 streaming_end_time = 22;
+    optional uint64 xbox_receive_ts = 23;
+    optional uint32 refresh_state = 24;
+};
+
+message FreqFeedSessionDict {
+    repeated SrcInfo src_infos = 1;
+    optional uint32 pv_nums = 2;
+};

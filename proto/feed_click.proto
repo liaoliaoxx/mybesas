@@ -1,0 +1,16 @@
+package rec.uudm;
+
+message FeedClick {
+    required uint64 rid = 1;
+    required uint64 ts = 2;       // ms或s 时间戳
+    optional float duration = 3;  // 秒
+    optional int32 page_type = 4; // 1: list_page 2: landing_page
+    optional int32 st = 5;        // 1: news, 2:sv, default no this field, 应用于混合readlist区分来源
+    optional int32 rid_type = 6;  // 用于垂类readlist区分类型用，默认无字段;
+    optional float q_score = 7;   // 精排q值
+    optional bytes pd = 38;        // 产品线（必须要和ums接口对应的序号一致，不然无法解析）
+};
+
+message UserFeedClick {
+    repeated FeedClick beha = 1;
+};

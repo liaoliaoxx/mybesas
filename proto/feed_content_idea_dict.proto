@@ -1,0 +1,39 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+message ContentIdeaMaterial {
+    required bytes title = 1;
+    required uint64 title_sign = 2;
+    required bytes urls = 3;
+    required bytes csids = 4;
+    required uint32 mt_id = 5;
+    required bytes citys = 6;
+}
+
+message FeedContentIdeaDict {
+    required uint64 unit_id = 1;
+    repeated ContentIdeaMaterial materials = 2;
+
+    option(xbuiltin.xkey) = "unit_id";
+};
+
+message ContentIdeaMaterialVideo {
+    required bytes title = 1;
+    required uint64 title_sign = 2;
+    required bytes urls = 3;
+    required bytes csids = 4;
+    required uint32 mt_id = 5;
+    required bytes citys = 6;
+    required bytes target_url = 7;
+    required bytes video_url = 8;
+    required uint64 video_sign = 9;
+    required uint32 duration = 10;
+}
+
+message FeedContentIdeaDictVideo {
+    required uint64 unit_id = 1;
+    required float flowratio = 2;
+    repeated ContentIdeaMaterialVideo materials = 3;
+
+    option(xbuiltin.xkey) = "unit_id";
+};

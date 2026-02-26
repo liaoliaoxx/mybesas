@@ -1,0 +1,12 @@
+{
+    "reserved": {
+        "siteid": ${siteid},
+        "sjhAppid": ${sjhAppid}
+    },
+    "pictures": ${PIC_ITEM_LIST|NONE},
+    "mt": 16523,
+    "title": "${title}",
+    "url": "${targetUrl}",
+    "brand": "${brand}",
+    "na_url": "${naUrl}"
+}

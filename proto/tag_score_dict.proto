@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message TagScoreDict{
+    optional uint32 tag = 1;
+    optional float ocpc_score = 2;
+    optional float cpc_score = 3;
+    option (xbuiltin.xkey) = "tag";
+}

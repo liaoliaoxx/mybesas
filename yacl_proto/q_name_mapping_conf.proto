@@ -1,0 +1,18 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message QNameToQId{
+    required string q_name = 1[(yacl.key) = true];
+    optional string q_id = 2[default=""];
+}
+
+message QIdToQname{
+    required string q_id = 1[(yacl.key) = true];
+    optional string q_name = 2[default=""];
+}
+
+message QNameMappings{
+    repeated QNameToQId q_name_to_q_id = 1;
+    repeated QIdToQname q_id_to_q_name = 2;
+    option(yacl.yacl_conf_file) = true;
+}

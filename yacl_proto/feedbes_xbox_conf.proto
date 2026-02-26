@@ -1,0 +1,17 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message FeedbesXboxGlobalConf {
+    required bytes xbox_table_name              = 1;
+    required bytes applist_table_name           = 2;
+    required bytes attention_table_name       = 7;
+    required bytes clk_conv_profile_table_name  = 8;
+    optional bytes bes_mtj_profile_xbox_table_name = 9;
+    optional bytes bes_interested_term_xbox_table_name = 10;
+    optional bytes bes_trade_game_profile_xbox_table_name = 11;
+};
+
+message FeedbesXboxConf{
+    required FeedbesXboxGlobalConf         bes_global_conf            = 1;
+    option(yacl.yacl_conf_file) = true;
+};

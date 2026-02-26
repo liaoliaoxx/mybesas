@@ -1,0 +1,23 @@
+import "yacl-options.proto";
+package feed.feedas.conf;
+
+message QueryToIntentsGlobalConf {
+    required int32 max_intents_num      = 1 [ default = 50 ];
+    required bytes intent_query_tag     = 2 [ default = "" ];
+    required bytes xbox_table_name      = 3;
+    required double intentq_threshold   = 4 [ default = 0.0 ];
+    required int32 total_extend_intents_limit   = 5 [ default = 9 ];
+    required int32 signal_extend_intents_limit  = 6 [ default = 3 ];
+    required bytes intent_xbox_table_name       = 7;
+};
+
+message QueryToIntentsSrcConf {
+    required int32 src_id               = 1[(yacl.key) = true];
+    required double intentq_thr         = 2;
+};
+
+message QueryToIntentsMappingConf{
+    required QueryToIntentsGlobalConf query_to_intents_conf     = 1;
+    repeated QueryToIntentsSrcConf src_conf_list                = 2;
+    option(yacl.yacl_conf_file) = true;
+};

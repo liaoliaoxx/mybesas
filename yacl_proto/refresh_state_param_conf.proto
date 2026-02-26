@@ -1,0 +1,13 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message RefreshStateParamDesc {
+    required string refresh_state = 1[(yacl.key) = true];
+    optional double q_t_value = 2[default = 1.0];
+}
+
+message RefreshStateParamConf {
+    repeated RefreshStateParamDesc refresh_state_param = 1;
+    option(yacl.yacl_conf_file) = true;
+};
+

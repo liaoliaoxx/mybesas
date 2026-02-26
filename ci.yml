@@ -1,0 +1,134 @@
+Global:
+    mode : AGENT
+    version : 2.0
+
+Default:
+    profile : [changes]
+ 
+Profiles:
+    - profile:
+      name : changes
+      env: DECK_CENTOS6U3_K3
+      check:
+        - reuse: TASK
+          enable: true
+        - reuse: ARTIFACTS
+          ruleName: reuse_total
+          ignoreFiles: build.sh ci.yml cts/
+          enable: true
+        - reuse: ARTIFACTS
+          ruleName: skip_build_only_env_change
+          ignoreFiles: build.sh ci.yml cts/
+          enable: true
+      build:
+          command : source ./ci.sh; bcloud_build
+      artifacts:
+          release: true
+
+    - profile:
+      name : trunk
+      env  : DECK_CENTOS6U3_K3
+      build:
+          command : source ./ci.sh; bcloud_build
+      artifacts:
+          release : true
+
+    - profile:
+      name : gcc12
+      env  : DECK_CENTOS6U3_K3
+      build:
+          command : source ./ci.sh; bcloud_build
+      artifacts:
+          release : true
+
+    - profile:
+      name : publish
+      env  : DECK_CENTOS6U3_K3
+      build:
+          command : source ./ci.sh; bcloud_build
+      artifacts:
+          release : true
+
+    - profile:
+      name : coverage
+      mode : BCLOUD
+      build:
+          command : bcloud build --coverage --coverage-version=8.25.25
+      artifacts:
+          release : true
+          
+
+    - profile:
+      name : asanpft
+      env: DECK_CENTOS6U3_K3
+      build:
+          command : source ./ci.sh; asanpft
+      artifacts:
+          release : true
+
+    - profile:
+      name: cov_add
+      env: MEG-EP
+      build:
+          command : cov_for_agile -COV-TYPE add-diff -T feedas -PERFORMANCE
+      artifacts:
+          release : true
+    
+    - profile:
+      name: cov_add_rb
+      env: MEG-EP
+      build:
+          command : sh -x gen_BCLOUD.rb.sh ${is_green_channel} ${BASE_REVISION}
+      artifacts:
+          release : true
+
+    - profile:
+      name: cov_upload
+      env: MEG-EP
+      build:
+          command: cov_for_agile -COV-TYPE parallel -T feedas -THREAD_TYPE mixed
+      artifacts:
+          release: true
+
+    - profile:
+      name: cov_add_new
+      env: MEG-EP
+      build:
+          command : source ./ci.sh; cov_add_new
+      artifacts:
+          release : false
+
+    - profile:
+      name: cov_add_new_rb
+      env: MEG-EP
+      build:
+          command : source ./ci.sh; cov_add_new_rb
+      artifacts:
+          release : false
+
+    - profile:
+      name: cov_upload_new
+      env: MEG-EP
+      build:
+          command : source ./ci.sh; cov_upload_new
+      artifacts:
+          release: false
+
+    - profile:
+      name: cov_add_new_all_bins
+      env: MEG-EP
+      build:
+          command : source ./ci.sh; cov_add_new_all_bins
+      artifacts:
+          release : false
+
+    - profile:
+      name: cov_all
+      mode: AGENT
+      environment:
+        cluster: MEG-EP
+      build:
+        command: covtool_proxy_biz -conf '{\"CovType\":\"all\", \"BcloudParam\":\"--targets=\\\"feedas\\\"\", \"CovDataRecordMode\":\"a\", \"LocalCovData\":true}'
+        timeout: 86400
+      artifacts:
+        release: false

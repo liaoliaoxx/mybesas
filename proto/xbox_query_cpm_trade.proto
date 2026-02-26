@@ -1,0 +1,10 @@
+import "xbox_option.proto";
+
+package feed.feedas.intentxbox;
+
+message CpmTradeResult {
+    required double cpm  = 1;
+    required int32 trade = 2;
+    optional double post_epvq = 3 [default = 0.0];
+    option (xbox.options).generate_xbox = true;
+};

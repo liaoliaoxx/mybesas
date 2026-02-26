@@ -1,0 +1,86 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message ExRtCustConf {
+    required uint32 exrt_custid                 = 1 [(yacl.key) = true];
+    // 数据失效时间(旧数据不能使用)
+    optional uint32 invalid_time                = 2;
+    // 设备号id类型
+    // 1, idfa/imei原始值（Idfa大写，Imei小写）
+    // 2, md5 16进制值（大写）
+    // 3, md5 2进制base64编码
+    optional uint32 did_type                    = 3;
+    // 数据过期时间(旧数据仍能使用，但需要请求更新)
+    optional uint32 expired_time                = 4;
+    // 每个设备号创意截断数(业务过滤前)
+    optional uint32 fea_truncate_num            = 5;
+    // 联盟流量分流比例（0则全忽略，100则保留）
+    optional uint32 bes_uv_percent              = 6;
+    // proxy idea截断数量
+    optional uint32 proxy_fea_cut_limit         = 7;
+    // 用于做安装人群过滤
+    optional uint64 iadmask                     = 8;
+    // 广告主是否在投
+    optional uint32 is_activate                 = 9;
+    // 手百流量分流比例（0则全忽略，100则保留）
+    optional uint32 shoubai_uv_percent          = 10 [default = 100];
+    optional uint64 virtual_crowd_id            = 11 [default = 0];
+    optional uint32 virutal_crowd_weight        = 12 [default = 0];
+    // rta商品推荐截断
+    optional uint32 rta_rec_max_prod_num        = 13 [default = 100];
+    // 是否支持向客户发送ip信息
+    optional uint32 enable_ip_transfer          = 14 [default = 0]; 
+    // 是否是广告RTA客户
+    optional uint32 is_ad_rta_cust              = 15 [default = 0];
+    // 选择请求的bdrp cluster
+    optional uint32 rta_bdrp_split              = 16 [default = 0];
+};
+
+message ExRtConf {
+    // 用户配置
+    repeated ExRtCustConf cust_conf             = 1;
+    
+    // exrt-updater
+    // 更新线程数
+    optional uint32 exrt_update_thread_num      = 2;
+    // 请求间隔时间(ms)
+    optional uint32 exrt_update_interval        = 3;
+
+    // 以下用于对proxy做一致性哈希的方案
+    // 最大更新时间(超过这个时间会触发HashNode强制更新)
+    optional uint32 update_time_period          = 4;
+    // 一个HashNode最大的DeviceInfo容量
+    optional uint32 node_device_num_limit       = 5;
+    // 一个HashNode可以触发更新的DeviceInfo容量
+    optional uint32 updateble_device_num        = 6;
+    // proxy一致性哈希节点分桶更新时间
+    optional uint32 naming_update_period        = 7;
+    // 每个服务映射多少个虚节点（默认100个，随brpc设置）
+    optional uint32 virtual_node_num_per_serv   = 8 [default = 100];
+    // proxy集群的域名
+    // 请与client中的配置保持一致（不要加协议名）
+    optional bytes proxy_bns_addr               = 9;
+    // 哈希函数(c_murmurhash/c_md5)，与client配置保持一致
+    // 出于性能考虑，没有特殊需求请使用murmurhash
+    optional bytes hasher_name                  = 10;
+    // 连续更新失败多长时间会报FATAL
+    optional uint64 update_fatal_time           = 11 [default = 3600];
+    // bns更新重试时间
+    optional uint64 update_retry_time           = 12 [default = 600];
+
+    // 1688专区
+    // 1688默认人群ID
+    optional uint64 virtual_crowd_of_1688           = 101;
+    // 1688默认人群权重
+    optional uint32 virutal_crowd_of_1688_weight    = 102;
+
+    // 京东市场部专区
+    // 京东市场部默认人群ID
+    optional uint64 virtual_crowd_of_jdm            = 201;
+    // 京东市场部默认人群权重(实际上pamixer并不用这个权重)
+    optional uint32 virutal_crowd_of_jdm_weight     = 202;
+
+    option(yacl.yacl_conf_file) = true;
+};
+

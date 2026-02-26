@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message CuidLevelAdvTagBasedThrAdjDict {
+    required string tag = 1;
+    required uint32 level = 2;
+    required float ctr_ratio = 3;
+    required float cpm_ratio = 4;
+    option (xbuiltin.xkey) = "tag, level";
+};

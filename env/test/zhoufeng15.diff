@@ -1,0 +1,11 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_set_intent_info_to_besproxy:1"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_set_intent_info_to_besproxy:0"
+
+
+[besas_data_diff]
+

@@ -1,0 +1,49 @@
+{
+ "fields": [
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 70,
+    "key": "title"
+   }
+  },
+  {
+   "url": {
+    "key": "targetUrl"
+   }
+  },
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 16,
+    "key": "brand"
+   }
+  },
+  {
+   "image": {
+    "width": 220,
+    "key": "imgUrl_1",
+    "height": 220
+   }
+  },
+  {
+   "image": {
+    "width": 220,
+    "key": "imgUrl_2",
+    "height": 220
+   }
+  },
+  {
+   "image": {
+    "width": 220,
+    "key": "imgUrl_3",
+    "height": 220
+   }
+  }
+ ],
+ "title_key": "title",
+ "desc_key": "brand",
+ "click_url_key": "targetUrl",
+ "product_num": 1,
+ "image_size": 3
+}

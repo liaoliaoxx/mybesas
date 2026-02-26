@@ -1,0 +1,25 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message PaMtTransConf {
+    repeated uint64 pa_prod_vv2h_cmatch_list = 1;
+    optional bytes pa_prod_vv2h_tpl = 2[default = "sbb/huitu/7951_0.zip"];
+    optional bytes pa_prod_vv2h_enc = 3[default = "gbk"];
+    optional bytes pa_prod_vv2h_second_pos_mt521 = 4[default = "点击查看详情"];
+    optional bytes pa_prod_vv2h_third_pos_mt521 = 5[default = "查看详情"];
+    optional bytes pa_prod_vv2h_second_pos_mt523 = 6[default = "下载查看详情"];
+    optional bytes pa_prod_vv2h_third_pos_mt523 = 7[default = "点击下载"];
+
+    optional uint32 mt_trans_ex_dict_version = 8[default = 1];
+    optional uint32 bmc_image_r_width = 9[default = 1];
+    optional uint32 bmc_image_r_height = 10[default = 1];
+    optional uint32 not_bmc_image_r_width = 11[default = 3];
+    optional uint32 not_bmc_image_r_height = 12[default = 2];
+    optional uint32 mt_trans_ex_access_version = 13[default = 1];
+
+    optional bytes pa_v2h_pic_auto_base_url = 14[default = "//paimgcdn-feed.baidu.com/huitu/v."];
+    optional bytes pa_bottom_template = 15[default = "7951_1.zip"];
+    optional int32 pa_v2h_title_trunc_length = 16[default = 24];
+
+    option(yacl.yacl_conf_file) = true;
+}

@@ -1,0 +1,9 @@
+import "xbox_option.proto";
+
+package feed.feedas.sdkapplist;
+
+message SdkApplist {
+    repeated uint64 applist = 1;
+    option (xbox.options).generate_xbox = true;
+}
+

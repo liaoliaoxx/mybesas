@@ -1,0 +1,57 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message JimuyuUrlGeneralReplaceDict {
+    required bytes ori_url = 1;
+    required bytes replace_url = 2;
+    required uint64 start_time = 3;
+    required uint64 end_time = 4;
+    required uint32 strategy_id = 5;
+    option (xbuiltin.xkey) = "ori_url";
+}
+
+message PicColorOnlyBwSwitchDict {
+    required uint32 switch_key = 1;
+    option (xbuiltin.xkey) = "switch_key";
+}
+
+message JzDynamicHostFile {
+    required bytes orihost = 1;
+    required uint32 pid = 2;
+    required bytes backuphost = 3;
+    option (xbuiltin.xkey) = "orihost, pid";
+}
+
+message PcBesGifPicDict {
+    required uint64 ideaid = 1;
+    optional bytes url = 2;
+    option (xbuiltin.xkey) = "ideaid";
+}
+
+message VideoMaxWhitelist {
+    optional uint64 field_id = 1;
+    optional uint64 field_type = 2;
+
+    option(xbuiltin.xkey) = "field_id, field_type";
+}
+
+message VideoMaxBlacklist {
+    optional uint64 idea_id = 1;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+message BesRemarketAppsidToAdcpmDict {
+    required string appsid = 1;
+    optional uint64 adcpm = 2;
+
+    option(xbuiltin.xkey) = "appsid";
+}
+
+message ExciteVideoTaskTimeDict {
+    optional uint64 bucket_id = 1;
+    optional uint32 task_duration = 2;
+    
+    option(xbuiltin.xkey) = 'bucket_id';
+}
+

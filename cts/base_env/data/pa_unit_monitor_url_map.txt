@@ -1,0 +1,5 @@
+2648435236	http://feeds.jia.com/tool/baidu_feeds?os={{OS}}&ip={{IP}}&ua={{UA}}&ts={{TS}}&pid={{PLAN_ID}}&uid={{UNIT_ID}}&aid={{IDEA_ID}}&click_id={{CLICK_KEY}}&callback_url={{CALLBACK_URL}}&sign={{SIGN}}
+2676010939	http://feeds.jia.com/tool/baidu_feeds?os={{OS}}&ip={{IP}}&ua={{UA}}&ts={{TS}}&pid={{PLAN_ID}}&uid={{UNIT_ID}}&aid={{IDEA_ID}}&click_id={{CLICK_KEY}}&callback_url={{CALLBACK_URL}}&sign={{SIGN}}
+2682432673	http://feeds.jia.com/tool/baidu_feeds?os={{OS}}&ip={{IP}}&ua={{UA}}&ts={{TS}}&pid={{PLAN_ID}}&uid={{UNIT_ID}}&aid={{IDEA_ID}}&click_id={{CLICK_KEY}}&callback_url={{CALLBACK_URL}}&sign={{SIGN}}
+2709474353	http://feeds.jia.com/tool/baidu_feeds?os={{OS}}&ip={{IP}}&ua={{UA}}&ts={{TS}}&pid={{PLAN_ID}}&uid={{UNIT_ID}}&aid={{IDEA_ID}}&click_id={{CLICK_KEY}}&callback_url={{CALLBACK_URL}}&sign={{SIGN}}
+2709474359	http://feeds.jia.com/tool/baidu_feeds?os={{OS}}&ip={{IP}}&ua={{UA}}&ts={{TS}}&pid={{PLAN_ID}}&uid={{UNIT_ID}}&aid={{IDEA_ID}}&click_id={{CLICK_KEY}}&callback_url={{CALLBACK_URL}}&sign={{SIGN}}

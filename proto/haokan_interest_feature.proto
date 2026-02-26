@@ -1,0 +1,12 @@
+import "xbox_option.proto";
+package feed.feedas.haokan.interest;
+
+message HaokanInterestItem {
+    required uint64 id      = 1;
+    required uint32 weight  = 2;
+};
+
+message HaokanInterestIds{
+    repeated HaokanInterestItem interest_ids  = 1;
+    option (xbox.options).generate_xbox       = true;
+};

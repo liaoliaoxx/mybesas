@@ -1,0 +1,1285 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message MatchTypeParams {
+    required uint32 match_type = 1[(yacl.key) = true];
+    optional double ctr_thr = 2[default = 0.0];
+    optional double cpm_thr = 3[default = 0.0];
+    optional double exp_ctr_thr = 4[default = 0.0];
+    optional double mincpm_add_delta = 5[default = 0.0];
+    optional double mincpm_sub_delta = 6[default = 0.0];
+    optional float mincpm_thr_rank1                     = 9[default=0.0];
+    optional float mincpm_thr_rank2                     = 10[default=0.0];
+    optional float mincpm_thr_rank3                     = 11[default=0.0];
+    optional float mincpm_thr_rank_default              = 12[default=0.0];
+    optional float bid_ratio              = 21[default=1.0];
+    optional double ocpc_price_ratio      = 22[default=1.0];
+    optional double ctr_thr_lite = 25[default=0.0];
+    optional double mincpm_thr_lite = 26[default=0.0];
+};
+
+message SrcInfo {
+    required uint32 src_id = 1[(yacl.key) = true];
+    optional bytes mt_list = 2; // 该数据源下mt列表,英文","作为分隔符, 如3176,3177
+};
+
+message PositionParams {
+    required uint32 position = 1[(yacl.key) = true];
+    optional double pos_ctr_thr_ratio               = 2[default=1.0]; //广告位次提升所需要的ctr提升幅度
+    optional double pos_ocpc_ctr_thr_ratio          = 3[default=1.0]; //ocpc广告位次提升所需要的ctr提升幅度
+    optional double pos_cpm_thr_ratio               = 5[default=1.0]; //广告位次提升所需要的cpm提升幅度
+    optional double pos_ocpc_cpm_thr_ratio          = 6[default=1.0]; //ocpc广告位次提升所需要的ctr提升幅度
+    optional double pos_ctr_thr                     = 7[default=1.0]; //广告位次提升所需要的ctr绝对值门槛
+    optional double pos_cpm_thr                     = 8[default=1.0]; //广告位次提升所需要的cpm绝对值门槛
+    optional uint32 orig_position                   = 9[default=7];   //广告原始位次
+    optional double pos_advq_thr                    = 10[default=1.0]; //广告位次提升所需要的advq绝对值门槛
+    optional double pos_advq_ctr_ratio              = 11[default=1.0]; //基于advq的广告位次提升所需要的ctrq打折系数
+    optional double pos_clkq_ctr_ratio              = 12[default=1.0]; //基于clkq的广告位次提升所需要的ctrq打折系数
+    optional uint32 rank                            = 13[default=1]; //该配置生效的广告rank
+    optional double pos_rigq_thr              = 14[default=1.0]; //基于rigq的广告位次提升所需要的ctrq打折系数
+    optional double pos_rigq_ctr_ratio              = 15[default=1.0]; //基于rigq的广告位次提升所需要的ctrq打折系数
+    optional double city_level1_crt_ratio           = 16[default=1.0]; //基于用户城市的ctr门槛比例系数
+    optional double city_level2_crt_ratio           = 17[default=1.0]; //基于用户城市的ctr门槛比例系数
+    optional double city_level3_crt_ratio           = 18[default=1.0]; //基于用户城市的ctr门槛比例系数
+    optional double clk_rew_thr_ratio_max = 19[default=1.0]; //基于点调率的各个q门槛比例系数（用于调低门槛<1）
+    optional double clk_rew_thr_ratio_min = 20[default=1.0]; //基于点调率的各个q门槛比例系数（用于调高门槛>1）
+    optional string valid_refresh_state = 21; //提升广告位次有效刷新状态
+    optional string invalid_session_refresh_num = 22; //提升广告位次无效刷新次数
+    optional double pos_prog_material_thr           = 23[default=1.0]; //prog adv material num decide 7 to 5 thr 
+    optional double pos_prog_material_ctr_ratio     = 24[default=1.0]; //prog adv material num decide 7 to 5 ctr ratio
+    optional double pos_prog_material_cpm_ratio     = 25[default=1.0]; //prog adv material num decide 7 to 5 ctr ratio
+    optional double prog_q_factor                   = 26[default=1.0]; //ctr q factor
+    optional uint32 process_position_with_ubmq      = 27[default=0];
+    optional uint32 user_clk_thr                    = 28[default=0]; // 上一次pv咨询点击阈值，超过阈值，则对门槛进行打折
+    optional double user_clk_t                      = 29[default=0]; // 门槛打折t
+    optional double user_clk_b                      = 30[default=0]; // 门槛打折b
+    optional double pos_actionq_thr                 = 31[default=0]; //广告位次提升所需要的actionq绝对值门槛
+    optional double pos_actionq_ctr_ratio           = 32[default=1.0]; //基于actionq的广告位次提升所需要的ctrq打折系数
+    optional double min_pos_actionq_thr             = 33[default=0]; //能够参与广告位次提升所需要的actionq绝对值门槛
+    optional string silent_user_valid_mt_id         = 34; // 非feed活跃用户策略有效mt_id
+    optional string silent_user_valid_refresh_state = 35; // 非feed活跃用户策略有效刷新状态
+    optional double feed_browsing_time_min_thr      = 36[default=0.0]; // 上一次pv资讯浏览时间最小值门槛
+    optional double feed_browsing_time_punish_ratio = 37[default=1.0]; // 基于上一次pv资讯浏览时间的ctr惩罚系数
+    optional double user_browsing_time_w            = 38[default=0.0]; // 基于上一次pv资讯浏览时间的调节系数w
+    optional double user_browsing_time_t            = 39[default=1.0]; // 基于上一次pv资讯浏览时间的调节系数t
+    optional double user_max_pv_browsing_time       = 40[default=7200.0]; // pv内每条资讯最大浏览时长
+    optional double pos_roiq_thr                    = 41[default=1000000.0];   // 基于roiq的广告位次提升门槛
+    optional double pos_roiq_ctr_ratio              = 42[default=1.0]; // 基于roiq的广告位次提升所需要的ctrq打折系数
+    optional double special_refresh_state_clk_discount_ratio = 43[default=1.0]; // 特定刷新方式下，进位门槛的打折系数
+    optional uint32 is_set_dyn_pos_control_special_refresh_info = 44[default=0]; // 基于刷新信息动态调整进位门槛的准入开关
+    optional string dyn_pos_control_special_refresh_state_valid = 45; // 基于刷新信息动态调整进位门槛的刷新状态列表
+    optional string dyn_pos_control_special_session_refresh_num_invalid = 46; // 基于刷新信息动态调整进位门槛的刷新次数列表
+    optional double dyn_pos_control_discount_ratio_by_special_refresh_info = 47[default=1.0]; // 基于刷新信息动态调整进位门槛的打折系数
+    optional uint32 min_pos_positionq_thr = 48[default=0];            // 能够参与广告位次提升所需要的positionq绝对值门槛
+    optional int32 async_ad_floor_min_interval = 49[default=6];       // 异步adv广告间最小间隔
+    optional double async_ad_admit_discount_ratio = 50[default=1.0];  // 异步adv楼层准入进位打折系数
+    optional double async_ad_prohibit_discount_ratio = 51[default=100.0]; // 异步adv楼层禁止进位打折系数
+    optional double dyn_pos_control_show_ratio_thr = 52[default=1.0];                // 下拉刷新方式下，默认的楼层广告展现比例阈值（上限）
+    optional double dyn_pos_control_show_ratio_thr_by_refresh_num = 53[default=1.0]; // 下拉刷新方式下，非首刷的楼层广告展现比例阈值（上限）
+    optional string dyn_pos_control_specail_pid_list = 54;                           // 下拉刷新方式下，用于楼层广告展现控制的特殊pid列表
+    optional double dyn_pos_control_show_ratio_thr_by_pid = 55[default=1.0];         // 下拉刷新方式下，基于特殊pid的楼层广告展现比例阈值（上限）
+    optional double dyn_pos_control_show_ratio_thr_by_pid_and_refresh_num = 56[default=1.0]; // 下拉刷新方式下，基于特殊pid & 非首刷的广告楼层展现比例阈值（上限）
+    optional string pos_first_session_refresh_mtid_blk_list = 57; // 下拉刷新方式下，首刷楼层进位广告mt黑名单，首屏保护复用
+    optional string pos_other_session_refresh_mtid_blk_list = 58; // 下拉刷新方式下，非首刷楼层进位广告mt黑名单，首屏保护复用
+    optional double pos_first_session_refresh_mtid_show_ratio_coe = 59[default=1.0]; // 下拉刷新方式下，首刷楼层进位广告mt show_ratio调节系数，首屏保护复用
+    optional double pos_other_session_refresh_mtid_show_ratio_coe = 60[default=1.0]; // 下拉刷新方式下，非首刷楼层进位广告mt show_ratio调节系数，首屏保护复用
+    optional uint32 enable_enter_floor_by_trade2_whitelist = 61[default=0]; // 根据trade2白名单允许进楼
+    optional string position_control_adv_white_tag = 62; // 位置控制广告白库标识
+    optional double dyn_pos_control_show_ratio_thr_other = 63[default=1.0]; // 非下拉刷新方式下的show_ratio
+    optional string enable_enter_floor_mt_list = 64; // 允许进楼的样式list
+    optional uint32 enter_floor_time_thr = 65[default=0]; // 允许进楼的时间阈值
+    optional string invalid_enter_floor_session_refresh_list = 66; // 不允许进楼的session刷次，如首刷
+    optional uint32 session_enter_floor_short_time_thr = 67[default=0]; // 其它刷次进楼的时间阈值
+    optional string disable_enter_floor_archi_tag_list = 68; // 不允许进楼的程序化创意特殊样式list
+    optional double position_show_ratio_coe_lite = 69[default=1.0]; //手百极速版show_ratio调节系数
+    optional string arpu_after_decrease_by_active_level = 70; //根据active_level调节arpu_level
+    optional uint32 min_adv_cpm_pos_positionq_thr = 71[default=0]; //m计费类广告的positionq进位门槛
+    optional double min_pos_positionq_thr_ratio_by_refresh_state = 72[default=1.0]; //上拉刷新positionq进位门槛打折系数
+    optional double min_pos_positionq_thr_ratio_lite = 73[default=1.0]; //极速版列表页positionq进位门槛打折系数
+    optional string scheme_from_whitelist = 74; // 进楼调起方式白名单
+    optional uint32 session_refresh_thr = 75[default=0]; // 非白名单调起方式允许进楼的刷次阈值
+    optional double min_pos_posq_cpm_thr = 76[default=0];          // 能够参与广告位次提升所需要的posq_cpm绝对值门槛
+    optional double min_adv_cpm_pos_posq_cpm_thr = 77[default=0];  // 能够参与广告位次提升所需要的posq_cpm绝对值门槛(cpm广告)
+    optional uint32 process_position_with_ctrq = 78[default=0];
+    optional uint32 first_screen_screen_height_blk_thr = 79[default=0]; //首屏不出广告的手机尺寸高度阈值，低于阈值不出
+    optional double first_screen_screen_height_blk_show_ratio_coe = 80[default=1.0]; //首屏不出广告的手机尺寸，不出广告的调节系数
+    optional double first_screen_screen_scale_blk_thr = 82[default=0.0]; //首屏不出广告的手机尺寸长宽比阈值，低于阈值不出
+    optional uint32 admit_position_control_by_feed_gr_usertype = 85[default=0];          // 根据gr用户分级进行楼层控制准入标识
+    optional uint32 new_user_filter_day = 89[default=0];
+};
+
+
+message AdvqParams {
+    required uint32 criteria_tag = 1[(yacl.key) = true];
+    optional double advq_criteria_w                 = 2[default=1.0]; //维度criteria_tag的圈中
+};
+
+message ImageParams {
+    required uint32 src_id         = 1[(yacl.key) = true];
+    optional uint32 image_type  = 2[default = 1]; //三图转大图的格式
+}
+
+message VirtualMtInfo {
+    required uint32 mt_id = 1[(yacl.key) = true];
+    repeated uint32 virtual_mt_id = 2;
+    repeated uint32 net_type = 3;
+    optional bytes min_app_version = 4;
+    optional float mt_bid_ratio = 5[default=1.0];
+    optional float virtual_mt_bid_ratio = 6[default=1.0];
+    optional float not_virtual_mt_bid_ratio = 7[default=1.0];
+    optional float ocpc_virtual_mt_bid_ratio = 8[default=1.0];
+}
+
+message AdAttitudeScoreParams {
+    required uint32 score = 1[(yacl.key) = true];
+    optional double cpm_thr_delta = 2[default = 0.0];
+    optional double ctr_thr_delta = 3[default = 0.0];
+}
+
+message IntentKeywordsRoiqFilter {
+    required uint32 intent_level = 1[(yacl.key) = true];
+    optional uint32 roiq_thr = 2[default = 0];
+};
+
+message PlaceidMtTransInfo {
+    required string place_id = 1[(yacl.key) = true];
+    optional bytes feed_mt_trans_tags = 2;
+}
+
+message MtTransInfo {
+    required uint32 mt_id = 1[(yacl.key) = true];
+    optional bytes  feed_mt_trans_tags = 2;
+    repeated PlaceidMtTransInfo placeid_mt_trans_info = 3;
+    optional uint32 trans_key_type = 4[default=0];
+};
+
+message AdvQualityLossInfo {
+    repeated float adv_quality_ue_loss = 1;
+};
+
+message VideoQualityOperator {
+    required bytes operator_name = 1[(yacl.key) = true];
+    required uint32 alive = 2;
+    required double filter_thr = 3;
+}
+
+message StepbackPositionParams {
+    required uint32 stepback_position = 1[(yacl.key) = true];
+    optional uint32 time_thr = 2;
+    optional double cpm_thr = 3;
+    optional uint32 eplayq_thr = 4;
+}
+
+message FeatureParams {
+    required bytes name = 1[(yacl.key) = true];
+    required uint32 alive = 2;
+    optional float thr = 3;
+    optional uint32 day_range = 4; // 使用特征的时间范围，如3天内的特征之和
+    optional bytes fea_val_list = 5; // 需要满足条件的特征值列表
+}
+
+message AssistQInterestThreshold {
+    required uint32 industry_id = 1; // 行业id
+    required string interest_id = 2; // 该行业id的兴趣门槛，兴趣id以','分割
+};
+
+message UserActivityParams {
+    required bytes level = 1[(yacl.key) = true];
+    optional uint32 eplayq_thr = 2;
+    optional uint32 video_quality_score_thr = 3;
+    optional double cpm_thr = 4;
+    optional uint32 floor_ctrl_time_interval = 5; // 动态楼层控制参数，最小时间间隔
+    optional uint32 floor_interval_lower_limit = 6; // 动态楼层控制参数，最小资讯曝光条数间隔
+    optional uint32 floor_interval_upper_limit = 7; // 动态楼层控制参数，最大资讯曝光条数间隔
+    optional uint32 floor_request_trigger_count = 8; // 动态楼层控制参数，请求时机资讯曝光条数间隔
+    optional uint32 refresh_first_floor = 9; // 动态楼层控制参数，下拉刷新首条广告位置
+    optional uint32 boot_first_floor = 10; // 动态楼层控制参数，冷启首条广告位置
+    optional uint32 alive = 11;
+    repeated FeatureParams feature_params = 12; // 行为特征参数集合
+    repeated FeatureParams basic_feature_params = 13; // 基础特征参数集合
+    optional string advanced_user_blacklist = 14; // 高低端用户特征黑名单
+    optional bytes haokan_protected_user_types = 15; // 好看保护用户类型
+    optional bytes placeids = 16;   // placeid 特征
+    optional bytes lite_task_daus = 18;   // lite 任务系统用户
+    optional bytes lite_task_pays = 19;   // lite 任务系统付费用户
+    optional bytes haokan_new_user = 22;   // 好看新用户特征
+}
+
+message HaokanProtectedUserActivityParams {
+    required uint32 protected_user_type = 1;    // 保护用户类型
+    required uint32 active_day = 2;             // 近 7 天活跃天数
+    required float use_duration = 3;            // 近 7 天播放时长 min
+    optional bytes interaction_tags = 4;        // 近一个月互动类型
+};
+
+message PlaceidBidRatioParams {
+    optional bytes placeids = 1;                        // placeid 列表
+    optional float place_bid_ratio = 2[default=1.0];
+};
+
+message RecallMinbidParams {
+    optional uint32 minbid = 1;
+    optional uint32 ocpc_minbid = 2;
+};
+
+message EplayConvqTransferBucket {
+    optional uint32 eplay_convq_thr = 1;
+    optional float eplay_convq_w = 2[default = 1.0];
+    optional uint32 max_eplay_convq = 3[default = 10000];
+}
+
+message PluginParams {
+    optional double q_t_value = 1[default = 1.0];
+    optional uint32 minbid = 2[default = 10];
+    optional int32 truncate_num = 3;
+    repeated MatchTypeParams match_type_params = 4;
+    optional bytes features_list = 5;
+    optional uint32 wise_interests_list_len = 6;
+    optional bytes stro_mtid_list = 7;
+    optional uint32 wise_interests_weight_thr = 8;
+    optional float transfer_ratio = 9[default=1];
+    optional float vcg_ctrq_rank1_to_rank2_ratio = 10[default=0.0];
+    optional float vcg_ctrq_rank_default_ratio = 11[default=0.0];
+    optional uint32 ctr_thr = 15[default=0]; 
+    optional uint32 cpm_thr = 16[default=2]; 
+    optional uint32 is_open_user_dedup                  = 26[default=1];
+    optional uint32 is_open_idea_dedup                  = 27[default=1];
+    optional uint32 is_open_plan_dedup                  = 28[default=1];
+    optional uint32 is_open_fdmc_dedup                  = 29[default=1];
+    optional double exp_ctr_thr                         = 30[default=0]; 
+    optional uint32 dedup_type                          = 31[default=0]; 
+    optional float  bid_ratio                           = 32[default=1.0];
+    optional uint32 is_open_randq                       = 33[default=0];
+    optional uint32 rand_qvalue_down                    = 34[default=0];
+    optional uint32 rand_qvalue_up                      = 35[default=0];
+    optional uint32 filter_tag                          = 36[default=1];
+    optional double pv_win_thr_low                      = 37[default=0.0];
+    optional double pv_win_thr_high                     = 38[default=1.0];
+    optional double mincpm_add_delta                    = 39[default = 0.0];
+    optional double mincpm_sub_delta                    = 40[default = 0.0];
+    optional uint32 ctrq                                = 41[default=1];
+    optional uint32 is_set_local_ctrq                   = 42[default=1];
+    optional uint32 is_set_blacklist_status             = 43[default=1];
+    optional uint32 is_set_bid_ratio                    = 44[default=1];
+    optional uint32 is_set_roi_status                   = 45[default=1];
+    optional uint32 url_minbid                          = 46[default = 0];
+    optional uint32 nl_cache_truncate_num               = 48[default = 0];
+    optional uint32 is_open_title_dedup                 = 50[default=1];
+    optional uint32 is_set_pv_win_ratio                 = 51[default=1];
+    optional uint32 is_set_minbid                       = 53[default=1];
+    optional uint32 is_set_budget_info                  = 54[default=1];
+    optional double cpm_ue_thresh                       = 55[default=0.0];
+    optional double wctr                                = 56[default=0.0];
+    optional uint32 is_set_local_clkq                   = 58[default=1];
+    optional uint32 clkq                                = 60[default=1];
+    optional uint32 is_open_subject_dedup               = 62[default=1];
+    optional uint32 is_open_brand_dedup                 = 63[default=1];
+    optional uint32 is_set_avg_roiq                     = 64[default=0];
+    optional float  roiq_diff_max                       = 65[default=1.0]; //用于计算调价曲线
+    optional float  roiq_diff_min                       = 66[default=1.0];
+    optional float  bid_ratio_max                       = 67[default=1.0];
+    optional float  bid_ratio_min                       = 68[default=1.0];
+    optional uint32 avg_roiq_version                    = 69[default=0];
+    optional uint32 is_set_roiq_thrd                    = 70[default=0];
+    optional uint32 roiq_thrd_version                   = 71[default=0];
+    optional double wclkq                               = 72[default=0.0];
+    optional uint32 query_idea_limit                    = 73[default=60];
+    optional uint32 package_idea_limit                  = 74[default=60];
+    optional uint32 lbs_idea_limit                      = 75[default=5];
+    optional uint32 looklike_idea_limit                 = 76[default=3];
+    optional uint32 intent_idea_limit                   = 77[default=100];
+    optional uint32 tongtou_idea_limit                  = 78[default=14];
+    optional uint32 total_idea_limit                    = 79[default=200];
+    optional uint32 query_reserved_idea_limit           = 80[default=23];
+    optional uint32 package_reserved_idea_limit         = 81[default=26];
+    optional uint32 lbs_reserved_idea_limit             = 82[default=3];
+    optional uint32 looklike_reserved_idea_limit        = 83[default=1];
+    optional uint32 intent_reserved_idea_limit          = 84[default=0];
+    optional uint32 category_idea_limit                 = 85[default=100];
+    optional uint32 category_reserved_idea_limit        = 86[default=0];
+    optional uint32 search_kw_acc_idea_limit            = 87[default=100];
+    optional uint32 search_kw_acc_reserved_idea_limit   = 88[default=0];
+    optional uint32 search_kw_wide_idea_limit           = 89[default=100];
+    optional uint32 search_kw_wide_reserved_idea_limit  = 90[default=0];
+    optional uint32 intent_kw_idea_limit                = 91[default=100];
+    optional uint32 intent_kw_reserved_idea_limit       = 92[default=0];
+    optional float vcg_ctrq_rank2_to_rank3_ratio        = 93[default=0.0];
+    optional uint32 sort_reserved_adv                   = 105[default=0];
+    optional double clkq_sort_t                         = 106[default=1.0];
+    optional uint32 is_set_avg_convq                    = 110[default=0];
+    optional uint32 avg_roiq_ver                        = 112[default=0];
+    optional uint32 avg_wconvq_ver                      = 113[default=0];
+    optional uint32 roiq_thrd_ver                       = 114[default=0];
+    optional uint32 wconvq_thrd_ver                     = 115[default=0];
+    optional double multarget_ctr_ctrq_sort_t           = 116[default=1.0];
+    optional double multarget_clkq_ctrq_sort_t          = 117[default=1.0];
+    optional uint32 brand_freq_cpm_thr                  = 118[default=1]; 
+    optional uint32 tongtou_reserved_idea_limit         = 119[default=0];
+    optional uint32 is_set_oc_info                      = 120[default=1];
+    optional double default_budget_ratio                = 125[default=1.0];
+    optional float default_obid_ratio                   = 126[default=1.0];
+    optional uint32 default_max_roiq                    = 127[default=50000];
+    optional uint32 support_accelerate_delivery         = 128[default=0];
+    optional uint32 is_set_ctrq                         = 129[default=1];
+    optional uint32 is_set_cookie_brand_ctrq_ratio      = 130[default=0];
+    optional uint32 cookie_brand_ctrq_mode              = 131[default=0];
+    optional bytes cookie_brand_ctrq_table              = 132;
+    optional uint32 cookie_brand_ctrq                   = 133[default=0];
+    optional uint32 is_use_lastin_filter                = 135[default=0];
+    optional uint32 valid_lastin_interval               = 136[default=0];
+    optional uint32 is_set_multi_ratio                  = 137[default=0];
+    optional uint32 is_set_mt_process                   = 138[default=0];
+    optional uint32 delta_ecpm1_show_ratio_thr_cross_pv = 139[default=0];
+    optional uint32 search_history_population_idea_limit            = 140[default=20];
+    optional uint32 search_history_population_reserved_idea_limit   = 141[default=0];
+    optional uint32 is_set_src_id_priority              = 142[default=0];
+    optional bytes src_id_priority_list                 = 143; // 数据源优先级,英文","作为分隔符, 如1152,1196
+    optional uint32 ocpc_tongtou_reserved_idea_limit    = 144[default=0];
+    optional uint32 cpc_tongtou_reserved_idea_limit     = 145[default=0];
+    optional uint32 is_open_trade2_dedup                = 146[default=1];
+    optional uint32 query_same_user_idea_limit          = 148[default=1000];
+    optional uint32 package_same_user_idea_limit        = 149[default=1000];
+    optional uint32 intent_same_user_idea_limit         = 150[default=1000];
+    optional uint32 lbs_same_user_idea_limit            = 151[default=1000];
+    optional uint32 looklike_same_user_idea_limit       = 152[default=1000];
+    optional uint32 tongtou_same_user_idea_limit        = 153[default=1000];
+    optional uint32 category_same_user_idea_limit       = 154[default=1000];
+    optional uint32 search_kw_acc_same_user_idea_limit  = 155[default=1000];
+    optional uint32 search_kw_wide_same_user_idea_limit = 156[default=1000];
+    optional uint32 intent_kw_same_user_idea_limit      = 157[default=1000];
+    optional uint32 search_history_population_same_user_idea_limit = 158[default=1000];
+    optional uint32 total_same_user_idea_limit          = 159[default=1000];
+    optional uint32 is_open_mt_dedup                    = 160[default=1];
+    repeated SrcInfo src_info                           = 161;
+    optional uint32 is_set_entity_info                  = 162;
+
+    optional uint32 ocpc_intent_reserved_idea_limit     = 165[default=0];
+    optional uint32 cpc_intent_reserved_idea_limit      = 166[default=0];
+    optional uint32 ctrq_thrd                           = 168[default=0];
+    optional float  calibration_ratio                   = 169[default=1.0];
+    optional uint32 is_set_channel_trade_filter = 170[default=0];
+    optional double roiq_t_value                         = 171[default=1.0];
+    optional uint32 kan_get_all_flow_reach_coe          = 180[default=0];
+    optional uint32 reach_coe_ftype_control             = 181[default=0];
+    optional uint32 minbid_ratio_type                   = 186[default=0];
+    optional uint32 ctr_thr_ratio_type                  = 187[default=0];
+    optional uint32 mincpm_ratio_type                   = 188[default=0];
+    optional float ocpc_second_level_ctr_thr_ratio      = 190[default=1.0];
+    optional float ocpc_second_level_mincpm_ratio       = 191[default=1.0];
+    optional float cookie_brand_conf_ctrq_ratio         = 192[default=1.0];
+    optional uint32 is_set_ctrq_correc_ratio            = 193[default=0];
+    optional uint32 cookie_ctrq_correc                  = 194[default=0];
+    optional bytes cookie_trade2_ctrq_table             = 195;
+    optional uint32 cookie_trade2_ctrq_mode             = 196[default=0];
+    optional uint32 ocpc_idea_limit                     = 197[default=0];
+    optional uint32 ocpc_reserved_idea_limit            = 198[default=0];
+    optional float pa_ctr_thr_ratio                     = 201[default=1.0];
+    optional float pa_mincpm_ratio                      = 202[default=1.0];
+    optional uint32 is_brand_freq_mincpm                = 204[default=0]; // 是否参与顶价
+    optional uint32 is_set_adv_ctrq_decay_ratio         = 205[default=0];
+    optional uint32 explore_idea_limit                  = 206[default=0];
+    optional uint32 explore_reserved_idea_limit         = 207[default=0];
+    optional uint32 exploit_idea_limit                  = 208[default=0];
+    optional uint32 exploit_reserved_idea_limit         = 209[default=0];
+    optional bytes  pv_dedup_trade2_list               = 211;// 二级行业，英文","作为分隔符,如8301,8302
+    optional bytes  video_ios_app_version               = 212;// ios上低于此版本号的流量将过滤cpv广告
+    optional bytes  video_android_app_version           = 213;// 安卓上低于此版本号的流量将过滤cpv广告
+    optional uint32 ocpc_feedback_dict_type             = 214[default=1]; //ocpc反馈词典版本
+    optional float ocpc_bid_ratio                      = 215[default=1.0]; //ocpc反馈词典版本
+    optional double ocpc_price_ratio                    = 216[default=1.0];
+    optional uint32 ocpc_ann_idea_limit                 = 217[default=1];//ocpc ann idea limit
+    optional uint32 ocpc_ann_same_user_idea_limit       = 218[default=1];//ocpc ann same user idea limit 
+    optional uint32 ocpc_ann_reserved_idea_limit        = 219[default=1];//ocpc ann reserved idea limit
+    optional double pos_ctr_thr_ratio                   = 220[default=1.0];//广告位次提升所需要的ctr提升幅度
+    optional double pos_ocpc_ctr_thr_ratio              = 221[default=1.0];//ocpc广告位次提升所需要的ctr提升幅度
+    optional double pos_cpm_thr_ratio                   = 223[default=1.0];//广告位次提升所需要的cpm提升幅度
+    optional double pos_ocpc_cpm_thr_ratio              = 224[default=1.0];//ocpc广告位次提升所需要的cpm提升幅度
+    optional float trade2_pv_dedup_ctr_thr              = 225[default=0.0]; //pv内行业去重ctr门槛
+    optional double pos_ctr_thr                         = 226[default=0.0];//广告位次提升所需要的ctr绝对值门槛
+    optional double pos_cpm_thr                         = 227[default=0.0];//广告位次提升所需要的cpm绝对值门槛
+    optional double cpm_adv_sort_ratio                  = 228[default=1.0];//cpm竞价广告排序优待系数，大于0
+    optional uint32 is_set_defalut_clkq                 = 229[default=0];
+    optional uint32 dynamic_tongtou_idea_limit          = 230[default=40];
+    optional uint32 dynamic_tongtou_other_idea_threshold = 231[default=20];
+    optional uint32 enable_feedas_dynamic_tongtou        = 232[default=0]; //控制通投调整功能是否开启
+    optional string channel_id_list                     = 233; //白名单生效的channel_id列表
+    repeated PositionParams position_params             = 234; //混排广告位置变化相关参数集合
+    optional double user_ad_relevance_thr               = 235[default=0];
+    optional string ocpc_advlist_match_type_list        = 237; //进ocpc单独队列的触发分支列表
+    optional uint32 is_ocpc_cpm_by_bsroiq               = 238[default=1]; //OCPC广告是否使用bsroiq计算cpm
+    repeated bytes ubmq_fea                             = 239;
+    optional uint32 ubmq_truncate_num                   = 240[default=10];
+    optional float roiq_bagging_alpha_zero_start        = 241 [default = 1.0];
+    optional uint32 ocpc_zero_start_conv_up             = 242 [default = 0];
+    optional uint32 ocpc_zero_start_conv_down           = 243 [default = 0];
+    optional float roiq_bagging_calibration_zero_start  = 244 [default = 1.0];
+    optional float default_max_roiq_zero_start          = 245 [default = 50000];
+    optional float ocpc_deep_right_slope                = 246 [default = 0.0];
+    optional float ocpc_deep_left_slope                 = 247 [default = 0.0];
+    optional float ocpc_deep_bid_ratio_max              = 248 [default = 1.0];
+    optional float ocpc_deep_bid_ratio_min              = 249 [default = 1.0];
+    optional uint32 auto_targeting_idea_limit           = 251[default=10];//auto targeting idea limit
+    optional uint32 auto_targeting_same_user_idea_limit = 252[default=10];//auto targeting same user idea limit
+    optional uint32 auto_targeting_reserved_idea_limit  = 253[default=1];//auto targeting reserved idea limit
+    repeated AdvqParams advq_params                     = 254; //advq相关参数集合
+    optional double advq_criteria_w                     = 255[default=1.0]; //维度criteria_tag的权重
+    optional double advq_thr                            = 256[default=0.0]; //advq过滤门槛
+    optional double pos_advq_thr                        = 257[default=0.0]; //广告位次提升所需要的advq绝对值门槛
+    optional double pos_advq_ctr_ratio                  = 258[default=1.0]; //基于advq的广告位次提升所需要的ctrq打折系数
+    optional double pos_clkq_ctr_ratio                  = 259[default=1.0]; //基于clkq的广告位次提升所需要的ctrq打折系数
+    optional uint32 is_set_original_query_hack          = 260 [default = 0];
+    optional uint32 is_set_rigq                         = 261[default=0];
+    optional uint32 page_key_type                       = 262[default=0];
+    optional uint32 adv_key_type                        = 263[default=1];
+    optional bytes rigq_table                           = 264;
+    optional double new_user_advq_thr                   = 267 [default = 1.0];
+    optional double new_user_ctr_thr                    = 268 [default = 0.0];
+    optional double new_user_clkq_thr                   = 269 [default = 0.0];
+    repeated ImageParams image_params                   = 277; //image相关参数集合
+    optional double cpm_adv_ctr_thr                     = 278[default=0.0];
+    optional double cpm_adv_cpm_thr                     = 279[default=0.0];
+    optional uint32 is_ocpc_plus_budget                 = 280[default=0];
+    optional double ocpc_plus_charge_ratio              = 282[default=0.0];
+    optional bytes  cuid_churn_ratio_table              = 287;
+    optional uint32 cuid_churn_ratio_mode               = 288[default=0];
+    optional uint32 magic_is_open                       = 293[default=0];
+    optional float ann_ocpc_bid_ratio                   = 297[default=1.0]; //ann_ocpc反馈词典版本
+    optional bytes  pv_dedup_mt_id_list                 = 298;
+    optional uint32 is_set_ocpc_to_ocpm_status          = 299[default=0];
+    optional uint32 ocpc_to_ocpm_flow_ratio             = 300[default=0];
+    optional uint32 rigq_thr_filter                     = 301[default=0]; // 用于rigq过滤
+    optional uint32 rigq_mincpm_base                    = 302[default=0]; 
+    optional uint32 rigq_mincpm_adjust_interval         = 303[default=0]; 
+    optional double rigq_mincpm_t                       = 304[default=1.0];
+    optional uint32 is_set_video_ad_sim_status          = 305[default=0];
+    optional bytes xbox_emb_vector_table                = 306;
+    optional float video_ad_sim_thr                     = 307[default=0.0];
+    optional bytes cornerad_trade2_blacklist            = 308;
+    optional bytes cornerad_video_cate_whitelist        = 309;
+    optional bytes cornerad_video_cate_blacklist        = 310;
+    optional uint32 is_set_cpm_unitid_type              = 311[default=0];
+    optional float haokan_cpm_adv_ctr_thr_ratio         = 312[default=1.0];
+    optional float haokan_cpm_adv_cpm_thr_ratio         = 313[default=1.0];
+    optional uint32 cpm_adv_ue_loss                     = 314[default=0];
+    optional double cpm_adv_cpm_thr_default             = 315[default=50000.0];
+    optional float default_ocpc_bid_ratio               = 316[default=1.0];
+    optional float default_user_bid_ratio               = 317[default=1.0];
+    repeated VirtualMtInfo virtual_mt_info              = 318;
+    optional float feedbs_ocpc_bid_ratio                = 321[default=1.0];
+    optional uint32 enable_ocpc_mt_smart_bid            = 322[default=0];
+    optional float ctcvrq_ocpc_bid_ratio                = 323[default=1.0];
+    optional uint32 is_ocpc_cpm_by_ctcvrq_value         = 324[default=0];
+    optional float  convq_diff_max                      = 325[default=1.0];
+    optional float  convq_diff_min                      = 326[default=1.0];
+    optional float  convq_bid_ratio_max                 = 327[default=1.0];
+    optional float  convq_bid_ratio_min                 = 328[default=1.0];
+    optional float price_decay_ratio_ctrq_0             = 329[default=1.0];
+    optional float price_decay_ratio_ctrq_1             = 330[default=1.0];
+    optional float price_decay_ratio_ctrq_2             = 331[default=1.0];
+    optional float price_decay_ratio_ctrq_3             = 332[default=1.0];
+    optional float price_decay_ratio_ctrq_4             = 333[default=1.0];
+    optional float price_decay_ratio_ctrq_5             = 334[default=1.0];
+    optional float price_decay_ratio_ctrq_6             = 335[default=1.0];
+    optional float price_decay_ratio_ctrq_7             = 336[default=1.0];
+    optional float price_decay_ratio_ctrq_8             = 337[default=1.0];
+    optional float price_decay_ratio_ctrq_9             = 338[default=1.0];
+    optional float price_decay_ratio_ctrq_default       = 339[default=1.0];
+    optional float ocpc_first_level_ctr_thr_ratio       = 341[default=1.0];
+    optional float ocpc_first_level_mincpm_ratio        = 342[default=1.0];
+    optional uint32 enable_virtual_mt_smart_bid         = 343[default=0];
+    optional uint32 enable_ocpc_virtual_mt_smart_bid    = 344[default=0];
+    optional uint32 is_cpm_app_version_control          = 345[default=0];
+    optional bytes cpm_app_version_control              = 346;
+    optional uint32 closeq_thr                          = 347[default=0]; 
+    optional float mt_convq_diff_max                    = 349[default=1.0];
+    optional float mt_convq_diff_min                    = 350[default=1.0];
+    optional float mt_convq_bid_ratio_max               = 351[default=1.0];
+    optional float mt_convq_bid_ratio_min               = 352[default=1.0];
+    optional uint32 mt_avg_wconvq_seek_type             = 353[default=0];
+    optional uint32 at_avg_wconvq_seek_type             = 354[default=0];
+    optional uint32 bs_asq_idea_limit                   = 355[default=0];
+    optional uint32 bs_asq_reserved_idea_limit          = 356[default=0];
+    optional uint32 is_set_andersen_style_transfer      = 357[default=0];
+    optional uint32 ctrq_seg_num                        = 358[default=0];
+    optional uint32 is_revise_price_by_ctrq             = 359[default=0];
+    optional uint32 is_predict_gbdt_deeproiq            = 360[default = 0];
+    optional int32 feed_mt_trans_tag                    = 361[default=0];
+    optional bytes feed_mt_trans_table                  = 362;
+    optional uint32 media_category_same_user_idea_limit = 363[default=10];//media_cate same user idea limit
+    optional uint32 media_name_same_user_idea_limit = 364[default=10];//media_name same user idea limit
+    optional uint32 title_normalize_version             = 365[default=0];
+    optional uint32 is_title_normalize                  = 366[default=0];
+    optional uint32 mining_type                         = 367[default=0];
+    optional uint32 is_set_userid_category              = 368[default=0];
+    optional double explore_low_thr_ratio               = 370[default=0.0];
+    optional bytes ctrq_flt_src_ids                     = 371;
+    optional uint32 is_dedup_sim_cpm_sort               = 372[default=0];
+    optional double wctr_delta_upper_bound              = 373[default=0.0];
+    optional double wclkq_delta_upper_bound             = 374[default=0.0];
+    optional uint32 is_wctr_random                      = 375[default=0];
+    optional uint32 is_wclkq_random                     = 376[default=0];
+    optional uint32 anti_time_buffer                    = 377[default=1800];
+    optional uint32 anti_max_bid                        = 378[default=500];
+    optional uint32 anti_coef_t                         = 379[default=2];
+    optional bytes richq_adv_table                      = 385;
+    optional bytes material_select_table                = 386;
+    optional double minging_type_default_bid_ratio      = 388[default=1.0];
+    optional double minging_type_relq_bid_ratio         = 389[default=1.0];
+    optional double minging_type_attention_bid_ratio    = 390[default=1.0];
+    optional uint32 is_needed_eplayq                    = 391[default=0];
+    optional bytes  eplayq_mt_list                      = 392;
+    optional uint32 default_eplayq                      = 393[default=0];
+    optional uint32 eplayq_thr                          = 394[default=0];
+    optional float  eplayq_weight                       = 395[default=1.0];
+    optional float  eplayq_ratio_min                    = 396[default=1.0];
+    optional float  eplayq_ratio_max                    = 397[default=1.0];
+    optional uint32 loss_eplqyq_th                      = 398[default=0];
+    optional float weplayq                              = 399[default=0.0];
+    optional float multarget_eplayq_sort_t              = 400[default=0.0];
+    optional uint32 is_smart_title                      = 401[default=0];
+    optional uint32 replace_picture_in_cmatch           = 402[default=0];
+    optional uint32 imgedit_adv_truncate_num            = 403[default=10];
+    optional uint32 explore_detail_page_reserved_idea_limit          = 405[default=0];
+    optional uint32 explore_detail_page_idea_limit      = 406[default=0];
+    optional uint32 is_relevance_thr_by_mining_type     = 407[default=0];
+    optional uint32 is_need_fix_mt_id                   = 410[default=0];
+    optional uint32 transfer_mt_id                      = 411[default=0];
+    optional uint32 predictor_mt_id                     = 412[default=0];
+    optional uint32 ocpc_minbid                         = 413[default=0];
+    optional uint32 is_set_ocpc_minbid                  = 414[default=0];
+    optional uint32 pay_type_active                     = 418[default=0];
+    optional uint32 pay_type_mt_control                 = 419[default=0];
+    optional bytes pay_type_mt_ctrl_list                = 420;
+    optional float ocpm_bid_ratio                       = 421[default=1.0]; //ocpm出价调控系数
+    optional uint64 scvr_seg_base                       = 422[default=0]; //ocpm计费修正分桶基数
+    optional uint32 is_revise_price_by_scvr             = 423[default=0]; //ocpm计费修正是否用scvr分桶
+    optional uint32 is_set_scvr                         = 424[default=0]; //ocpm scvr默认值赋值
+    optional uint64 scvr                                = 425[default=10000000]; //ocpm scvr配置默认值
+    optional uint32 is_ocpm_trick_bid_type              = 426[default=0]; //ocpm采用CPM_BID_TYPE
+    optional uint32 is_ctrq_as_eplayq                   = 427[default=0];
+    optional float ctrq_as_eplayq_ratio                 = 428[default=1.0];
+    optional uint32 is_cpv_use_eplayq                   = 429[default=0];
+    optional bytes history_click_planid_pair_table      = 430;
+    optional uint32 ocpc_bottom_bid                     = 431[default=1];
+    optional uint32 ocpc_minbid_threshold               = 432[default=1];
+    optional uint32 is_active_bottom_bid                = 433[default=0];
+    optional string bottom_bid_srcids                   = 434;
+    optional uint32 is_default_intent_roiq_thr          = 435[default=0];
+    optional uint32 default_intent_roiq_thr             = 436[default=0];
+    optional uint32 is_set_bes_mingshi_minbid           = 437[default=0];
+    optional uint32 bes_mingshi_minbid                  = 438[default=0];
+    optional uint32 ecpc_at_not_req_wconvq              = 439[default=0];
+    optional float ecpc_bid_ratio                       = 440[default=1.0];
+    optional uint32 wifi_eplayq_thr                     = 441[default=0];
+    optional uint32 wifi_loss_eplqyq_th                 = 442[default=0];
+    optional float wifi_weplayq                         = 443[default=0.0];
+    optional float wifi_multarget_eplayq_sort_t         = 444[default=0.0];
+    optional string encourage_vido_price_adjust_srcids  = 445;
+    optional uint32 is_active_price_adjust              = 446[default=0];
+    optional float ocpc_minbid_ratio                    = 447[default=1.0];
+    optional float ann_ocpc_minbid_ratio                = 448[default=1.0];
+    optional uint32 ocpc_sec_minobid                    = 449[default=0];
+    repeated IntentKeywordsRoiqFilter intent_roiq_filter= 450;
+    optional uint32 self_image_edit_mode                = 451[default=0];
+    optional uint32 enable_cpv_open_eplayq              = 452[default=0];
+    optional uint32 is_set_roi_smartbid_ratio           = 453[default=0];
+    optional uint32 is_active_max_price                 = 454[default=0];
+    optional uint32 max_price                           = 455[default=5];
+    optional uint32 avg_eplayq                          = 456[default=1];
+    optional uint32 wifi_avg_eplayq                     = 457[default=0];
+    optional float  eplayq_weight_t                     = 458[default=1.0];
+    optional uint32 attention_key_type                        = 459[default=1];
+    optional uint32 use_attention_for_rigq                        = 460[default=0];
+    optional uint32 is_active_app_ocpc_bid_adjust              = 461[default=0];
+    optional string imageq_xbox_name                    = 462;
+    optional uint32 para_position_min                   = 467[default=0];
+    optional uint32 cpvminbid                           = 468[default=1];
+    optional uint32 usq_iter_num                        = 469[default=0];
+    optional float  imageq_w                            = 470[default=0.0];
+    optional float  imageq_revise_w                     = 471[default=1.0];
+    optional float  imageq_revise_b                     = 472[default=0.0];
+    optional uint32 is_set_bes_minbid_pass              = 473[default=0];
+    optional float  imageq_revise_factor                = 474[default=1];
+    optional float  refresh_count_mincpm_factor_a       = 475[default=0.0];
+    optional float  refresh_count_mincpm_factor_t       = 476[default=0.0];
+    optional uint32 min_price                           = 479[default=0];
+    optional float game_midpage_adjust_price_ratio      = 480[default=1.0];
+    optional float vcg_ctrq_rank1_to_rank2_ratio_ocpc   = 481[default=0.0];
+    optional float vcg_ctrq_rank2_to_rank3_ratio_ocpc   = 482[default=0.0];
+    optional float vcg_ctrq_rank_default_ratio_ocpc     = 483[default=0.0];
+    optional uint32 is_ocpc_vcg_ratio_independent       = 484[default=0];
+    optional uint32 is_set_bes_multi_ratio              = 485[default=0];
+    optional uint32 limit_price_no_more_than_ori_bid    = 486[default=0];
+    optional uint32 limit_price_no_less_than_min_bid    = 487[default=0];
+    optional uint32 cache_truncate_num                  = 490[default=40];
+    optional uint32 cache_sort_type                     = 491[default=0];
+    optional bytes  black_level_list                    = 492;
+    optional uint32 is_set_closeq_bucket_adjust         = 494[default=0];
+    optional uint32 closeq_bucket_denominator           = 496[default=1000];
+    optional float ocpc_roiq_opt_minbid_ratio           = 497[default=1.0];
+    optional float ocpc_roiq_opt_ctr_thr_ratio          = 498[default=1.0];
+    optional float ocpc_roiq_opt_thr                    = 499[default=0.0];
+    optional uint32 is_wifi_needed_eplayq               = 500[default=0];
+    optional string history_click_ad_cmatch_str         = 501;
+    optional uint32 bsroiq_replace_asroiq               = 502[default=0];
+    optional float bsroiq_replace_asroiq_ratio          = 503[default=0.0];
+    optional uint32 imageq_req_truncate_num             = 504[default=1000];
+    optional float prog_adv_imageq_w                    = 505[default=0.0];
+    optional float next_req_time_showctk_delay_ratio    = 506[default=1.0];//阅后推曝光点击延迟参数
+    optional float next_req_time_ctr_ratio              = 507[default=0.0];//阅后推ctr参数，默认不使用ctr因子
+    optional float next_req_time_adjust                 = 508[default=0.0];//阅后推参数
+    optional uint32 next_req_min_video_length           = 509[default=30];//阅后推视频最短时间限制,默认最短30秒视频
+    optional uint32 next_req_min_time                   = 510[default=10];//阅后推最小下次访问时间,默认最短10秒发送一次请求
+    optional uint32 next_req_max_count                  = 511[default=1];//阅后推最多请求次数，默认1次
+    optional uint32 idea_showctk_default_time           = 512[default=120];//默认创意点击报告延迟时间
+    optional uint32 animation_switch                    = 513[default=2];//阅后推切换动画，默认 A->B
+    optional string adv_attention_table                 = 514;
+    optional uint32 is_adapt_pic_ratio_replace          = 515[default=0];
+    optional bytes  cuid_time_online_table              = 516;
+    optional uint32 cuid_time_online_mode               = 517[default=0];
+    optional float deepq_transfer_ratio                 = 526[default=0.0];
+    optional float game_midpage_video_ocpc_bid_ratio    = 528[default=1.0];
+    optional uint32 game_midpage_video_mt_id            = 529[default=16518];
+    optional uint32 game_midpage_video_ocpc_mt_id       = 530[default=16518];
+    optional uint32 is_set_max_price                    = 531[default=0];
+    optional uint32 max_price_value                     = 532[default=10];
+    optional float next_req_ctr_thr_delta              = 533[default=0.0];//阅后推二次请求 ctr 门槛提升绝对值
+    optional float next_req_cpm_thr_delta              = 534[default=0.0];//阅后推二次请求 cpm 门槛提升绝对值
+    optional float next_req_ctr_thr_ratio              = 535[default=1.0];//阅后推二次请求 ctr 门槛提升幅度
+    optional float next_req_cpm_thr_ratio              = 536[default=1.0];//阅后推二次请求 cpm 门槛提升幅度
+    optional uint32 next_req_rigq_mincpm_base           = 537[default=0]; // 阅后推相关性二次请求参数
+    optional uint32 next_req_rigq_mincpm_adjust_interval= 538[default=0]; // 阅后推相关性二次请求参数
+    optional double next_req_rigq_mincpm_t              = 539[default=1.0];//阅后推相关性二次请求参数
+    optional uint32 is_refresh_state_q_t_value          = 540[default=0];
+    optional uint32 is_long_tail_q_t_value              = 541[default=0];//长尾流量采用单独q_t_value标记
+    optional double long_tail_q_t_value                 = 542[default=1.0];//长尾流量q_t_value
+    optional uint32 long_tail_refresh_count             = 543[default=0];//用于判断长尾流量的刷新次数取值
+    optional float promote_quantity_price_ratio         = 544[default=1.0];
+    optional float promote_quantity_bid_ratio           = 545[default=1.0];
+    optional float promote_quantity_bottom_thr_ratio    = 546[default=1.0];
+    optional double game_midpage_video_charge_ratio     = 547[default=0.3];
+    optional uint32 game_midpage_video_budget_id        = 548[default=5001];
+    optional uint32 game_midpage_video_enable_charge_control  = 549[default=0];
+    optional uint32 is_set_liebiao_charge_control    = 554[default=0]; 
+    optional uint32 is_predict_gbdt_scvrq = 555[default=0];
+    optional uint32 gbdt_scvrq_bagging = 556[default=0];
+    optional float gbdt_bagging_scvrq_alpha = 557[default=0.0];
+    optional double cache_min_cpm = 558[default=0.0];
+    optional uint32 cache_low_cpm_ad_num = 559[default=0];
+    optional double ori_ad_cpm_discount = 560[default=0.0];
+    optional double ocpm_price_ajust_ratio = 561[default=1.0];
+    optional uint32 is_set_src_bid_ratio   = 562[default=0];
+    optional uint32 preselect_ocpc_adv_num = 563[default=1000];
+    optional float ocpc_lab_mode_bid_ratio = 567[default=1.0];
+    repeated MtTransInfo mt_trans_info = 568;
+    optional uint32 pg_ctrq_correc = 569[default=0];//程序化创意 ctr 修正开关
+    optional float prog_ctr_thr_ratio                   = 570[default=1.0];
+    optional float prog_mincpm_ratio                    = 571[default=1.0];
+    optional float default_imageq_calib_ratio = 572[default=1.0];
+    optional float budget_suspending_ratio = 573[default=1.2];
+    optional float buffer_show_prob = 574[default=1.0];
+    optional uint32 is_feed_async_ocpc_bid_ratio        = 575[default=0];
+    optional float feed_async_ocpc_bid_ratio            = 576[default=1.0];
+    optional float feed_async_ocpc_bid_ratio_ios        = 577[default=1.0];
+    optional float feed_async_ocpc_bid_ratio_android    = 578[default=1.0];
+    optional float imageq_quality_revise_factor = 579[default=1.0];
+    optional float imageq_merge_factor = 580[default=1.0];
+    optional uint32 imageq_merge_method = 581[default=1];
+    optional float new_idea_explore_ratio               = 582[default=1.0];
+    optional int64 new_adv_show_thres                   = 583[default=400];
+    optional uint32 is_set_quality_level_charge_control = 584[default=0];
+    optional uint32 prog_model_ee_quota = 585[default=0];
+    optional uint32 is_jump_ocpc_adjust_by_nongame_dict = 586[default=0];
+    optional uint32 is_active_charge_control_abs = 594[default=0];
+    optional uint32 is_set_charge_control_abs              = 595[default=0];
+    optional uint32 is_adjust_ocpc_bid_by_tag_or_usersource = 596[default=0];
+    optional uint32 is_adjust_cpc_bid_by_tag_or_usersource = 597[default=0];
+    optional double usq_t_value                         = 598[default=1.0]; //usq单独的t_value
+    optional string imageq_quality_xbox_name            = 599;
+    optional uint32 is_bsroiq_for_bid                   = 600[default=0];
+    optional uint32 is_ctcvrq_for_bid                   = 601[default=0];
+    optional float ctcvrq_transfer_ratio                = 602[default=1.0];
+    optional string videomq_xbox_name = 603;
+    optional bytes user_preference_xbox = 605[default="intent-ann-1"];
+    optional float user_preference_score = 606[default=1.0];
+    optional uint32 user_preference_mincpm_base = 607[default=0];
+    optional float user_preference_factor = 608[default=0.0];
+    optional uint32 user_preference_minbid = 609[default=0];
+    optional uint32 is_set_user_preference_minbid = 610[default=0];
+    optional uint32 is_userid_freq_dedup = 611[default=0];
+    optional uint32 userid_freq_limit_num = 612[default=0];
+    optional uint32 is_set_bes_mt_transform_status      = 613[default=0];
+    optional uint32 enable_ocpc_explore = 614[default=0];
+    optional uint32 ocpc_max_minbid = 615[default=0];
+    optional uint32 is_cut_cpc_price = 616[default=0];
+    optional uint32 enable_bes_danxuan_limited = 617[default=0];
+    optional bytes bes_mt_transform_table = 618;
+    optional uint32 low_effective_budget_ctrl = 619[default=0];
+    optional float avg_ctr = 620[default=0.01];
+    optional float avg_cvr = 621[default=0.01];
+    optional float ocpc_deep_obid_pk_ratio = 622[default=1.0];
+    optional float ocpc_deep_obid_thrd_max = 623[default=1.0];
+    optional float ocpc_deep_obid_thrd_min = 624[default=1.0];
+    optional uint32 if_use_ubmq                         = 625[default=0];
+    optional uint32 actionq                = 626[default=0];
+    optional string videoq_img_vec_xbox = 631;
+    optional float src_antou_plan_bid_ratio = 632[default=1.0];
+    optional string ocpc_game_favor_cuid_xbox = 634;
+    optional uint32 set_cpc_to_ocpc = 639[default=101];
+    optional uint32 is_set_user_trade_tag_based_thr_ratio = 640[default=0]; 
+    optional float ocpc_game_mode_ctr_thr_mtype_ratio = 641[default=1.0];
+    optional float ocpc_game_mode_ctr_thr_favor_ratio = 642[default=1.0];
+    optional uint32 ocpm_q_reqnum_limit = 643 [default=1000000];
+    optional float default_max_ctrq = 644 [default = 0.5];
+    optional float ocpm_max_ctrq_coef = 645 [default = 3];
+    optional float ocpm_max_roiq_coef = 648 [default = 3];
+    optional uint32 is_set_rrate = 649[default=0]; 
+    optional float min_rrate = 650 [default=0];
+    optional float max_rrate = 651 [default=1.0];
+    optional uint32 is_set_haokan_mingshi_minbid = 652 [default = 0];
+    optional uint32 haokan_mingshi_minbid = 653 [default = 0];
+    optional uint32 use_ocpm_roiq = 654 [default=0];
+    optional uint32 use_ocpm_asq  = 655 [default=0];
+    optional uint32 is_set_roi_sortq_as_roiq = 656 [default=0];
+    optional uint32 customercenter_custom_type = 657[default = 1];
+    optional uint32 customercenter_time = 658[default = 3600];
+    optional uint32 customercenter_trans = 659[default = 100];
+    optional int32 mtq_xbox_version = 660 [default=-1];
+    optional uint32 cvr_thr = 661 [default = 1000];
+    optional uint32 is_set_os_ocpc_bid_ratio = 662 [default=0];
+    optional float ios_ocpc_bid_ratio = 663 [default=0];
+    optional float android_ocpc_bid_ratio = 664 [default=0];
+    optional float other_os_ocpc_bid_ratio = 665 [default=0];
+    optional uint32 is_set_os_bid_ratio = 666 [default=0];
+    optional float ios_bid_ratio = 667 [default=0];
+    optional float android_bid_ratio = 668 [default=0];
+    optional float other_os_bid_ratio = 669 [default=0];
+    optional float bes_cold_boot_support_ratio = 670[default=1.0];
+    optional uint32 bes_danxuan_minbid = 671[default=0];
+    optional uint32 use_unbiased_flow = 672[default=0];
+    optional uint32 is_set_adjust_ocpc_minbid = 673[default=0];
+    optional bytes need_pid_src_ids = 674;
+    optional uint32 is_set_aid_trade_src_mt_ratio = 675[default=0];
+    optional uint32 enable_aid_trade1 = 676[default=0];
+    optional uint32 enable_aid_trade2 = 677[default=0];
+    optional float aid_cpm_w_ratio = 678[default=1.0];
+    optional float aid_cpm_w_ratio_wifi = 679[default=1.0];
+    optional uint32 is_set_tu_based_minbid = 680[default=0]; 
+    optional string ad_clk_seq_xbox = 681;
+    optional uint32 min_eshow = 682[default=50];
+    optional float max_std = 683[default=1.0];
+    optional float min_ad_cpm_ratio = 684[default=0.2];
+    optional float max_ad_cpm_ratio = 685[default=1.0];
+    optional float adcpm_k = 686[default=1.0];
+    optional float adcpm_b = 687[default=1.0];
+    optional uint32 mtq_request_part_num = 688[default=0];
+    optional uint32 mtq_request_base_part = 689[default=0];
+    optional uint32 mtq_request_parallel_part = 690[default=0];
+    optional string lr_deep_transtype_list = 691;
+    optional uint32 roisortq_only = 693 [default=0];
+    optional uint32 is_correct_deeproiq = 694[default=0];
+    optional uint32 correct_deeproiq_step = 695[default=0];
+    optional uint32 enable_video_quality_score_ratio = 696 [default=0];
+    optional float  video_quality_score_ratio_w = 697 [default=1.0];
+    optional int32  video_quality_score_cpm_deta = 698 [default=0];
+    optional uint32 min_video_quality_score_t1 = 699 [default=0];
+    optional uint32 min_video_quality_score_t2 = 700 [default=0];
+    optional float min_video_quality_score_tp = 701 [default=0];
+    optional int32  video_quality_score_mincpm_deta = 703 [default=0];
+    optional uint32 set_video_quality_score_ratio = 704 [default=0];
+    optional float ocpc_deep_obid_thrd_upper_boundary = 705[default=3.0];
+    optional float ocpc_deep_obid_thrd_lower_boundary = 706[default=0.0];
+    optional string position_entry_control_valid_refresh_state = 711;     // 进位准入控制的有效刷新方式
+    optional string specail_refresh_state_prohibit_floor_candidate = 712; // 进位准入控制的有效决策楼层list1（用于特定刷新方式）
+    optional string other_refresh_state_prohibit_floor = 713;             // 进位准入控制的有效决策楼层list2（用于其他刷新方式）
+    optional int32 position_entry_control_valid_min_interval_floor = 714[default=5]; // 进位准入控制的最小楼层间隔数
+    optional uint32 mtid_based_clkq          = 715[default=500000];
+    optional float ocpc_deep_upper_bid_coef    = 716[default=3.0];
+    optional float ocpc_deep_bid_weight        = 717[default=0.0];
+    optional float user_ctrq_adjust_ratio_w = 718[default = 1.0];
+    optional float user_ocpc_bid_adjust_ratio_w = 719[default = 1.0];
+    optional uint32 is_need_user_qratio_adjust = 721[default = 0];
+    optional bytes image_info_xbox_name      = 724;
+    optional string adcpm_fea_xbox    = 726;
+    optional float ratio_k            = 727[default=1.5];
+    optional string available_ftype = 728;
+    optional string novel_dynamic_page_srcids = 729;
+    optional string novel_dynamic_page_suffix = 730;
+    optional string novel_dynamic_time_srcids = 731;
+    optional string novel_dynamic_time_suffix = 732;
+    optional string novel_dynamic_table_name  = 733;
+    optional float preconvq_bid_ratio_max = 734[default=1.0];
+    optional float preconvq_bid_ratio_min = 735[default=1.0];
+    optional float preconvq_right_slope = 736[default=1.0];
+    optional float preconvq_left_slope = 737[default=1.0];
+    optional uint32 is_use_xbox = 743[default=1];
+    optional uint32 release_advs_from_minbid_filter = 744[default=0];
+    optional float price_ratio_for_released_adv = 745[default=1.0];
+    optional bytes personal_richq_ratio_table = 746; 
+    optional bytes personal_richq_ratio_tag = 747;
+    optional uint32 is_ratio_cover = 748[default=0];
+    optional uint32 is_filter = 749[default=1];
+    optional uint32 is_having_min_ratio = 750[default=1];
+    optional float min_ratio = 751[default=0.5];
+    optional uint32 ocpm_feedback_active = 752[default=0];
+    optional uint32 bes_cache_truncate_num        = 753[default=0];
+    optional float  random_truncate_coefficient   = 754[default=1.0];
+    optional bytes title2vec_table_name = 755;
+    optional bytes image_info_with_mtq_xbox_name  = 760;
+    optional uint32  dedup_mt_id   = 761[default=0];
+    optional uint32 is_access_single_eplayq = 766[default=0];
+    optional float bes_tag_target_ad_sort_ratio = 767[default=1.0];
+    optional float bes_tag_target_ad_adcpm_ratio = 768[default=1.0];
+    optional uint32 nl_log_ratio = 769 [default = 10];
+    optional uint32 nl_ocpc_cvr_thr = 770 [default = 0];
+    optional float nl_max_cvr_filter_ratio = 771 [default = 1.0];
+    optional float ocpc_filter_ratio = 772 [default = 0];
+    optional float ocpm_filter_ratio = 773 [default = 0];
+    optional float default_bagging_deep_bid_weight_upper = 774[default=0.6];
+    optional float default_bagging_deep_bid_weight_lower = 775[default=0.3];
+    optional uint32 is_set_dislikeq_based_ctr_thr        = 776[default=0];
+    optional uint32 dislikeq_based_ctr_thr_base          = 777[default=0];
+    optional uint32 dislikeq_based_ctr_thr_adjust_interval = 778[default=0];
+    optional double dislikeq_based_ctr_thr_t          = 779[default=1.0];
+    optional double cuid_churn_ratio_thr = 782[default=0.0];
+    repeated uint32 dedup_mt_ids          = 783;
+    optional float new_adv_minbid_ratio = 784[default=1.0];
+    optional float new_adv_mincpm_ratio = 785[default=1.0];
+    optional float new_adv_ctr_ratio = 786[default=1.0];
+    optional uint32 is_pro_adjust_cpm_thr = 787[default=0];
+    optional double pro_adjust_cpm_delta = 788[default=0];
+    optional uint32 dislikeq_thr = 798[default=1000000];
+    optional double dislikeq_sort_t = 799[default=1.0];
+    optional double wdislikeq = 800[default=1.0];
+    optional double multarget_dislikeq_ctrq_sort_t = 801[default=1.0];
+    optional bytes positionq_admit_rank_position_step = 802;
+    optional bytes positionq_user_info_xbox_table = 803;
+    optional uint32 positionq_user_info_xbox_version = 804[default=1];
+    optional float pro_adjust_cpm_ratio = 805[default=1.0];
+    optional float pro_adjust_ctr_ratio = 806[default=1.0];
+    optional uint32 is_immersive = 807[default=0];
+    optional uint32 android_interval_default = 808[default=5];
+    optional uint32 android_time_default = 809[default=150];
+    optional uint32 ios_interval_default = 810[default=8];
+    optional uint32 ios_time_default = 811[default=90];
+    optional uint32 other_interval_default = 812[default=5];
+    optional uint32 other_time_default = 813[default=135];
+    optional string novel_dynamic_wise_time_srcids = 814;
+    optional float bes_remarket_ad_adcpm_ratio = 815[default=1.0];
+    repeated float adv_quality_ue_loss = 816;
+    optional uint32 is_scene_adjust = 818[default=0];
+    optional string novel_and_dynamic_suffix = 819;
+    optional string novel_ios_dynamic_suffix = 820;
+    optional string novel_other_dynamic_suffix = 821;
+    optional uint32 is_skip_bes_minbid_flt = 824[default=0]; 
+    optional float bes_coldboot_price_ratio = 825[default=1.0];
+    optional uint32 is_set_level_based_minbid = 826[default=0]; 
+    optional string rank_control_valid_rank_list = 827; //白名单生效的rank列表
+    optional string rank_control_valid_refresh_state_list = 828; //白名单生效的refresh_state列表
+    optional string rank_control_valid_refresh_num_list = 829; //白名单生效的refresh_num列表
+    optional uint32 enable_page_relation_support = 830[default=0];
+    optional float page_relation_support_sim_thr = 831[default=0.3];
+    optional float page_relation_ctrq_ratio = 832[default=1.0];
+    optional uint32 is_ocpm_request_only_scvrq_model = 833[default=0];
+    optional bytes bes_mt_trans_table_prefix = 834; 
+    optional uint32 dedup_truncate_num = 835;
+    optional float video_dedup_truncate_ratio = 836;
+    optional uint32 enable_ubmq_quota_video_split = 839;
+    optional uint32 enable_truncate_before_dedup = 840;
+    optional float video_dedup_ratio_w = 841;
+    optional float video_dedup_ratio_b = 842;
+    optional uint32 enable_dedup_sort_video_split = 843;
+    optional string position_control_valid_position_list = 847; //广告进位白名单生效的position列表
+    optional string position_control_valid_refresh_state_list = 848; //广告白名单生效的refresh_state列表
+    optional string position_control_valid_refresh_num_list = 849; //广告白名单生效的refresh_num列表
+    optional uint32 unit_total_shows_thr = 850;
+    
+    optional float video_support_coe = 854; //视频广告扶持系数
+    optional uint64 repeated_dislike_filter_time_interval = 855[default=1209600];
+    optional uint64 repeated_dislike_clk_time_interval = 856[default=86400];
+    optional uint32 repeated_dislike_clk_count_thr = 857[default=5];
+    optional uint32 verti_video_frame_trans_dict_version = 859[default=1];
+    optional uint32 verti_video_frame_trans_dict_repeated_version = 860[default=1];
+    optional float eshowed_ue_loss_w = 868[default=1.0];
+    optional float eshowed_ue_loss_t = 869[default=1.0];
+    optional uint32 enable_material_boost_support = 870[default=0];
+    optional uint32 mincpm_thr_rank1 = 875[default=0];
+    optional uint32 mincpm_thr_rank2 = 876[default=0];
+    optional uint32 mincpm_thr_rank3 = 877[default=0];
+    optional uint32 mincpm_thr_rank_default = 878[default=0];
+    optional uint32 ctr_thr_lite = 879[default=0];
+    optional uint32 mincpm_thr_lite = 880[default=0];
+    optional float video_adjust_low_rate = 881[default=1.0];
+    optional float video_adjust_mid_rate = 882[default=1.0];
+    optional float video_adjust_high_rate = 883[default=1.0];
+    optional float video_adjust_low_thr = 884[default=1.0];
+    optional float video_adjust_high_thr = 885[default=1.0];
+    optional uint32 coe_ratio_independent = 886[default=0];
+    optional uint32 ctrq_use_video_adjust_ratio_thr = 887[default=0];
+    optional uint32 coe_use_video_adjust_ratio_thr = 888[default=0];
+    optional uint32 ctrq_use_aid_trade_ratio = 889[default=0];
+    optional uint32 coe_use_aid_trade_ratio = 890[default=0];
+    optional uint32 set_query_title_sim_high_before = 899[default=0];
+    optional uint32 sort_advlist_by_query_title_sim_price = 900[default=0];
+    optional float query_title_sim_thr = 901[default=0.0]; //根据query_title_sim 调整的阈值
+    optional float query_title_sim_factor = 902[default=1.0]; //根据query_title_sim 调整的系数
+    optional uint32 cold_start_quit_conv_thr = 903[default=1];
+    optional uint32 use_e2e_cvrq = 905 [default=0];
+    optional uint32 use_e2e_ctrq  = 906 [default=0];
+    optional uint32 is_calc_e2e_cvrq  = 907 [default=0];
+    optional float default_e2e_cvrq  = 908 [default=0.0];
+    optional uint32 enable_video_support_coe = 909[default=0];
+    optional bytes game_interest_query_xbox_table = 910;
+    optional uint32 is_use_cpm_thr_price = 911[default=0];
+    optional uint32 entity_eshow_to_ueloss_thr = 912[default=0];
+    optional uint32 dislikeq_to_ueloss_thr = 913[default=0];
+    optional string cmatch_white_list = 914;
+    optional uint32 refresh_num_lower_bound = 915[default=1];
+    optional uint32 refresh_trade2_not_click_thr = 916[default=3];
+    optional string refresh_control_trade2_block_list = 917;
+    optional bytes user_level_table = 921;
+    repeated AdvQualityLossInfo adv_quality_ue_loss_info = 922;
+    optional uint32 dynamic_interval_floor = 923[default=0]; // 719动态退楼的楼层默认值
+    optional double quality_ad_ctr_thr = 924[default=0.0]; // 退楼对应的优质广告ctr门槛
+    optional double quality_ad_cpm_thr = 925[default=0.0]; // 退楼对应的优质广告cpm门槛
+    optional uint32 max_ad_interval = 926[default=6]; // 两次广告最大的楼层间隔
+    optional uint32 min_ad_interval = 927[default=4]; // 两次广告最小的楼层间隔
+    optional uint64 max_time_interval = 928[default=120]; // 两次广告最大的时间间隔
+    optional uint64 min_time_interval = 929[default=0]; // 两次广告最小的时间间隔
+    optional string feature_weights = 930; // 退楼算法的特征权重list
+    optional string step_back_positions = 931; // 可退楼层的list
+    optional string step_back_thr = 932; // 可退楼层对应的退楼阈值list
+    optional uint32 adv_limit_before_asq = 940[default = 500];
+    optional uint32 comp_cmatch = 941[default = 545];  
+    optional float cpm_diff_thr = 942[default = 8.0];
+    optional uint32 enable_price_post_cvr = 943[default = 0];
+    optional uint32 ocpc_pay_type_active = 944[default = 0];
+    optional string cuid2refresh_pred_table_name = 945;
+    optional uint32 refresh_num_diff_thr = 946[default = 2];
+    optional double cuid_refresh_rand_thr = 947[default = 1.0];
+    optional float feedpayq_bid_ratio_max = 949[default=1.0];
+    optional float feedpayq_bid_ratio_min = 950[default=1.0];
+    optional float feedpayq_right_slope = 951[default=1.0];
+    optional float feedpayq_left_slope = 952[default=1.0];
+    optional string cuid_churn_tag = 953;
+    optional uint32 coldboot_base_cpm = 959[default=0];
+    optional uint32 coldboot_max_cpm = 960[default=0];
+    optional float coldboot_cpm_w = 961[default=0.0];
+    optional uint32 is_need_video_coldboot = 962[default=0];
+    optional float enable_trans_num_monitor = 963[default=0]; // 是否开启转置数量监控
+    optional string need_trans_ori_mt_list = 964; // 需要转置的原始样式list
+    optional string trans_target_mt_list = 965; // 转置目标样式list
+    optional string dst_mtlist_feed_trans_vertiacl_video = 966;
+    optional uint32 swap_num_thr = 967[default=0];
+    optional float default_decay_ratio = 968[default=0];
+    optional string cuid_rank_control_table_name = 973; 
+    optional string cuid_rank_control_tag = 974;
+    optional uint32 cuid_rank_control_thr = 975;
+    optional uint32 cuid_rank_control_white_value = 976;
+    optional uint32 cuid_rank_control_next_refresh_thr = 977;
+    repeated uint32 adv_multarget_weight_level = 978;
+    repeated float  adv_multarget_weight_prob = 979;
+    optional uint32 adv_multarget_weight_randmax = 980;
+    optional uint32 is_multarget_weight_sort = 981;
+    optional uint64 repeated_dislike_prob_filter_time_interval = 989[default=0];
+    optional double remove_all_adv_prob_thr = 990[default=0];
+    optional uint64 prob_filter_time_interaval = 991[default=0];
+    optional double remove_adv_by_trade1_prob_thr = 992[default=0];
+    optional float eplay_cpm_ratio = 993[default=0.0];
+    optional float eplay_convq_w = 994[default=1.0];
+    optional float eplay_convq_b = 995[default=0];
+    optional float eplay_convq_t_value = 996[default=1.0];
+    optional uint32 max_eplay_convq = 997[default=10000];
+    optional uint32 lambda = 998[default=2];
+    repeated uint32 cmatch_values = 999;  
+    repeated double cmatch_decay_cpm_diff = 1000;
+    optional uint32 refresh_cpm_transfer_ratio = 1001;
+    optional uint32 is_refresh_cpm_decay = 1002[default=0];
+    optional uint32 enable_multarget_weight_price_sort = 1003;
+    optional float default_e2e_ctcvrq  = 1004 [default=0.0];
+    optional string novel_drl_interval_suffix = 1010;
+    optional uint32 is_drl_adjust = 1011 [default=0];
+    optional uint32 is_need_os = 1012 [default=0];
+    optional uint32 is_need_pagespeed = 1013 [default=0];
+    optional uint32 is_need_fontsize = 1014 [default=0];
+    optional uint32 is_need_screenwidth = 1015 [default=0];
+    optional uint32 is_need_screenheight = 1016 [default=0];
+    optional uint32 is_need_age = 1017 [default=0];
+    optional uint32 is_need_gender = 1018 [default=0];
+    optional uint32 is_need_educationlevel = 1019 [default=0];
+    optional uint32 android_max_interval = 1020 [default=0];
+    optional uint32 android_min_interval = 1021 [default=0];
+    optional uint32 ios_max_interval = 1022 [default=0];
+    optional uint32 ios_min_interval = 1023 [default=0];
+    optional uint32 other_max_interval = 1024 [default=0];
+    optional uint32 other_min_interval = 1025 [default=0];
+    optional uint32 is_need_time = 1026 [default=0];
+    optional string pagespeed_default = 1027;
+    optional string max_pagespeed = 1028;
+    optional string android_fontsize_default = 1029;
+    optional string ios_fontsize_default = 1030;
+    optional string other_fontsize_default = 1031;
+    optional uint32 size_scale = 1032 [default=100];
+    
+    optional string admit_feed_gr_user_type_list = 1038;
+    optional string admit_refresh_state_list = 1039;
+    optional string admit_session_refresh_list = 1040;
+    optional uint32 dynamic_pos_control_by_special_refresh_max_pos = 1041 [default=100];
+    optional uint32 stop_promotion_with_pos_show_ratio_thr_max_pos = 1042 [default=100];
+    optional uint32 pro_pos_condition_max_pos = 1043 [default=100];
+    optional string place_id_list = 1044; // 一个src_id可能对应多个place_id
+    optional uint32 trade_level = 1045 [default=2]; // 行业级别
+    repeated VideoQualityOperator video_quality_operator = 1046; // 视频质量度算子参数
+    optional uint32 is_need_interval = 1047 [default=0];
+    optional string posq_ue_rank_postep_list = 1048;
+    optional uint32 is_set_ctrq_src_id_adjust = 1049[default=0];
+    optional float max_floor_interval = 1050 [default=4.0];
+    optional float min_floor_interval = 1051 [default=0.0];
+    optional float floor_interval_w = 1052 [default=0.0];
+    optional float last_ad_interval_w = 1053 [default=0.0];
+    optional float video_unfinished_w = 1054 [default=0.0];
+    optional float video_paly_duration_w = 1055 [default=0.0];
+    optional float floor_interval_init = 1056 [default=0.0];
+    optional string link_download_src_list = 1057[default = ""];
+    optional string posq_eshow_rank_postep_list = 1058;
+    optional float deepcvr_diff_max = 1060[default=1.0];
+    optional float deepcvr_ratio_max = 1061[default=1.0];
+    optional float deepcvr_diff_min = 1062[default=1.0];
+    optional float deepcvr_ratio_min = 1063[default=1.0];
+    optional int32 position_pv_entry_control_max_pos = 1064 [default=100];
+    optional double quality_ad_eplay_thr = 1065[default=0.0]; // 退楼对应的优质广告eplay门槛
+    optional uint32 adv_level = 1066;
+    optional int32 eshow_level_thr = 1072[default=0];
+    optional int32 charge_level_thr = 1073[default=0];
+    optional uint32 dynamic_interval_time = 1074;
+    repeated StepbackPositionParams stepback_position_params = 1075; //动态退楼相关参数集合
+    optional uint32 boost_add_cpm_delta_adv_num = 1076[default=0]; //冷启广告ubmq截断加delta_cpm重排adv数量
+    repeated UserActivityParams user_activity_params = 1077; // 用户活跃度相关参数集合
+    repeated uint32 rank_examq_cpm_thr = 1078;
+    repeated uint32 rank_examq_thr = 1079; 
+    optional uint32 rank_examq_reqnum_limit = 1080[default=1]; 
+    optional float positionq_ue_ubmq_ue_loss_adjust_ratio = 1081[default=0.0];
+    optional float assistq_bid_ratio_max = 1082[default=1.0];
+    optional float assistq_bid_ratio_min = 1083[default=1.0];
+    optional float assistq_right_slope = 1084[default=1.0];
+    optional float assistq_left_slope = 1085[default=1.0];
+    optional string v2h_material_table_name = 1086;
+    optional uint32 ctrq_use_eplayq_ratio = 1087[default=0];
+    optional uint32 ctrq_use_video_quality_ratio = 1088[default=0];
+    optional uint32 coe_use_eplayq_ratio = 1089[default=0];
+    optional uint32 coe_use_video_quality_ratio = 1090[default=0];
+    optional float exchange_ratio_in_eplay_clk_cpm = 1091[default=0.0];
+    optional int32 use_thr_filter_minbid = 1092[default=0];
+    optional float max_eplay_duration_threshold = 1093[default=0.0];
+    optional float min_eplay_duration_threshold = 1094[default=0.0];
+    optional uint32 new_user_eshow_type = 1095[default=1]; // 新用户eshow展现控制方式
+    optional uint32 new_user_max_control_day = 1096[default=0]; // 新用户eshow展现控制最长周期
+    optional float new_user_thr_w = 1097[default=0.0]; // 新用户eshow展现控制w
+    optional float new_user_thr_t = 1098[default=0.0]; // 新用户eshow展现控制t
+    optional double labelmodel_roiq_bias_threshhold = 1100[default=1.0];
+    optional double labelmodel_roiq_ratio = 1101[default=1.0];
+    optional string cross_pvs_rank_white_list = 1102;
+    optional float ceplayq_w = 1103[default=1.0];
+    optional float ceplayq_b = 1104[default=0];
+    optional float ceplayq_t_value = 1105[default=1.0];
+    optional uint32 max_ceplayq = 1106[default=1000000];
+    optional double topview_cpm_gap_thr = 1107; // topview与放在首楼广告的cpm gap阈值
+    optional string animation_video_src_list = 1108[default = ""];
+    optional string animation_video_mt_list = 1109[default = ""];
+    optional string animation_video_version = 1110[default = ""]; // animaiton video mtype params
+    optional string newstyle_mt_adv_degrade_refresh_state_list = 1111[default=""];
+    optional string newstyle_mt_adv_degrade_position_list = 1112[default=""];
+    optional string newstyle_mt_adv_degrade_mt_list = 1113[default=""];
+    optional string newstyle_mt_adv_degrade_newstyle_mt_list = 1114[default=""];
+    optional uint32 new_user_strategy_type = 1115[default=1];
+    optional uint32 new_user_rand_w = 1116[default=1];
+    optional uint32 new_user_rand_t = 1117[default=2];
+    optional float new_user_cpm_w = 1118[default=0.0];
+    optional float new_user_cpm_t = 1119[default=0.0];
+    optional uint32 idea_limit_per_unit = 1120[default=0];
+    optional float slideq_weight = 1121[default = 1.0];
+    optional float slideq_ratio_min = 1122[default = 1.0];
+    optional float slideq_ratio_max = 1123[default = 1.0];
+    optional float slideq_weight_t = 1124[default = 1.0];
+    optional uint32 avg_slideq = 1125[default = 1];
+    optional uint32 enable_slideq_ctrq = 1126[default = 0];
+    optional uint32 enable_slideq_ueloss = 1127[default = 0];
+    optional uint32 slideq_min_thr = 1128[default = 0];
+    optional double wslideq = 1129[default = 1.0];
+    optional double slideq_ueloss_t = 1130[default = 0.0];
+    optional uint32 slideq_max_thr = 1131[default = 0];
+    optional uint32 slideq_exempt_filter_ctrq = 1136[default = 1000000];
+    optional uint32 slideq_exempt_ratio_ctrq = 1137[default = 1000000];
+    optional uint32 slideq_exempt_ueloss_ctrq = 1138[default = 1000000];
+    optional uint32 floor_ctrl_time_interval = 1139; // 动态楼层控制参数，最小时间间隔
+    optional uint32 floor_interval_lower_limit = 1140; // 动态楼层控制参数，最小资讯曝光条数间隔
+    optional uint32 floor_interval_upper_limit = 1141; // 动态楼层控制参数，最大资讯曝光条数间隔
+    optional uint32 floor_request_trigger_count = 1142; // 动态楼层控制参数，请求时机资讯曝光条数间隔
+    optional uint32 refresh_first_floor = 1143; // 动态楼层控制参数，下拉刷新首条广告位置
+    optional uint32 boot_first_floor = 1144; // 动态楼层控制参数，冷启首条广告位置
+    optional float bes_assistq_bid_ratio_max = 1145[default=1.0];
+    optional float bes_assistq_bid_ratio_min = 1146[default=1.0];
+    optional float bes_assistq_right_slope = 1147[default=1.0];
+    optional float bes_assistq_left_slope = 1148[default=1.0];
+    optional string feed_async_status_entry_control_list = 1149[default=""];
+    optional string coldboot_refresh_state_list=1150[default=""];
+    optional uint32 feed_async_valid_min_interval_floor = 1151[default=4];
+    optional string feed_async_status_prohibit_floor_candidate = 1152[default=""];   
+    optional double async_cpm_pk_ratio = 1153[default=0.0];
+    optional uint32 expand_boost_add_cpm_delta_adv_num = 1154[default=0]; //冷启广告ubmq截断加delta_cpm重排adv数量
+    optional float ocpx_bid_ratio = 1155[default=1.3];
+    repeated AssistQInterestThreshold assistq_industry_interest_thresholds = 1156; // 分行业设置兴趣门槛
+    optional float calc_first_price_ratio = 1158[default=1.0];
+    optional uint32 set_ocpc_to_ocpm_af_price = 1159[default=1];
+    optional uint32 revise_ocpm_price_by_ctrq_with_dict = 1160[default=1];
+    optional uint32 revise_ocpm_price_common = 1161[default=1];
+    optional bytes openscreen_mt_transform_table = 1169;
+    optional string topview_placeid_list = 1170[default = ""]; // topview对应的placeid
+    optional uint32 topview_trigger_count = 1171; // 发生topview请求之后的资讯曝光条数间隔
+    optional UserActivityParams custom_floor_ctrl_params = 1172; // 个性化楼层间隔参数
+    optional string cpm_pk_filter_async_list = 1173[default = ""];
+    optional string sp_auto_up_refresh_state_list = 1174[default = ""];
+    optional int32 sp_auto_up_refresh_min_interval_floor = 1175[default=4];
+    optional float ltvq_bid_ratio_max = 1180[default=1.0];
+    optional float ltvq_bid_ratio_min = 1181[default=1.0];
+    optional float ltvq_right_slope = 1182[default=1.0];
+    optional float ltvq_left_slope = 1183[default=1.0];
+    optional float eshow_cpm_ratio = 1184[default=1.0];
+    optional float eshow_convq_w = 1186[default=1.0];
+    optional float eshow_convq_b = 1187[default=0];
+    optional float eshow_convq_t_value = 1188[default=1.0];
+    optional uint64 max_eshow_convq = 1189[default=100000000000];
+    optional string apk_name_dedup_appsid = 1190[default=""];
+    optional string apk_name_dedup_tu = 1191[default=""];
+    optional uint32 min_splayq_thr = 1192[default = 0];
+    optional uint32 min_splctrq_thr = 1193[default = 0];
+    optional uint32 min_noplctrq_thr = 1194[default = 0];
+    optional uint32 use_vc_cvrq = 1197[default = 0];
+    optional int32 nar_rank_blklist_max_limit_rank = 1198[default=0];
+    optional uint32 bsroiq_complete_asroiq = 1199[default=0];
+    optional uint32 protected_user_activity_day_range = 1200[default=7];                // 好看保护用户活跃度配置
+    repeated HaokanProtectedUserActivityParams protected_user_activity_params = 1201;   // 好看保护用户活跃度配置
+    optional bytes floor_ctrl_by_placeids = 1209[default=""];        // 独立控制楼层的 placeid 列表
+    repeated UserActivityParams place_floor_ctrl_params = 1210;      // placeid 级别的楼层控制参数
+    optional string openscreen_mt_trans_xbox_postfix = 1211[default=""];                       //cpc开屏样式转置xbox后缀
+    optional float bank_account_slowdown_coe = 1212[default=1.0];
+    optional float bank_account_accelerate_coe = 1213[default=1.0];
+    optional string sp_auto_up_refresh_bottom_not_allow_position_list = 1214[default = ""];
+    optional string trans_to_rotation_mt = 1215[default=""]; //可以转为轮播样式的mt 
+    repeated float user_type_bid_ratio = 1216; //基于付费用户的bid_ratio
+    optional uint32 bank_account_truncate_minprice = 1217[default=1];
+    optional uint32 enable_skip_program_filter = 1218[default=0];
+    optional double assistq_ratio_upper_bound = 1219[default=1.0];
+    optional double assistq_ratio_lower_bound = 1220[default=0.0];
+    optional uint32 near_line_truncate_num = 1221[default=0];
+    optional int32 long_play_insert_time = 1222[default=-1];
+    optional int32 long_play_request_time = 1223[default=-1];
+    optional uint32 long_play_refresh_first_floor = 1224[default=0];
+    optional bytes long_play_haokan_unprotected_user_types = 1225[default="0"];
+    optional bytes bes_appsid_skip_minbid_filter = 1228[default=""];
+    optional bytes bes_appsid_skip_deeproiq_filter = 1229[default=""];
+    optional double recallq_ratio_upper_bound = 1230[default=1.0];
+    optional double recallq_ratio_lower_bound = 1231[default=0.0];
+    optional uint32 is_use_vitical_adjust_ratio_support_dict = 1232[default=0];
+    optional bytes bid_ratio_adjust_placeids = 1233;
+    repeated PlaceidBidRatioParams place_bid_ratio_params = 1234;   // placeid 级别的 bid ratio 调整参数
+    optional uint64 android_eplay_callback_time_interval = 1235[default=0]; //安卓端播放归因请求去重时间间隔
+    optional uint64 ios_eplay_callback_time_interval = 1236[default=0]; //IOS端播放归因请求去重时间间隔
+    optional double deeproiq_ratio_upper_bound = 1237[default=1.0];
+    optional double deeproiq_ratio_lower_bound = 1238[default=0.0];
+    repeated uint32 certain_deep_trans_type = 1239;
+    repeated uint32 ciliu_deep_trans_type = 1240;
+    repeated uint32 allow_in_trans_type = 1241;
+    repeated uint32 allow_in_deep_trans_type = 1242;
+    repeated uint32 allow_in_bid_tag = 1243;
+    optional uint32 bank_account_cmatch_key = 1244[default=0];
+    optional uint32 is_skip_plan_dedup = 1245[default=0]; // gsp计费中跳过plan维度去重
+    optional uint32 is_support_self_ceiling_price = 1246[default=0]; // gsp计费中是否支持客户自顶价
+    optional uint32 is_support_reshow_bid_adjust = 1247[default=0]; // gsp计费中是否支持强曝光bid调价
+    optional uint32 ecom_cpc_price_ratio_expid = 1258[default=0]; // 电商cpc调价实验id
+    optional uint32 max_inherited_num = 1259; // 一键继承中，在as发生继承的次数上限。
+    optional float inheritance_cpm_relative_diff_min = 1260; // 一键继承中，继承者与父广告的cpm相对差超过该值时才发生替换。
+    optional float live_ctrq_w_max_upper_bound = 1261[default=5.0];
+    optional float live_ctrq_w_max_lower_bound = 1262[default=1.0];
+    optional float live_ctrq_w_min_upper_bound = 1263[default=1.0];
+    optional float live_ctrq_w_min_lower_bound = 1264[default=0.2];
+    optional float assistq_diff_upper_bound = 1265[default=4.0];
+    optional float assistq_diff_lower_bound = 1266[default=-0.8];
+    optional float asq_w_max_upper_bound = 1267[default=5.0];
+    optional float asq_w_max_lower_bound = 1268[default=1.0];
+    optional float asq_w_min_upper_bound = 1269[default=1.0];
+    optional float asq_w_min_lower_bound = 1270[default=0.2];
+    optional float asq_diff_upper_bound = 1271[default=4.0];
+    optional float asq_diff_lower_bound = 1272[default=-0.8];
+    optional uint32 is_skip_bes_appsid_tu_minbid_filter = 1274[default=0];
+    optional uint32 recall_advs_from_minbid_filter = 1276[default=0];
+    optional uint32 recall_advs_min_thr = 1277[default=0];
+    optional uint32 recall_once = 1278[default=0];
+    repeated RecallMinbidParams recall_minbid_params = 1279;
+    optional uint32 cacheq_truncate_num = 1280[default = 0];
+    optional uint64 exchange_pricesortq_in_eplay = 1281;
+    optional uint32 ocpm_mincpm = 1282[default = 0];
+    optional uint64 default_adcpm_thr = 1283[default=5000000];
+    optional uint32 danxuan_ftypes = 1284[default=36];
+    optional float bes_price_upper_ratio = 1285[default=1.0];
+    optional float exchange_ratio_in_eplay_deep_bid = 1286[default=1.0];
+    optional uint32 is_set_max_ocpc_price = 1287[default=0];
+    optional uint32 max_ocpc_price_value = 1288[default=0];
+    optional uint32 is_set_max_ocpm_price = 1289[default=0];
+    optional uint32 max_ocpm_price_value = 1290[default=0];
+    repeated EplayConvqTransferBucket eplay_convq_transfer_bucket = 1291;
+    optional float bes_deepbid_shallowbid_thr = 1292[default=10.0];
+    optional bytes trans_tpl_list = 1293[default=""];
+    optional uint32 transform_use_com_idea_id = 1294[default=0];
+    optional float eplay_deep_bid_ratio = 1295[default=1.0];
+    optional string eplay_deepq_ftypes = 1296[default=""];
+    optional float eplay_deepq_upper_ratio = 1297[default=0.0];
+    optional float eplay_deepq_down_ratio = 1298[default=0.0];
+    optional float eplay_deepq_single_ratio = 1299[default=0.0];
+    optional uint32 fc_support_truncate_num = 1300[default=10];
+    optional float ee_fc_ratio_min = 1301[default=1.0];
+    optional float ee_fc_ratio_max = 1302[default=1.0];
+    optional uint64 fc_max_adcpm = 1303[default=10000000000];
+    optional uint64 fc_min_adcpm = 1304[default=1];
+    optional uint32 sort_advlist_truncate_num = 1305[default=0];
+    optional uint32 winq_support_truncate_num = 1306[default=10];
+    optional float decrease_profit_ratio_min = 1307[default=1.0];
+    optional string antiservice_productid = 1308[default="20006"];
+};
+    
+message PluginDescription {
+    required bytes plugin_name = 1[(yacl.key) = true];
+    required uint32 alive = 4;
+    optional PluginParams plugin_params = 6; //如果正常逻辑，则是所有广告执行的插件参数，如果是拆分队列，则表示图文广告队列插件参数
+    optional uint32 parent_flag = 11[default=0];
+    optional uint32 nodeid = 12[default=0];
+    optional bytes plugin_name_exp = 13;
+};
+
+message StrategyDescription {
+    required bytes name = 1[(yacl.key) = true];
+    repeated PluginDescription plugin_desc = 2;
+    optional uint32 enable_new_strategy_framework = 5[default=0]; 
+    optional uint32 enable_parallel = 6[default=0]; 
+    optional uint32 parallel_num = 7[default=8]; 
+    optional uint32 enable_unified_sche = 8[default=0]; 
+};
+
+message SrcidConf {
+    required uint64 src_id = 1[(yacl.key) = true];
+    repeated StrategyDescription stra_desc = 2;
+};
+
+message GidConf { 
+    required uint64 gid = 1[(yacl.key) = true];
+    repeated StrategyDescription stra_desc = 2;
+};
+
+message StrategyPluginConf {
+    repeated GidConf gid_conf = 3; //pv级别配置文件
+    repeated SrcidConf src_id_conf = 4; //广告位级别配置文件
+
+    option(yacl.yacl_conf_file) = true;
+    option (yacl.ovlexp_accelerate_array_depth) = 2;
+};
+

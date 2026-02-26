@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message ZcBjhArticleTimelinessDict {
+    required string article_nid = 1;
+    required uint64 public_time = 2;
+    required uint64 timeliness = 3;
+    
+    option(xbuiltin.xkey) = "article_nid";
+};

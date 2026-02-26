@@ -1,0 +1,12 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_enable_sdpa_union_feature_info_fix:1"
+switches.conf -i "DYNC_enable_sdpa_union_feature_info_asplog_fix:1"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_sdpa_union_feature_info_fix:0"
+switches.conf -u "DYNC_enable_sdpa_union_feature_info_asplog_fix:0"
+
+[besas_data_diff]
+

@@ -1,0 +1,74 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message FeedFlowIdDict {
+    optional uint32 cmatch = 1;
+    optional uint64 flow_id = 2;
+    option (xbuiltin.xkey) = "cmatch";
+}
+
+message UserLevelDict {
+    optional uint32 user_id = 1;
+    optional uint32 user_level = 2;
+    option (xbuiltin.xkey) = "user_id";
+}
+
+message TuUseridToNewtuDict{
+    optional bytes tu = 1;
+    optional uint64 userid = 2;
+    optional bytes mapping_tu = 3;
+    optional bytes mapping_appsid = 4;
+
+    option (xbuiltin.xkey) = "tu, userid";
+}
+
+message TransTypeTagDict {
+    optional uint32 trans_type = 1;
+    optional uint32 tag = 2;
+    option (xbuiltin.xkey) = "trans_type";
+}
+
+message TuTradeDict {
+    required string tu = 1;
+    required string trade = 2;
+    option (xbuiltin.xkey) = "tu";
+}
+
+message TuSceneTagsDict {
+    required string tu = 1;
+    required string app_name = 2;
+    required string ud_trade = 3;
+    required string scene_tag1 = 4;
+    required string scene_tag2 = 5;
+    required string scene_tag3 = 6;
+    required string scene_tag4 = 7;
+    option (xbuiltin.xkey) = "tu";
+}
+
+message TuInfoDict {
+    optional string tu = 1;
+    optional string material_type = 2;
+    optional string inventory_type = 3;
+    optional string style_type = 4;
+    option (xbuiltin.xkey) = "tu";
+}
+
+message AppInfoDict {
+    optional string appsid = 1;
+    optional string daus = 2;
+    option (xbuiltin.xkey) = "appsid";
+}
+
+message FakeTransTypeDict {
+    required uint32 cmatch = 1;
+    required uint32 trans_type = 2;
+    required uint32 fake_transtype = 3;
+    option (xbuiltin.xkey) = "cmatch,trans_type";
+}
+
+message IdeaImageTagDict {
+    required uint64 idea_id = 1;
+    required string img_tag = 2;
+    required string img_category = 3;
+    option (xbuiltin.xkey) = "idea_id";
+}

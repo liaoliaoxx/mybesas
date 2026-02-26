@@ -1,0 +1,36 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message OrdAdvStrategyInfoDesc {
+    optional string strategy_name = 1;
+    optional double epsilon = 2 [default = 0.0];
+    optional uint32 confi_eshow = 3 [default = 0];
+    optional uint32 confi_click = 4 [default = 0];
+};
+
+message MaterialWeightDesc {
+    optional uint32 etype = 1;
+    optional float score = 2 [ default = 1];
+};
+
+message PCSrcidInfoDesc {
+    repeated uint32 srcid = 1;
+    optional string valid_mt_list = 2;
+    optional uint32 opt_strategy = 3 [default = 0];
+    repeated OrdAdvStrategyInfoDesc strategy_info = 4;
+    optional uint32 best_adv_num = 5;
+    optional string program_mt_whtlist = 6;
+    optional uint32 max_ord_program_adv_num = 7;
+    optional uint32 max_quota_asq = 8;
+    repeated MaterialWeightDesc material_weight_desc = 9;
+};
+
+message OrdAdvProgramInfoDesc {
+    optional string valid_srcid_list = 1;
+    repeated PCSrcidInfoDesc srcid_info = 2;
+};
+
+message OrdAdvProgramConf {
+    optional OrdAdvProgramInfoDesc ord_adv_program_info = 1;
+    option(yacl.yacl_conf_file) = true;
+}

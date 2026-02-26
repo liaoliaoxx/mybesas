@@ -1,0 +1,42 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+
+message NewstyleDesc {
+    required uint32 newstyle_mt_id = 1[(yacl.key) = true];
+    optional float w = 2[default=1.0];
+    optional float b = 3[default=0.0];
+};
+
+message MtInfoDesc {
+    required uint32 mt_id = 1[(yacl.key) = true];
+    optional float w = 2[default=1.0];
+    optional float b = 3[default=0.0];
+    optional float cpm_thr_mt_ratio = 4[default=1.0];
+    optional float minbid_mt_ratio = 5[default=1.0];
+    optional float ctr_thr_mt_ratio = 6[default=1.0];
+    optional float cpm_adv_ctr_thr_ratio = 7[default=1.0];
+    optional float cpm_adv_mincpm_ratio = 8[default=1.0];
+    optional uint32 is_mt_clkq = 9[default=0];
+    optional float src_mt_bid_ratio = 13[default=1.0];
+    optional uint32 ori_mt_id = 14[default=0];
+    optional float src_mt_ocpc_bid_ratio = 15[default=1.0];
+    repeated NewstyleDesc newstyle_info = 16;
+    optional bytes bottom_template = 17;
+    optional bytes cover_template = 18;
+    optional uint32 cover_tag = 19;
+    optional float width_heigth_ratio = 20;
+    optional float right_margin_ratio = 21;
+    optional bytes floating_type = 22;
+    optional bytes interact_module_type = 23;
+    optional bytes tag_type = 24;
+};
+message SrcMtInfoDesc {
+    required int32 src_id = 1[(yacl.key) = true];
+    repeated MtInfoDesc mt_info = 2;
+    repeated MtInfoDesc ori_mt_info = 3;
+};
+message SrcMtInfoConf {
+    repeated SrcMtInfoDesc src_mt_info = 1;
+    option(yacl.yacl_conf_file) = true;
+}

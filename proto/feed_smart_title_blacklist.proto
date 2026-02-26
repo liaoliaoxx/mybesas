@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedSmartTitleBlacklist {
+    optional uint64 tit_id = 1;
+
+    option(xbuiltin.xkey) = "tit_id";
+};
+

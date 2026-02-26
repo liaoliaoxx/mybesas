@@ -1,0 +1,19 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_enable_aigc_product_title:1"
+besas_dict.conf -i "[aigc_product_title_dict]"
+besas_dict.conf -i "aigc_product_title_dict.filename:./data/aigc_product_title_dict.txt"
+global_params.conf -i "aigc_product_title_srcids:1251,1288,1301,1378,1249,1250,1408,1527,1609"
+global_params.conf -i "aigc_product_title_black_appsids:d591da7c,d09479c2,c757fe0a,d6396a13,c887a676,d6481129"
+style_plugin.conf -i "[style_stage_desc[stage_name=adv_mt_json_process].style_strategy_desc[strategy_name=title_process_dup].@style_plugin_desc]"
+style_plugin.conf -i "style_stage_desc[stage_name=adv_mt_json_process].style_strategy_desc[strategy_name=title_process_dup].style_plugin_desc[-1].plugin_name:aigc_product_title_replace"
+style_plugin.conf -i "style_stage_desc[stage_name=adv_mt_json_process].style_strategy_desc[strategy_name=title_process_dup].style_plugin_desc[plugin_name=aigc_product_title_replace].alive:1"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_aigc_product_title:0"
+style_plugin.conf -u "style_stage_desc[stage_name=adv_mt_json_process].style_strategy_desc[strategy_name=title_process_dup].style_plugin_desc[plugin_name=aigc_product_title_replace].alive:0"
+
+
+[besas_data_diff]
+|data_type=s|key=data-im.baidu-int.com:/home/work/var/CI_DATA/im/static/aigc_product_title_dict.txt/aigc_product_title_dict.txt.1|deploy_name=./data/aigc_product_title_dict.txt|

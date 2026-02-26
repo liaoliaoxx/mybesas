@@ -1,0 +1,22 @@
+package user_gate.long_status;
+message LongDictInfo {
+    optional bytes long_total_status = 1;
+    optional bytes long_ideaid_status = 2;
+    optional bytes long_mtid_status = 3;
+    optional bytes long_cmatch_status = 4;
+    optional bytes long_rank_status = 5;
+    optional bytes long_cmatch_rank_status = 6;
+    optional bytes long_word_status = 7;
+    optional bytes long_trade1_status = 8;
+    optional bytes long_trade2_status = 9;
+    optional bytes long_trade3_status = 10;
+    optional bytes long_brand_status = 11;
+    optional bytes long_title_term_status = 12;
+    optional bytes long_new_trade1_status = 13;
+    optional bytes long_new_trade2_status = 14;
+ 
+};
+
+message ShoubaiLongStatusDict {
+    optional LongDictInfo dict_info = 1;
+};

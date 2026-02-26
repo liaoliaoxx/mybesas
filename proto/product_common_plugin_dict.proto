@@ -1,0 +1,44 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedUseridSubjectMap {
+    optional uint32 user_id = 1;
+    optional bytes  subject = 2;
+
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message FeedIdeaidVideoDict {
+    optional uint64 idea_id = 1;
+    optional uint32 mt_id_ori = 2;
+    optional uint32 mt_id_overwrite = 3;
+    optional bytes mt_json_overwrite = 4;
+    optional float discount_ratio = 5;
+    optional uint32 is_cpv_mode = 6;
+    optional uint32 is_filter = 7;
+    optional float bid_discount_ratio = 8;
+    optional bytes android_version = 9;
+    optional bytes ios_version = 10;
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message FeedMtProcessBlackList {
+    optional uint64 idea_id = 1;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message ConstSpeedExpPlan {
+    required uint64 plan_id = 1;
+    option (xbuiltin.xkey) = "plan_id";
+};
+
+message FeedOcpcPlusWhiteList {
+    required uint32 dim  = 1;
+    required uint32 id  = 2;
+    required uint32 status = 3;
+    required uint32 ctl_ratio = 4;
+
+    option(xbuiltin.xkey) = "dim, id";
+};

@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas.andersen;
+
+message AndersenJson {
+    required bytes img_json = 1;
+    option (xbox.options).generate_xbox = true;
+};

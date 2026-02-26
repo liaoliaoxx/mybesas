@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message RewardVideoNongameUseridDict{
+    optional uint32 user_id = 1;
+    option (xbuiltin.xkey) = "user_id";
+};

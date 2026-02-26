@@ -1,0 +1,8 @@
+import "xbox_option.proto";
+
+package feed.feedas.advector_cos_xbox;
+
+message AdVectorCos {
+    required float cos = 1;
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message GetuiApplistDict{
+    optional uint64 appid = 1;
+    optional uint32 id = 2;
+    option(xbuiltin.xkey) = "appid";
+};

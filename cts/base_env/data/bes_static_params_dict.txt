@@ -1,0 +1,3 @@
+bid_trace_truncate	200
+price_trace_truncate	90
+adcpm_ratio_trace_truncate	110

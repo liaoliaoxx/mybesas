@@ -1,0 +1,12 @@
+import "xbox_option.proto";
+package feed.feedas.boost_xbox;
+
+message Cmatch2BoostPvType {
+    optional uint32 cmatch = 1;
+    optional uint32 boost_pv_type = 2;
+}
+
+message BoostPvItem {
+    repeated Cmatch2BoostPvType cmatch2boost_pv_types = 1;
+    option (xbox.options).generate_xbox = true;
+};

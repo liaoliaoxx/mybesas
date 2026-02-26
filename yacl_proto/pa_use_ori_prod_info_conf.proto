@@ -1,0 +1,17 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message PaUseOriProdInfoConf {
+    message Item {
+        // HUITU_ID, 慧图模板ID
+        required uint64 huitu_id                   = 1;
+        // HUITU_VERSION, 慧图模板ID
+        required uint64 huitu_version              = 2;
+        // 后续甚至可以指定期望不覆盖的字段
+    }
+
+    repeated Item rstr_items = 1;
+
+    option(yacl.yacl_conf_file) = true;
+}

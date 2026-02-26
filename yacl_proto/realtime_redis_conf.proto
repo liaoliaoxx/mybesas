@@ -1,0 +1,20 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message RealtimeRedisMeta {
+    optional string redis_name = 1;
+    optional uint32 realtime_stream_delay_tolerant = 2; // 实时流延迟的容忍时间(相对当前时间)
+    optional uint32 rts_stream_delay_tolerant = 3; // 离线延迟的容忍时间(相对实时流时间)
+    optional uint32 double_stream_delay_tolerant = 4; // 双流延迟的容忍时间(相对当前时间)
+    optional uint32 valid_time_left = 5; // 生效时间左边界
+    optional uint32 valid_time_right = 6; // 生效时间右边界
+
+    optional uint32 eshow_thr = 7; // 曝光准入门槛
+    optional uint32 click_thr = 8; // 点击准入门槛
+};
+
+message RealtimeRedisConf {
+    repeated RealtimeRedisMeta realtime_redis_conf = 1;
+
+    option(yacl.yacl_conf_file) = true;
+};

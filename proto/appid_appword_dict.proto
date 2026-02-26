@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message AppidAppwordDict {
+    required uint64 key = 1; // app_id
+    optional bytes appword = 2;
+    option (xbuiltin.xkey) = "key";
+};

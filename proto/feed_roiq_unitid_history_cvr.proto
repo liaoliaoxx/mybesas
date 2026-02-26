@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedRoiqUnitidHistoryCvr {
+    optional uint64 unitid = 1;
+    repeated float unitid_cvr = 2;
+    option(xbuiltin.xkey) = "unitid";
+};

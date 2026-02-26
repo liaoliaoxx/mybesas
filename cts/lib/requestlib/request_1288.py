@@ -1,0 +1,45 @@
+#!/usr/bin/env python
+# -*- coding: gbk -*-
+"""
+@author: yangweicheng
+@copyright: Baidu Inc
+@date: 2024-08-23
+"""
+
+from lib.requestlib.base_request import *
+
+class Request1288(BaseRequest):
+    """
+    Defalut request of 1288
+    """
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        """
+        reset all params as init
+        """
+        BaseRequest.reset(self)
+        self.setParam("src_id_0", 1288)
+        self.setParam("req_num_0", 6)
+        self.setParam("general_trans_data", '{'
+                '"data_type":"feedas",'
+                '"trans_info_list":['
+                    '{"key":"forum_id","value":"3243258759843"},'
+                    '{"key":"forum_name","value":"test1"},'
+                    '{"key":"forum_dir","value":"test2"},'
+                    '{"key":"forum_second_dir","value":"test21"},'
+                    '{"key":"page_name", "value":"FRS"},'
+                    '{"key":"thread_title","value":"test4"},'
+                    '{"key":"forum_idfa","value":"test5"},'
+                    '{"key":"device_id","value":"asdfasdfasdfasdfa123"},'
+                    '{"key":"refresh_state","value":"2"},'
+                    '{"key":"refresh_count","value":"5"},'
+                    '{"key":"tu","value":"1288_tu"},'
+                    '{"key":"mt_group","value":"['
+                        '{\'mt\':\'16515\',\'size_group\':[{\'height\':\'1920\',\'width\':\'1080\'}]},'
+                        '{\'mt\':\'3176\',\'size_group\':[{\'height\':\'1920\',\'width\':\'1080\'}]},'
+                        '{\'mt\':\'16513\',\'size_group\':[{\'height\':\'1920\',\'width\':\'1080\'}]}'
+                        ']"}'
+                ']}')
+

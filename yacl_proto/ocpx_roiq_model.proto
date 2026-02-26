@@ -1,0 +1,26 @@
+import "yacl-options.proto";
+package feed.feedas;
+ 
+message OcpxRoiqPayTypeConf {
+    required uint32 pay_type = 1[(yacl.key) = true];
+    optional uint32 model_id = 2[default = 1];
+};
+ 
+message OcpxRoiqSrcIdConf {
+    required uint32 src_id = 1[(yacl.key) = true];
+    optional uint32 model_id = 2[default = 1];
+    repeated OcpxRoiqPayTypeConf paytype_conf = 3;
+};
+ 
+message OcpxRoiqTransTypeConf {
+    required uint32 trans_type = 1[(yacl.key) = true];
+    optional uint32 model_id = 2[default = 1];
+    repeated OcpxRoiqSrcIdConf srcid_conf = 3;
+};
+ 
+message OcpxRoiqModelConf {
+    repeated OcpxRoiqTransTypeConf transtype_conf = 1;
+ 
+    option (yacl.ovlexp_accelerate_array_depth) = 2;
+    option (yacl.yacl_conf_file) = true;
+};

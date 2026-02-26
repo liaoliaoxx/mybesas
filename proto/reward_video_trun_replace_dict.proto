@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message RewardVideoTrunReplaceDict{
+    optional bytes video_id = 1;
+    optional bytes video_url_md5 = 2;
+    optional bytes video_url = 3;
+    optional bytes file_size = 4;
+    option (xbuiltin.xkey) = "video_id,video_url_md5";
+};

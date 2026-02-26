@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message AgeIdDict {
+    optional uint32 age_id = 1;
+    required uint32 new_age_id = 2;
+    option (xbuiltin.xkey) = "age_id";
+};

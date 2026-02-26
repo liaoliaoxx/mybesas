@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message Intent_To_Pvr_dict {
+    optional bytes query = 1;
+    required double pvr = 2;
+
+    option (xbuiltin.xkey) = "query";
+};

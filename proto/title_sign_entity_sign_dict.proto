@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message TitleSignEntitySignDict {
+    optional uint64 title_sign = 1;
+    repeated uint64 entity_sign = 2;
+
+    option(xbuiltin.xkey) = "title_sign";
+};

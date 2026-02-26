@@ -1,0 +1,29 @@
+import "xbox_option.proto";
+package feed.feedas.bes_user_action_xbox_exp;
+
+message BesUserVisitAction {
+    optional bytes appsid_visit_count = 1[default = "-"];
+    optional bytes appsid_visit_days_last_week = 2[default = "-"];
+    optional bytes appsid_visit_hours_last_week = 3[default = "-"];
+    optional bytes appsid_top_freq_visit_hour = 4[default = "-"];
+    repeated bytes appsid_visit_hours_by_weekday = 5;
+    optional bytes appsid_visit_gap_first_days = 6[default = "-"];
+    optional bytes appsid_visit_gap_last_days = 7[default = "-"];
+    optional bytes novel_visit_days_last_week = 8[default = "-"];
+    optional bytes novel_visit_hours_last_week = 9[default = "-"];
+    optional bytes novel_visit_seq_last_week_by_time = 10[default = "-"];
+    optional bytes novel_visit_hours_by_weekday = 11[default = "-"];
+    optional bytes novel_visit_gap_first_days = 12[default = "-"];
+    optional bytes video_visit_hours_last_week = 13[default = "-"];
+    optional bytes online_earning_visit_hours_last_week = 14[default = "-"];
+    optional bytes shop_visit_days = 15[default = "-"];
+    optional bytes shop_visit_hours = 16[default = "-"];
+    optional bytes shop_visit_hours_last_week = 17[default = "-"];
+    repeated bytes other_visit_hours_by_weekday = 18;
+    optional bytes other_top_freq_visit_hour = 19[default = "-"];
+    optional bytes other_visit_gap_first_days = 20[default = "-"];
+    optional bytes trade_visit_count = 21[default = "-"];
+    optional bytes visit_list = 22[default = "-"];
+
+    option (xbox.options).generate_xbox = true;
+};

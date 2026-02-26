@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message TuBesLevelDict{
+    required bytes tu = 1;
+    optional uint32 bes_level = 2;
+    option (xbuiltin.xkey) = "tu";
+};

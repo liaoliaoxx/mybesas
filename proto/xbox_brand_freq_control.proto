@@ -1,0 +1,12 @@
+import "xbox_option.proto";
+package feed.feedas.xboxfreqcontrol;
+
+message BrandInfo {
+    required uint64 sign = 1;
+    required uint32 freq = 2;
+};
+
+message UserSessionBrand {
+    repeated BrandInfo brand_info = 1;
+    option (xbox.options).generate_xbox = true;
+};

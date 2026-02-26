@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+
+message FeedStoreIdDict {
+    optional uint32 user_id = 1;
+    optional uint64 store_id = 2;
+    option (xbuiltin.xkey) = "user_id";
+}

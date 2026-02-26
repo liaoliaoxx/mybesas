@@ -1,0 +1,28 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message MiningTypeBidRatio{
+    required int32 mining_type_id = 1[(yacl.key) = true];
+    optional float ocpclab_mode_bid_ratio = 2[default = 1.0];
+}
+
+message SrcParamsOcpcDesc {
+    required int32 src_id = 1[(yacl.key) = true];
+    optional float ocpc_bid_ratio = 2[default=1.0];
+    optional float ann_ocpc_bid_ratio = 3[default=1.0];
+    optional float promote_quantity_bid_ratio = 4[default=1.0];
+    optional float ocpc_lab_mode_bid_ratio = 5[default=1.0];
+    optional float prog_ad_ocpc_bid_ratio = 6[default=1.0];
+    repeated MiningTypeBidRatio mining_type_bid_ratio = 7;
+    optional string srcid_list = 8;
+    optional string flow_level_list = 9; // default is ""
+    optional string transtype_list = 10; // default is ""
+    optional float prog_ad_ocpc_bid_ratio_transtype = 11[default=1.0];
+    optional string ftype_list = 12; // default is ""
+    optional float prog_ad_ocpc_bid_ratio_ftype = 13[default=1.0];
+    
+};
+message SrcParamsOcpcConf {
+    repeated SrcParamsOcpcDesc src_params_ocpc = 1;
+    option(yacl.yacl_conf_file) = true;
+}

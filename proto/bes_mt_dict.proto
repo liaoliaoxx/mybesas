@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BesMtDict {
+    required uint32 mt_id = 1; // mt
+    optional uint32 mttype = 2;
+    optional uint32 actiontype = 3;
+    option (xbuiltin.xkey) = "mt_id";
+};

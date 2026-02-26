@@ -1,0 +1,11 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedTitleqParam {
+    optional bytes param_name = 1;
+    optional float param_value = 2;
+
+    option(xbuiltin.xkey) = "param_name";
+};
+

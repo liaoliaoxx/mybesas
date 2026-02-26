@@ -1,0 +1,23 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message GlobalMatchTypeParams {
+    required uint32 match_type            = 1 [(yacl.key) = true];
+    optional uint32 select_key_limit      = 2 [default = 25];
+    optional uint32 select_top_num        = 3 [default = 25];
+    optional uint32 random_type           = 4 [default = 25];
+};
+
+message GlobalSrcIdConf {
+    required uint32 src_id                      = 1[(yacl.key) = true];
+    optional float weight_parameter1            = 2[default = 0.0];
+    optional float weight_parameter2            = 3[default = 0.0];
+    repeated GlobalMatchTypeParams match_type_params  = 4;
+};
+
+message GlobalSrcParamsConf {
+    repeated GlobalSrcIdConf global_srcid_conf = 1;
+    option(yacl.ovlexp_accelerate_array_depth) = 3; 
+    option(yacl.yacl_conf_file) = true;
+};
+

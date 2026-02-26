@@ -1,0 +1,17 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message IadAppConf {
+    required uint32 appbit = 1[(yacl.key) = true];
+    optional string ios_appname = 2;
+    optional string android_appname = 3;
+    optional uint64 android_app_id   = 4;
+    optional uint64 ios_app_id   = 5;
+    optional uint64 ios_pkg_app_id = 6;
+};
+
+message IadApplistConf {
+    repeated IadAppConf iad_app_conf = 1;
+    option(yacl.ovlexp_accelerate_array_depth) = 2;
+    option(yacl.yacl_conf_file) = true; 
+};

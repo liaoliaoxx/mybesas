@@ -1,0 +1,13 @@
+import "xbox_option.proto";
+package feed.feedas.otpa;
+
+message OtpaPackageItem {
+    required uint64 id          = 1;    //»À»∫∞¸ID
+    required double weight      = 2;
+    required uint32 source      = 3;    //FEED_SHOW:0, FEED_CLICK:1, SEARCH_SHOW:2, SEARCH_CLICK:3
+};
+
+message OtpaPackage{
+    repeated OtpaPackageItem pkg_items       = 1;
+    option (xbox.options).generate_xbox     = true;
+};

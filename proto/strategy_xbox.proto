@@ -1,0 +1,246 @@
+import "xbox_option.proto";
+package feed.feedas.strategyxbox;
+
+message CookieBrandCtrq {
+    required float ctrq_ratio = 1;  
+    option (xbox.options).generate_xbox = true;
+};
+
+message CookieTrade2Ctrq {
+    required float ctrq_ratio = 1;  
+    option (xbox.options).generate_xbox = true;
+};
+
+message VideoAdSemVec {
+    repeated bytes sem_vecs = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message IdeaidMaterial {
+    repeated bytes material = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message PosUserInfo {
+    required bytes user_info_content = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message GameInterestQueryDict {
+    optional bytes query = 1;
+    optional uint64 num = 2;
+
+    option (xbox.options).generate_xbox = true;
+};
+
+message QuitSupportCuidDict {
+    repeated uint32 trade1 = 1;
+
+    option (xbox.options).generate_xbox = true;
+}
+
+message BesMtTransformMaterial {
+    repeated bytes url = 1;
+    repeated bytes csid = 2;
+    required uint32 image_type = 3;
+    required uint32 mt_id = 4;
+    required bytes posterior_info = 5;
+    required bytes ext_info = 6;
+    option (xbox.options).generate_xbox = true;
+};
+
+message FeedMtTrans {
+    required uint32 mt_id_ori = 1;
+    required uint32 mt_id_overwrite = 2;
+    required bytes mt_json_overwrite = 3;
+    required float discount_ratio = 4;
+    required uint32 is_cpv_mode = 5;
+    required uint32 is_filter = 6;
+    required float bid_discount_ratio =7;
+    required bytes android_version = 8;
+    required bytes ios_version = 9;
+    option (xbox.options).generate_xbox = true;
+};
+
+message LastAdCtrq {
+    repeated float ctrq_ratio = 1;
+    option (xbox.options).generate_xbox = true;
+}
+
+message HistoryClickedAdSimilarity {
+    repeated float similarity_scores = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message ImageInfoFea {
+    repeated bytes image_fea = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message AdvAttention {
+    required bytes adv_attention = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message AdClkSeq {
+    required bytes trade2_clk_seq = 1;
+    required bytes brand_clk_seq = 2;
+    required bytes word_clk_seq = 3;
+    option (xbox.options).generate_xbox = true;
+};
+
+message ExitAdInfo {
+    required bytes id = 1;
+    required uint32 id_type = 2;
+};
+
+message UserPreferenceAdInfoDict {
+    repeated ExitAdInfo exit_ad_info = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message OcpcFavorInfo {
+    required uint32 cuid_tag_id = 1;
+    required float favor_bid_ratio = 2;
+}
+
+message OcpcGameFavorCuidInfo {
+    repeated OcpcFavorInfo ocpc_favor_info = 1;
+    option (xbox.options).generate_xbox = true;
+}
+
+message AdcpmFeaInfo {
+    optional float fea_ratio = 1;  
+    option (xbox.options).generate_xbox = true;
+};
+
+message NovelDynamicInterval {
+    repeated bytes interval = 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message V2hMaterial {
+    required string poster_ext = 1;
+    required uint64 csid_ext = 2;
+    required uint64 csid = 3;
+    required string bottom_pic = 4; 
+    required uint32 cover_tag = 5[default=1]; 
+    required float width_heigth_ratio = 6; 
+    required float right_margin_ratio = 7;
+    required float start_clip_ratio = 8;
+    required float end_clip_ratio = 9;
+    option (xbox.options).generate_xbox = true;
+};
+
+message VideoMmdict {
+    optional bytes title_mmdict = 1;
+    optional bytes video_mmdict = 2;
+    option (xbox.options).generate_xbox = true;
+}
+
+message DuxiaodianOrderOptimize {
+    required string search_key = 1;  // spuid和floating_detail_url灌两遍
+    required float floating_price = 2; // 价格
+    required string floating_icon = 3; // 商品图片
+    required string floating_title = 4; // 商品名
+    optional string floating_button_url = 5; // 商品购买URL
+    optional string floating_detail_url = 6; // 商品详情页URL
+    optional float floating_origin_price = 7; // 原价
+    optional string floating_subtitle = 8; // 优惠券文案
+    optional string floating_taglist = 9; // 营销标签
+    option (xbox.options).generate_xbox = true;
+}
+
+message OpenscreenMtTransformMaterial {
+    required uint32 mt_id = 1;
+    required uint32 width = 2;
+    required uint32 height = 3;
+    required string pic_url = 4;
+    required string video_url = 5;
+    option (xbox.options).generate_xbox = true;
+};
+
+message CuidSequentialEvent {
+    optional uint32 show_list = 1[default = 0];
+    optional uint32 click_list = 2[default = 0];
+    optional uint32 conv_list = 3[default = 0];
+    option (xbox.options).generate_xbox = true;
+};
+
+message VideoIdeaidQuantMmdict {
+    optional bytes quant_category = 1;
+    optional bytes recent24h_quantid = 2;
+    optional bytes title_category = 3;
+    optional bytes recent30d_title_mmdict = 4;
+    optional bytes url_category = 5;
+    optional bytes recent30d_url_mmdict = 6;
+    option (xbox.options).generate_xbox = true;
+};
+
+message AdDevIdMatchedTerm {
+    optional bytes matched_term_2day_bes = 1[default = "-"];
+    optional bytes matched_term_7day_bes = 2[default = "-"];
+    optional bytes matched_term_14day_bes = 3[default = "-"];
+    optional bytes matched_term_30day_bes = 4[default = "-"];
+    optional bytes matched_term_2day_mtj = 5[default = "-"];
+    optional bytes matched_term_7day_mtj = 6[default = "-"];
+    optional bytes matched_term_14day_mtj = 7[default = "-"];
+    optional bytes matched_term_30day_mtj = 8[default = "-"];
+    option (xbox.options).generate_xbox = true;
+};
+
+message BesCtrqCacheAwareXbox {
+    optional sint64 show = 2;
+    optional sint64 click = 3;
+    optional sint32 pred = 4;
+    optional sint32 weight_lr_person = 5;
+    optional sint32 weight_lr_basic = 6;
+    repeated sint32 weight_mf = 7;
+    option (xbox.options).generate_xbox = true;
+};
+
+message BesCtrqCompLevelAwareXbox {
+    optional sint64 show = 2;
+    optional sint64 click = 3;
+    optional sint32 pred = 4;
+    optional sint32 weight_lr_person = 5;
+    optional sint32 weight_lr_basic = 6;
+    repeated sint32 weight_mf = 7;
+    option (xbox.options).generate_xbox = true;
+};
+
+message BesWinqAwareXbox {
+    optional sint64 show = 2;
+    optional sint64 click = 3;
+    optional sint32 pred = 4;
+    optional sint32 weight_lr_person = 5;
+    optional sint32 weight_lr_basic = 6;
+    repeated sint32 weight_mf = 7;
+    option (xbox.options).generate_xbox = true;
+};
+
+message BesShopXbox {
+    optional bytes bes_shop_bundle_id = 1;
+    optional bytes bes_shop_market_id = 2;
+    optional bytes bes_shop_app_name = 3;
+    optional bytes bes_shop_app_base_category = 4;
+    optional bytes bes_shop_app_download_num = 5;
+    optional bytes bes_shop_app_comment_score = 6;
+    optional bytes bes_shop_app_comment_count = 7;
+    optional bytes bes_shop_app_dev_name = 8;
+    optional bytes bes_shop_app_size = 9;
+    optional bytes bes_shop_is_sale = 10;
+    option (xbox.options).generate_xbox = true;
+};
+
+message BesTuCustEshowClickItem {
+    optional uint64 timestamp = 1;
+    optional uint32 eshow = 2;
+    optional uint32 click = 3;
+    optional uint64 qleft = 4;
+}
+
+message BesTuCustEshowClickData {
+    repeated BesTuCustEshowClickItem bes_tu_cust_eshow_click_list = 1;
+    option (xbox.options).generate_xbox = true;
+}

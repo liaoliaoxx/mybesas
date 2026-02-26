@@ -1,0 +1,18 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message LogControlConf {
+    required uint32 cmatch = 1[(yacl.key) = true];
+    optional uint32 log_persent_bid = 2[default = 0];
+    optional uint32 enable_buy_sell = 3[default = 0];
+    optional uint32 log_persent_price = 4[default = 0];
+    optional uint32 log_persent_adcpm_ratio = 5[default = 0];
+    optional uint32 enable_bid_float = 6[default = 0]; //  «∑Ò«–ªªbid¿‡–Õ
+};
+
+message WholeLogConf {
+    repeated LogControlConf log_conf = 1;
+    option(yacl.ovlexp_accelerate_array_depth) = 2; 
+    option(yacl.yacl_conf_file) = true;
+};
+

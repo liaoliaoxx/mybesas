@@ -1,0 +1,42 @@
+{
+ "fields": [
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 60,
+    "key": "title"
+   }
+  },
+  {
+   "url": {
+    "key": "monitorUrl"
+   }
+  },
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 8,
+    "key": "brand"
+   }
+  },
+  {
+   "image": {
+    "width": 720,
+    "key": "imgUrl",
+    "height": 1280
+   }
+  },
+  {
+   "image": {
+    "width": 720,
+    "key": "poster",
+    "height": 1280
+   }
+  }
+ ],
+ "title_key": "title",
+ "desc_key": "brand",
+ "click_url_key": "DOWNLOAD_IOS_APP_URL",
+ "product_num": 1,
+ "image_size": 1
+}

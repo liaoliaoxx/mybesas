@@ -1,0 +1,17 @@
+package weibo_profile;
+
+//user-gate返回结果的形式
+message weibo_info {
+    optional bytes weibo_id = 1;
+    optional bytes weibo_profile = 2;
+    optional uint32 weibo_profile_len = 3;
+};
+
+message Pair {
+    optional bytes key = 1;
+    optional bytes value = 2;
+};
+
+message weibo_info_array {
+    repeated Pair one_profile = 1;
+};

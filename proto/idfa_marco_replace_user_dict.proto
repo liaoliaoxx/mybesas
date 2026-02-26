@@ -1,0 +1,11 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message IdfaMarcoReplaceUser 
+{
+    required uint32 userid  = 1;
+
+    option (xbuiltin.xkey) = "userid";
+};
+

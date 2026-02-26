@@ -1,0 +1,67 @@
+package baidu.feedas.auto_diagnose_log;
+
+enum LanguageType {
+    ZN_CH = 0;
+    THAI = 1;
+}
+
+enum CodeType {
+    CODE_TYPE_UNKNOWN = 0;
+    UTF8 = 1;
+    GBK = 2;
+    GB18030 = 3;
+}
+
+message Common {
+
+    optional string product_name = 1[default = "feed"];
+
+    optional string module_name = 2[default = "feedas"];
+
+    required string logid = 3;
+
+    optional LanguageType language = 4[default = ZN_CH];
+
+    optional CodeType code_type = 5[default = CODE_TYPE_UNKNOWN];
+
+    required int64 timestamp = 10;
+}
+
+message FilterInfo {
+    optional int32  filter_id = 1[default = 0];
+    optional uint32 filter_num = 2[default = 0];
+}
+
+message AutoDiagnoseAdv {
+    optional uint32 user_id = 1;
+    optional uint64 unit_id = 2;
+    optional uint32 minbid = 3[default = 0];
+    optional double mincpm = 4[default = 0.0];
+    optional uint32 ctrq = 5[default = 0];
+    optional uint32 roiq = 6[default = 0];
+    optional uint32 deeproiq = 7[default = 0];
+    optional uint32 eplayq = 8[default = 0];
+    optional double ue_loss = 9[default = 0.0];
+    optional float  reach_adjust_coe = 10[default = 0.0];
+    repeated FilterInfo filter_info = 11;
+}
+
+message AutoDiagnosePblog {
+
+    optional MetaData metadata                     = 25;
+    optional string   log_tag                      = 26;
+
+    required Common common = 41;
+
+    repeated uint32 src_id = 129;
+    repeated uint32 cmatch = 130;
+
+    repeated AutoDiagnoseAdv auto_diagnose_adv = 131;
+}
+
+
+message MetaData {
+    optional int32 log_module_id = 1 [default = 609];
+    optional string log_name = 2 [default = "auto_diagnose_pblog"];
+    optional string product_name = 3 [default = "feed"];
+}

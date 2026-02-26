@@ -1,0 +1,11 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedIntentTitleMap {
+    optional uint64 idea_id = 1;
+    optional bytes word = 2;
+    optional bytes title = 3;
+
+    option(xbuiltin.xkey) = "idea_id, word";
+};

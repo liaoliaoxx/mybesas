@@ -1,0 +1,5 @@
+77280008358	3	[	mpImage	${image}	]
+79225466877	3	[	mpImage	${image}	]
+77280236325	3	[	mpImage	${image}	]
+77280407555	3	[	mpImage	${image}	]
+77855395804	2	[	mpImage	${image}	mpPrice	${price}	mpMile	${attributes.mileage}	mpValue	${value}	mpBrand	${brand}	mpType	${attributes.type}	mpModelYear	${attributes.modelYear}	]

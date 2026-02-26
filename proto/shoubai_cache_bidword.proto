@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas.shoubai_cache_bidword;
+
+message ShoubaiCacheBwResults {
+    repeated bytes query = 1;
+    option (xbox.options).generate_xbox = true;
+};

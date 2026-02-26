@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message AppSidForAdsIdDict {
+    required string app_sid= 1;
+    
+    option (xbuiltin.xkey) = "app_sid";
+};

@@ -1,0 +1,9 @@
+import "xbox_option.proto";
+package feed.feedas.bes_mtj_profile;
+message BesMtjProfile {
+    optional string bes_mtj_title_term_7day_profile = 1;
+    optional string bes_k_entity = 2;
+    optional string bes_k_root_cate = 3;
+    optional string bes_k_leaf_cate = 4;
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BesLooklikeCrowdsDict {
+    optional uint64 crowd_id = 1;
+    option (xbuiltin.xkey) = "crowd_id";
+};
+

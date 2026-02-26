@@ -1,0 +1,177 @@
+import "yacl-options.proto";
+package feed.feedas.conf;
+
+message SrcIdBranchWeight {
+    required int32 src_id           = 1;
+    required double branch_weight   = 2;
+};
+
+message QuerySelector {
+    required int32 id                            = 1;
+    required int32 branch                        = 2;
+    required int32 branch_rank                   = 3;
+    required double branch_weight                = 4;
+    required uint32 max_num                      = 5;
+    optional uint32 wide_num                     = 6 [default = 30];
+    optional double wide_weight                  = 7 [default = 1.153];
+    repeated SrcIdBranchWeight srcid_weight_list = 8;
+    optional uint32 kaiwu_num                    = 9 [default = 50]; 
+};
+
+message QueryCpmTradeFilter {
+    required int32 id               = 1;
+    required int32 skip             = 2;
+    required int32 dict             = 3;
+    required double cpm_thr         = 4;
+    repeated int32 black_trade_list = 5;
+    optional double default_cpm     = 6     [default = 0.0];
+    optional int32 default_trade    = 7     [default = -1];
+};
+
+message QueryFilter {
+    required int32 id               = 1;
+    required double cpm_thr         = 2;
+    required double intentq_thr     = 3;
+    repeated int32 black_trade_list = 4; 
+};
+
+message QueryDeduper {
+    required int32 id               = 1;
+    required int32 shown_dedup      = 2;
+    required int32 upin_dedup       = 3;
+    required int32 self_dedup       = 4;
+    required double similar_thr     = 5; // [default = 0.85]
+};
+
+message FeedCPMServer {
+    required int32 id                       = 1;
+    required bytes table_name               = 2;
+    required int32 enable_feed_cpm_server   = 3;
+    repeated int32 black_trade_list         = 4;
+    optional double cpm_thr                 = 5 [default = 0.0];
+    optional double default_acp             = 6 [default = 0.0];
+    optional int32 default_trade            = 7 [default = -1];
+}
+message IntentPvrList{
+    required int32 id               = 1;
+    required int32 skip             = 2;
+    required int32 dict             = 3;
+    required double pvr_thr         = 4;
+    repeated int32 black_trade_list = 5;
+    optional double default_pvr     = 6     [default = 0.0];
+    optional int32 default_trade    = 7     [default = -1];
+}
+
+message DeepIntentQConf {
+    optional int32 id                       = 1;
+    optional bytes table_name_user          = 2;
+    optional bytes table_name_query         = 3;
+    optional int32 vec_len                  = 4;
+}
+
+message QueryPackage {
+    required int32 id               = 1;
+    required bytes table_name           = 2;
+    required int32 max_query_num        = 3    [default = 0];
+    optional bytes query_package_tag    = 4   [default = ""];
+    optional int32 is_use_query_package = 5 [default = 0];
+};
+
+message SrcConfig {
+    required int32 src_id           = 1 [(yacl.key) = true];
+    repeated int32 selector         = 2;
+    required int32 cpm_trade_filter = 3;
+    required double weight_cpm      = 4;
+    required double weight_intentq  = 5;
+    required double weight_composed = 6;
+    required int32 sort_type        = 7;
+    optional double intentq_thr     = 9     [default = 0.0];
+    optional double explore_ratio   = 10    [default = 0.0];
+    optional int32 filter           = 11    [default = -1];
+    optional int32 deduper          = 12    [default = -1];
+    optional int32 query_package_id = 14;
+    optional int32 feed_cpm_server_id = 15  [default = -1];
+    optional double weight_acp      = 16 [default = 0.0];
+    optional double weight_intentq_acp = 17 [default = 0.0];
+    optional double t_intentq_acp = 18 [default = 1.0];
+    optional double weight_t_intentq_acp = 19 [default = 0.0];
+    optional uint32 use_search_key = 20 [default = 0];
+    optional bytes wise_query_table = 21 [default = "seq2query-ex"];
+    optional int32 search_type = 22 [default = 2]; // 1 精确 2 宽泛
+    optional int32 search_time = 23 [default = 4]; // 1表示8小时,  2表示 1天,  3表示 3天， 4表示7天, 5代表2周, 6代表3周, 7代表4周
+    optional int32 exact_key_num = 24 [default = 100]; // 发送给bs的精确key个数
+    optional int32 wide_key_num = 25 [default = 100]; // 发送给bs的宽泛key个数
+    optional double t_cpm = 27 [default = 1.0];
+    optional int32 deep_intentq_conf_id = 28 [default = 0];
+    optional int32 is_not_access_feedcc = 29 [default = 0];
+    optional double default_intentq = 30 [default = 0.0];
+    optional int32 intent_pvr_filter    = 31 [default = -1];
+    optional double intent_weight_pvr   = 32 [default = 0.0];
+    optional double intent_weight_intentq  = 33 [default = 0.0];
+    optional int32 intent_xq_id = 34 [default = 0];
+    optional double query_richness_select_flow = 35 [default = 0.0];
+    optional bytes q_max_num_per_1st_trade = 36 [default = "83-50,85-50"];
+    optional double intent_bidword_ratio = 37 [default = 0.0];
+    optional int32 max_num_of_bidword = 38 [default = 120];
+    optional double intent_intentservice_bidword_ratio = 39 [default = 0.0];
+};
+
+message CsQueryConfig {
+    required int32 query_type       = 1;
+};
+
+message FeedShortAttenton {
+    optional int32 max_query_each_attention = 1 [default = 5];
+    optional int32 max_query                = 2 [default = 30];
+};
+
+message TiebaBarName {
+    optional int32 query_num = 1 [default = 5];
+};
+
+message FeedPageAttenton {
+    optional int32 max_query_each_attention = 1 [default = 5];
+    optional int32 max_query                = 2 [default = 30];
+};
+
+message FeedAppList {
+    optional int32 is_use_lastin_filter     = 1 [default = 0];
+    optional int32 valid_lastin_interval    = 2 [default = 0];
+    optional int32 package_shuffle          = 3 [default = 1];
+    optional int32 package_num_each_cate    = 4 [default = 3];
+};
+
+message SearchQuery {
+    optional bytes search_query_table = 1 [default = "user2query"];
+    optional double similar_thr = 2 [default = 0.8];
+    required uint32 exact_key_scan_limit = 3[default = 200];
+    required uint32 wide_key_scan_limit = 4[default = 200];
+    repeated uint32 filter_trade_id = 5;
+    optional bytes query_trade_table = 6[default = "pvr-dict-545"];
+    optional  uint32 query_filter_prob = 7[default = 0];
+};
+
+message SegRandConf {
+    required uint32 rand_range               = 1 [default = 2];
+    required uint32 rand_num                 = 2 [default = 1];
+};
+
+message QueryProcessConf {
+    repeated QuerySelector selector_list                = 1;
+    repeated QueryCpmTradeFilter cpm_trade_filter_list  = 2;
+    repeated SrcConfig src_config                       = 3;
+    optional CsQueryConfig cs_query_config              = 4;
+    repeated QueryFilter query_process_filter_list      = 5;
+    repeated QueryDeduper query_process_deduper_list    = 6;
+    repeated QueryPackage query_package_list            = 7;
+    repeated FeedCPMServer feed_cpm_server_list         = 8;
+    optional FeedShortAttenton feed_short_attention     = 9;
+    optional FeedPageAttenton feed_page_attention       = 10;
+    optional TiebaBarName tieba_bar_name                = 11;
+    repeated DeepIntentQConf deep_intentq_conf          = 12;
+    optional FeedAppList feed_app_list                  = 13;
+    optional SearchQuery search_query                   = 14;
+    repeated IntentPvrList intent_pvr_list              = 16; 
+    option(yacl.yacl_conf_file) = true;
+    option(yacl.ovlexp_accelerate_array_depth) = 2;
+};

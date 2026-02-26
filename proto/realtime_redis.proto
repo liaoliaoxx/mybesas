@@ -1,0 +1,11 @@
+import "xbox_option.proto";
+package feed.feedas.realtime;
+
+message RealtimeMtCompRes {
+    optional uint32 timestamp = 1;
+    optional uint32 eshow = 2;
+    optional uint32 click = 3;
+    optional uint64 bid = 4;
+    
+    option (xbox.options).generate_xbox = true;
+};

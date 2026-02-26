@@ -1,0 +1,251 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message DynamicAdsBlacklist {
+    optional uint64 blacklist_id = 1;
+    optional uint32 id_type      = 2;
+    option (xbuiltin.xkey)       = "blacklist_id, id_type";
+};
+
+message DynamicAdsWhitelist {
+    optional uint64 whitelist_id = 1;
+    optional uint32 id_type      = 2;
+    option (xbuiltin.xkey)       = "whitelist_id, id_type";
+};
+
+message CsidBlacklist {
+    optional uint32 userid       = 1;
+    optional bytes csid          = 2;
+    option (xbuiltin.xkey)       = "userid";
+};
+
+message AugmentImageDict {
+    optional uint64 ideaid       = 1;
+    optional bytes ori_csid      = 2;
+    optional bytes change_imgs   = 3;
+    option (xbuiltin.xkey)       = "ideaid";
+};
+
+message DynamicAdsExpBlacklist {
+    optional uint64 blacklist_id = 1;
+    optional uint32 id_type      = 2;
+    optional uint32 user_type    = 3;
+    option (xbuiltin.xkey)       = "blacklist_id, id_type, user_type";
+};
+
+message ProgramMtPreSelectDict {
+    required string ideaid_etype    = 1[default = ""];
+    optional uint32 eshow           = 2[default = 0];
+    optional uint32 click           = 3[default = 0];
+    optional float cvr              = 4[default = 0.0];
+    option (xbuiltin.xkey) = "ideaid_etype";
+};
+
+message DynamicAdqBlacklist {
+    optional uint64 idea_id = 1;
+    optional bytes csid     = 2;
+    option (xbuiltin.xkey)  = "idea_id, csid";
+};
+
+message LikeShareExpDict {
+    required uint32 user_id     = 1;
+    required uint32 mtid        = 2;
+    required uint32 plugtype    = 3;
+    required uint64 jsonid      = 4;
+    required bytes json         = 5;
+    option (xbuiltin.xkey)      = "user_id";
+};
+
+message UgcPersonalityDict {
+    required uint64 key_id             = 1;
+    required uint32 key_type           = 2;
+    required bytes user_name           = 3;
+    required bytes user_portrait       = 4;
+    option (xbuiltin.xkey)             = "key_id, key_type";
+};
+
+message CallToActionThompsonData {
+    required bytes mt_json = 1;
+    required uint64 eshow = 2[default = 0];
+    required uint64 click = 3[default = 0];
+    required float cvr = 4[default = 0.0];
+};
+
+message CallToActionThompsonDataDict {
+    required uint64 idea_id = 1;
+    required uint32 mtid = 2;
+    required uint32 plugtype = 3;
+    required uint64 jsonid = 4;
+    repeated CallToActionThompsonData mt_json_data = 5;
+    option (xbuiltin.xkey) = "idea_id";
+}
+
+message SrcidCallToActionThompsonDataDict {
+    required uint64 src_id = 1;
+    required uint32 type = 2;
+    required uint64 id = 3;
+    required uint32 mtid = 4;
+    required uint32 plugtype = 5;
+    required uint64 jsonid = 6;
+    repeated CallToActionThompsonData mt_json_data = 7;
+    option (xbuiltin.xkey) = "src_id, type, id";
+}
+
+message VideoClipDict {
+    optional uint64 idea_id  = 1;
+    optional bytes csid      = 2;
+    optional bytes video_url = 3;
+    optional uint32 duration = 4;
+    option (xbuiltin.xkey)   = "idea_id, csid";
+};
+
+message ImageqElementDict {
+    required bytes imageq_element_key = 1;
+    optional uint32 imageq_element_tag = 2[default = 1];
+    optional uint32 imageq_element_prob = 3[default = 100];
+    option (xbuiltin.xkey) = "imageq_element_key";
+}
+
+message ArchitectureMasterDict {
+    optional uint64 idea_id        = 1;
+    optional uint32 strategy       = 2;
+    optional uint64 source_sign    = 3;
+    optional bytes recurls         = 4;
+    optional bytes reccsids        = 5;
+    optional bytes reccontent      = 6;
+    option (xbuiltin.xkey)         = "idea_id, strategy, source_sign";
+};
+
+message ImageEnhancementMaterial {
+    required bytes url  = 1;
+    required bytes csid = 2;
+};
+
+message ImageEnhancementDict {
+    required uint64 idea_id                     = 1;
+    required bytes csid                         = 2;
+    repeated ImageEnhancementMaterial materials = 3;
+    option (xbuiltin.xkey)                      = "idea_id, csid";
+};
+
+message ElementqElement {
+    required bytes element          = 1;
+    optional bytes video_frame      = 2;
+}
+
+message ElementqProgramDict {
+    required uint64 idea_id                 = 1;
+    required int32 etype                    = 2;
+    repeated ElementqElement elements       = 3;
+    option (xbuiltin.xkey)      = "idea_id, etype";
+};
+
+message RecReasonMaterial {
+    required bytes condition  = 1;
+    required bytes reason     = 2;
+};
+
+message RecReasonDict {
+    required uint64 idea_id          = 1;
+    repeated RecReasonMaterial materials = 2;
+    option (xbuiltin.xkey)           = "idea_id";
+};
+
+message RecReasonUserDict {
+    required uint32 user_id          = 1;
+    repeated RecReasonMaterial materials = 2;
+    option (xbuiltin.xkey)           = "user_id";
+};
+
+message RecReasonLpUrlDict {
+    required uint64 lp_url_sign = 1;
+    repeated RecReasonMaterial materials = 2;
+    option (xbuiltin.xkey) = "lp_url_sign";
+};
+
+message RecReasonThompsonData {
+    required bytes reason = 1;
+    required uint32 reasontype = 2[default = 0];
+    required uint64 eshow = 3[default = 0];
+    required uint64 click = 4[default = 0];
+    required float cvr = 5[default = 0.0];
+};
+
+message RecReasonThompsonDataDict {
+    required uint64 idea_id = 1;
+    repeated RecReasonThompsonData reasondata = 2;
+    option (xbuiltin.xkey) = "idea_id";
+};
+
+message AdvancedStyleThompsonData {
+    required uint64 advanced_mt_id = 1;
+    required uint64 eshow = 2[default = 0];
+    required uint64 click = 3[default = 0];
+    required float cvr = 4[default = 0.0];
+    optional bytes style_json = 5;
+};
+
+message AdvancedStyleThompsonDataDict {
+    required uint64 idea_id = 1;
+    repeated AdvancedStyleThompsonData advanced_style_list    = 2;
+    option (xbuiltin.xkey) = "idea_id";
+};
+
+message HotTagDict {
+    required uint64 idea_id             = 1;
+    repeated bytes tags                 = 2;
+    option (xbuiltin.xkey)              = "idea_id";
+};
+
+message RecommendTagDict {
+    required uint64 key                 = 1;
+    repeated bytes tags                 = 2;
+    option (xbuiltin.xkey)              = "key";
+};
+
+message RecommendTagMaterial {
+    required bytes srcids               = 1;
+    required bytes tags                 = 2;
+};
+
+message NewRecommendTagDict {
+    required uint64 key                     = 1;
+    repeated RecommendTagMaterial materials = 2;
+    option (xbuiltin.xkey)                  = "key";
+};
+
+message RecReasonStyleUpgradeDict {
+    required uint64 key_id             = 1;
+    required uint32 key_type           = 2;
+    required bytes day_url             = 3;
+    required bytes dark_url            = 4;
+    required double img_ratio          = 5;
+    option (xbuiltin.xkey)             = "key_id, key_type";
+};
+
+message RebateStyleDict {
+    required uint32 key_type           = 1;
+    required uint64 key_id             = 2;
+    required uint32 rebate_method      = 3;
+    required double rebate_proportion  = 4;
+    required bytes img_url             = 5;
+    required bytes remind_word         = 6;
+    required uint32 target_person      = 7;
+    required uint64 rebate_last_day           = 8;
+    required uint64 rebate_max_num            = 9;
+    option (xbuiltin.xkey)             = "key_type, key_id";
+};
+
+message PassMthidDict {
+    required uint64 key_id             = 1;
+    required uint32 key_type           = 2;
+    required uint64 mthid              = 3;
+    option (xbuiltin.xkey)             = "key_id, key_type";
+};
+message DownloadTemplateDict {
+    optional uint64 idea_id = 1;
+    optional bytes floating_popularity_count = 2;
+    optional double floating_score = 3;
+    option(xbuiltin.xkey) = "idea_id";
+}

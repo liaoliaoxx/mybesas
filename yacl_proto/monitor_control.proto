@@ -1,0 +1,30 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message SrcDesc {
+    required bytes src_id = 1[(yacl.key) = true];
+    optional bytes cover = 2;
+    optional bytes avg = 3;
+    optional bytes branch = 4;
+    optional bytes match_type = 5;
+};
+
+message MonitorDesc {
+    required bytes name = 1[(yacl.key) = true];
+    optional uint32 dimension = 2[default = 0];
+    optional bytes src_list = 3;
+    optional bytes cover_default = 4;
+    optional bytes avg_default = 5;
+    optional bytes branch_default = 6;
+    optional bytes match_type_default = 7;
+    optional bytes authentic_default = 8;
+    repeated SrcDesc src_desc = 9;
+};
+
+message MonitorControlConf {
+    repeated MonitorDesc monitor_desc = 1;
+
+    option(yacl.yacl_conf_file) = true;
+    option (yacl.ovlexp_accelerate_array_depth) = 2;
+};
+

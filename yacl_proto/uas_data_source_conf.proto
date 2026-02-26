@@ -1,0 +1,18 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message UasDataSourceProduct {
+    required uint32 product_type = 1[(yacl.key) = true];
+    optional bytes data_source = 2;
+}
+
+message UasDataSourceFlow {
+    required uint32 flow_type = 1[(yacl.key) = true];
+    repeated UasDataSourceProduct data_source_product = 2;
+}
+
+message UasDataSourceConf {
+    repeated UasDataSourceFlow data_source_flow = 1;
+    option(yacl.yacl_conf_file) = true;
+}
+

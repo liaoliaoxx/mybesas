@@ -1,0 +1,141 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message PlaceidsTag {
+    optional bytes placeids = 1;    // placeid 列表
+    optional bytes tag = 2[default = ""];
+}
+
+message eplay_transtype_cpmratio_list {
+    optional uint32 transtype = 1;
+    optional float cpmratio = 2[default = 0.1];
+}
+
+message eplay_transtype_dtype_list {
+    optional uint32 transtype = 1;
+    optional string white_dtype_list = 2[default = ""];
+    optional string black_dtype_list = 3[default = ""];
+}
+
+message eplay_transtype_ftype_list {
+    optional uint32 transtype = 1;
+    repeated uint32 ftype = 2;
+    optional string white_ftype_list = 3[default = ""];
+    optional string black_ftype_list = 4[default = ""];
+}
+
+message SrcParams {
+    optional uint32 upin_plugin_id = 4[default=30];
+    optional uint32 kaiwu_client_id = 6[default=2];
+    optional string kaiwu_sdk_version = 7[default = "sb_feeds_flow"];
+    optional uint32 pa_flow_type = 9[default=0];
+    optional uint32 gd_flow_type = 10[default = 0];
+    optional uint32 pa_feature_from_kaiwu4nad = 11[default = 0];
+    optional uint32 as_truncate_num = 12[default = 1];
+    repeated uint32 session_cmatch_list = 13;
+    optional uint32 is_adcpm_by_rl_filter = 14[default=0];
+    optional uint32 is_adcpm_by_rl_having_min_ratio = 15[default=0];
+    optional uint32 is_adcpm_by_rl_cover_ratio = 16[default=0];
+    optional float adcpm_by_rl_ratio_k = 17[default=1.5];
+    optional float adcpm_by_rl_min_ratio = 18[default=0.5];
+    optional uint32 video_page_ignore_module = 19[default = 0];
+    optional float ad_cpm_coefficient = 20 [default = 1.0];
+    optional uint32 intent_service_alive = 21[default = 0];
+    optional uint32 intent_location_alive = 22[default = 1];
+    optional string long_realtime_eplay_ad_cmatch_list = 23;
+    optional string click_cmatch_list = 24;
+    optional uint32 positionq_user_info_xbox_version = 25[default = 1];
+    optional string fc_click_ad_cmatch_list = 26[default = "222,223"];
+    optional uint32 fc_click_ad_limit = 27[default = 0];
+    optional string fc_conv_ad_cmatch_list = 28[default = "222,223"];
+    optional uint32 fc_conv_ad_limit = 29[default = 0];
+    optional uint32 boost_pv_type_determiner = 36;
+    optional uint32 boost_pv_threshold = 37[default = 2];
+    optional double boost_pv_prob = 38[default = 0.01];
+    optional bytes boost_pv_xbox_valid_cmatch_list = 39[default = "545"];
+    optional string feed_graph_user_vec_xbox = 40[default = "video-user-query"];
+    optional uint32 feed_graph_user_vec_alive = 41[default = 0];
+    optional uint32 cache_type = 42[default = 0];
+    optional uint32 filter_limit = 43[default = 0];
+    optional uint32 qcache_limit = 44[default = 0];
+    optional uint32 filter_ad_ttl = 45[default = 0];
+    optional uint32 qcache_ad_ttl = 46[default = 0];
+    optional uint32 write_filter_cache_limit = 47[default = 0];
+    optional uint32 write_qcache_limit = 48[default = 0];
+    optional uint32 enable_price_replace_adcpm = 49[default = 0];
+    optional uint32 qcache_key_ttl = 50;
+    optional uint32 wise_query_list_limit = 51[default=0];
+    optional uint32 wise_query_list_to_adplus_limit = 52[default=0];
+    optional uint32 days_of_fc_query = 53[default=0];
+    optional uint32 uid_embed_alive = 54[default=0];
+    optional uint32 need_full_width_title = 55[default = 0]; // title半角字符转全角字符，先卡cmatch，然后用appsid查表
+    optional string feed_graph_material_user_vec_xbox = 56[default = "user2ad-haokan"];
+    optional uint32 feed_graph_material_user_vec_alive = 57[default = 0];
+    optional string feed_e_commerce_deepcfq_xbox = 58[default = "pa-pdsq-pdr-update"];
+    optional uint32 feed_e_commerce_deepcfq_alive = 59[default = 0];
+    optional uint32 intent_location_use_location = 60[default = 0];
+    repeated PlaceidsTag ue_threshold_xbox_tag = 61;
+    optional uint32 enable_intent_fetch = 62[default = 0];
+    repeated eplay_transtype_ftype_list transtype_ftype = 63;
+    optional string eplay_convq_black_app_sid_list = 64;
+    optional uint32 enable_program_transform = 66[default = 0]; // src维度是否允许程序化创意转置
+    optional string program_transform_ftype_list = 67[default = ""]; // 程序化创意允许转置的ftype
+    repeated eplay_transtype_cpmratio_list transtype_cpmratio = 68;
+    repeated eplay_transtype_dtype_list transtype_dtype = 69;
+
+
+};
+
+message SrcInfoDesc {
+    required int32 src_id = 1[(yacl.key) = true];
+    optional int32 inner_cmatch = 2; // 重要的参数
+    optional int32 outer_cmatch = 3;
+    optional int32 ctr_cmatch = 4;
+    optional int32 flow_type = 5[default=0];
+    optional int32 product_type = 6[default=0];
+    optional int32 gid = 7[default=0];
+    optional int32 bs_product_id = 8[default=0];
+    optional int32 pa_product_id = 9[default=0];
+    optional int32 place_id = 10[default=0];
+    optional int32 roiq_cmatch = 11;
+    optional int32 gd_product_id = 12[default=0];
+    optional uint32 usercenter_cmd = 13[default=0];
+    optional uint32 intentservice_id = 14[default=0];
+    required SrcParams src_params = 15; // 一般的参数
+    optional int32 is_req_adrest = 16[default=0];
+    optional string req_adrest_tu_list = 17[default="0"];
+    optional int32 parent_src_id = 18[default=0];
+    optional int32 is_set_virtual_tu = 19[default=0];
+    optional string ios_virtual_tu = 20[default="0"];
+    optional string and_virtual_tu = 21[default="0"];
+    optional int32 video_cdn_product_type = 23;
+    optional int32 enable_video_cdn_restrict = 24;
+    optional float video_speed_control_download_times = 25;
+    optional float video_speed_control_split_second = 26;
+    optional int32 eshow_convq_cmatch = 27;
+    optional int32 enable_video_cdn_params = 28[default=0];
+    optional int32 enable_video_bd265 = 29[default=0];
+    optional float bd265_video_play_score_threshold = 30[default=0];
+    optional float bd265_video_device_score_threshold = 31[default=0];
+    optional int32 cdn_video_type = 32[default=0];
+    optional int32 enable_video_xcdn = 33[default=0];
+    optional int32 enable_sdk_xcdn = 34[default=0];
+    optional uint64 form_front_filter_form_type_mask = 35[default=0];//1<<form_type, fg:form_type=1,form_front_filter_form_type_mask=2
+    optional uint32 each_adv_time_us = 36[default = 0];
+    optional uint32 min_advlist_size = 37[default = 100];
+    optional string predictor_cache_redis_client_name = 38[default = ""]; // 该src使用的观星cache的redis的名称
+    optional uint32 predictor_cache_redis_key_ttl_sec = 39[default=300];
+    optional uint32 predictor_cache_write_adv_limit = 40[default=300];
+    optional string live_ads_valid_attached_mtid_list = 41[default=""];
+    optional uint32 enable_assist_attention = 42[default=0];
+    optional float assist_attention_weight_coe = 43[default=1.0];
+    optional float assist_attention_score_coe = 44[default=1.0];
+    optional uint32 assist_attention_term_limit = 45[default=0];
+};
+
+message SrcInfoConf {
+    repeated SrcInfoDesc src_infos = 1;
+
+    option(yacl.ovlexp_accelerate_array_depth) = 2;
+    option(yacl.yacl_conf_file) = true;
+}

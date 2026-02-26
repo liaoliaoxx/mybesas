@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ci>
+    <pre-submit>
+        <sub-process>
+            <type>jenkins</type>
+            <name>ENTRY_JOB</name>
+            <url>http://im.ecom.jenkins.baidu.com/</url>
+            <job>feedas_ENTRY_localbuild</job>
+            <ignoreStatus>true</ignoreStatus>
+            <command>echo "==========="</command>
+        </sub-process>
+
+        <sub-process>
+            <type>cooder</type>
+            <name>cr</name>
+            <ignoreStatus>true</ignoreStatus>
+        </sub-process>
+
+
+        <!-- 
+        <sub-process>
+            <type>localbuild</type>
+            <name>local_build</name>
+            <ignoreStatus>false</ignoreStatus>
+            <command>sh build.sh new_local_build</command>
+        </sub-process>
+        -->
+
+    </pre-submit>
+
+</ci>

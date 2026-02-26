@@ -1,0 +1,16 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_enable_iaa_tac_exit:1"
+besas_dict.conf -i "[iaa_appsid_dict]"
+besas_dict.conf -i "iaa_appsid_dict.filename:./data/iaa_appsid_dict.txt"
+besas_dict.conf -i "[iaa_userid_dict]"
+besas_dict.conf -i "iaa_userid_dict.filename:./data/iaa_userid_dict.txt"
+global_params.conf -i "first_day_crowd_tag:1006,1010,1011,1012,1013,1020"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_iaa_tac_exit:0"
+
+[besas_data_diff]
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/iaa_appsid_dict.txt/iaa_appsid_dict.txt.1|deploy_name=./data/iaa_appsid_dict.txt|
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/iaa_userid_dict.txt/iaa_userid_dict.txt.1|deploy_name=./data/iaa_userid_dict.txt|

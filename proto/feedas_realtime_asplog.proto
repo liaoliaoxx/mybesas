@@ -1,0 +1,30 @@
+package feed.feedas.realtimelog;
+
+message Adv {
+    optional uint64 winfoid    = 1;       // wd
+    optional uint64 ideaid     = 2; 
+    optional uint64 planid     = 3;
+    optional uint32 userid     = 4;
+    optional uint32 match_type = 5;
+    optional uint32 trade1     = 6;
+    optional uint32 trade2     = 7;
+    optional bytes brand       = 8;
+    optional bytes title       = 9;
+    optional bytes thread_title = 10;
+    optional bytes union_title_forum_dir = 11;
+    optional bytes union_title_forum_second_dir = 12;
+}
+
+message SrcInfo {
+    optional uint32 cmatch = 1;
+    repeated Adv    advs   = 2;
+}
+
+message RealtimeAsplog {
+    optional uint64 search_id = 1;
+    optional uint64 show_time = 2; 
+    optional bytes  cuid = 3;
+    optional bytes  baidu_id = 4; 
+    optional bytes  device_id = 5;
+    repeated SrcInfo src_infos = 6;
+};

@@ -1,0 +1,9 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_effective_interaction_append_simu_log:1"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_effective_interaction_append_simu_log:0"
+
+[besas_data_diff]

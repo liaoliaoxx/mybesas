@@ -1,0 +1,14 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedSmartTitleDict {
+    optional uint64 idea_id = 1;
+    optional uint64 title_sign = 2;
+    // title_info_json存储tilte_info数组
+    // title_info内含tit_id, title, weight字段
+    optional bytes title_info_json = 3;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+

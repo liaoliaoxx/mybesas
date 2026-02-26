@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas.user_level;
+
+message UserLevel {
+    required uint32 level = 1;
+    option (xbox.options).generate_xbox = true;
+};

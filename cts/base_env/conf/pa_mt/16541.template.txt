@@ -1,0 +1,19 @@
+{
+    "url": "${targetUrl}",
+    "mt": 16541,
+    "brand": "${brand}",
+    "title": "${title}",
+    "pictures": [
+        {
+            "image": "${imgUrl_1}"
+        }
+    ],
+    "na_url": "${naUrl}",
+    "user_portrait": "${userPortrait}",
+    "exposure_url": "${exposureUrl}",
+    "monitor_url": "${monitorUrl}",
+    "reserved": {
+        "siteid": ${siteid},
+        "sjhAppid": ${sjhAppid}
+    }
+}

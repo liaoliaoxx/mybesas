@@ -1,0 +1,28 @@
+{
+ "fields": [
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 82,
+    "key": "title"
+   }
+  },
+  {
+   "url": {
+    "key": "targetUrl"
+   }
+  },
+  {
+   "image": {
+    "width": 150,
+    "key": "imgUrl",
+    "height": 100
+   }
+  }
+ ],
+ "title_key": "title",
+ "desc_key": "desc1",
+ "click_url_key": "targetUrl",
+ "product_num": 1,
+ "image_size": 1
+}

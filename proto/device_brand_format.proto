@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message DeviceBrandFormatDict {
+    optional bytes device_brand = 1;
+    optional uint32 device_brand_id = 2;
+    optional uint32 device_price_id = 3;
+    option (xbuiltin.xkey) = "device_brand"; 
+}

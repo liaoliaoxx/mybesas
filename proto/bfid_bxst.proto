@@ -1,0 +1,34 @@
+package feed.feedas;
+
+message BFidData {
+    optional uint64 search_id = 1;  // 检索唯一标识
+    optional uint32 cmatch = 2;     // 频道id
+    optional uint32 rank = 3;       // 广告位
+    optional uint32 channel_id = 4; // 渠道id
+    optional uint32 user_id = 5;    // 用户id
+    optional uint64 idea_id = 6;    // 创意id
+    optional uint64 winfo_id = 7;   // 关键词id
+    optional uint32 cid = 8;        // 投放城市id
+    optional uint32 version = 9;    // 版本号
+    optional uint32 flags = 10;     // 第0位，0: UTF-8 1: GBK，其他位保留
+    optional bytes query = 11;      // 优先提供改写后query(K域adqy字段)，若无，则提供原始query
+    optional bytes title = 12;      // 广告标题
+    optional uint32 pid = 13;       // 投放省份id
+    optional bytes bidword = 14;    // 竞价词
+    optional uint32 match_type = 15;//广告匹配方式 
+};
+// 咨询第三方落地页
+message BXstData {
+    optional uint64 search_id = 1;  // 检索唯一标识
+    optional uint32 cmatch = 2;     // 频道id
+    optional uint32 rank = 3;       // 广告位
+    optional uint32 channel_id = 4; // 渠道id
+    optional uint32 user_id = 5;    // 用户id
+    optional uint64 word_id = 6;    // 关键词字面id
+    optional uint32 version = 7;    // 版本号
+    optional uint32 flags = 8;      // 第0位，0: UTF-8 1: GBK，其他位保留
+    optional bytes query = 9;       // 优先提供改写后query(K域adqy字段)，若无，则提供原始query
+    optional int64 passport = 10;   // 百度账号id
+    optional bytes cuid = 11;       // 百度app设备id
+    optional bytes baiduid = 12;    // 百度访客id
+};

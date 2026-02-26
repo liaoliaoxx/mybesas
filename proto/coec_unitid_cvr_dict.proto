@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message CoecUnitidCvrDict {
+    optional uint64 unitid = 1;
+    optional uint32 cvr = 2;
+    optional float pcvr = 3;
+    option (xbuiltin.xkey) = "unitid";
+}

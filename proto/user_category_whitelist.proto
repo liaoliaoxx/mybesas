@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message UserCategoryWhiteList {
+    required int32 userid = 1;
+    repeated bytes category = 2;
+    option (xbuiltin.xkey) = "userid";
+};

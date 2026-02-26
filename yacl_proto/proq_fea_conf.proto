@@ -1,0 +1,16 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message FeaSchemasDesc {
+    repeated string schemas = 1;
+};
+
+message ProqFeaDesc {
+    required string fea_type = 1[(yacl.key) = true];
+    optional FeaSchemasDesc fea_schemas = 2;
+};
+
+message ProqFeaConf {
+    repeated ProqFeaDesc proq_fea = 1;
+    option(yacl.yacl_conf_file) = true;
+}

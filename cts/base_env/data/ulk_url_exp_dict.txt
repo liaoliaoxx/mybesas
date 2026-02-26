@@ -1,0 +1,1 @@
+11	suning://	https://www.baidu.com{{USER_ID}}%26{{IDEA_ID}}

@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BesMediaMaxCpmDict{
+	optional string appsid = 1;
+	optional string tu = 2;
+	optional uint64 max_adcpm = 3;
+	option(xbuiltin.xkey) = "appsid, tu";
+};

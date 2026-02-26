@@ -1,0 +1,819 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message JdProxyFlowTypeDict {
+    optional uint64 flow_type = 1;
+    optional uint64 jd_flow_type = 2;
+
+    option(xbuiltin.xkey) = "flow_type";
+};
+
+message Outerid {
+    required uint64 id = 1;
+    optional float score = 2 [default=0];
+};
+
+message ExrtRecOuterid {
+    optional uint64 cust_id = 1;
+    optional uint64 tag = 2;
+    repeated Outerid outerids = 3;
+    option(xbuiltin.xkey) = "cust_id, tag";
+};
+
+message ExrtRecAppid {
+    optional uint64 cust_id = 1;
+    optional uint64 app_id = 2;
+    option(xbuiltin.xkey) = "cust_id, app_id";
+};
+
+message CustomTagDict {
+    optional uint64 tag_id  = 1;
+
+    option(xbuiltin.xkey) = "tag_id";
+};
+
+// cct/kaiwu dmpid -> fangwu/bs dmpid
+message DmpidMapDict {
+    optional uint64 kaiwu_dmpid = 1;
+    optional uint64 bs_dmpid = 2;
+    // 实际dmpid映射到多个假的 dmpid
+    repeated uint32 bs_dmpids = 3;
+
+    option(xbuiltin.xkey) = "kaiwu_dmpid";
+};
+
+// cct/kaiwu dmpid -> eris it
+message DmpidToErisIt {
+    optional uint64 dmpid = 1;
+    repeated uint64 eris_it_ids = 2;
+    optional uint64 blackid = 3; // 去除 id
+
+    option(xbuiltin.xkey) = "dmpid";
+};
+
+// cct/kaiwu dmpid -> it
+message DmpidToIt {
+    optional uint64 dmpid = 1;
+    repeated uint64 it_ids = 2;
+    optional uint64 blackid = 3; // 去除 id
+
+    option(xbuiltin.xkey) = "dmpid";
+};
+
+message RtTagCpmDict {
+    optional uint32 version             = 1[default=0];
+    optional uint64 tag_id              = 2;
+    optional uint32 cpm                 = 3;
+
+    option(xbuiltin.xkey) = "version, tag_id";
+};
+
+message RtTagCmatchCpmDict {
+    optional uint32 version             = 1[default=0];
+    optional uint64 tag_id              = 2;
+    optional uint32 cmatch              = 3;
+    optional uint32 cpm                 = 4;
+    option(xbuiltin.xkey) = "version, tag_id, cmatch";
+}
+
+message BesApkDownloadZhitouMtTrans {
+    optional uint64 ori_mt_id = 1;
+    optional uint64 new_mt_id = 2;
+    option(xbuiltin.xkey) = "ori_mt_id";
+};
+
+message PaCityDict {
+    optional uint64 city_id = 1;
+    optional uint64 province_id = 2;
+    optional bytes city_str  = 3;
+
+    option(xbuiltin.xkey) = "city_id,province_id";
+}
+
+message PaDistrictDict {
+    optional uint64 district_id = 1;
+    optional bytes district_str  = 2;
+
+    option(xbuiltin.xkey) = "district_id";
+}
+
+message PaRegionDict {
+    optional uint64 region_id = 1;
+    optional bytes region_str  = 2;
+
+    option(xbuiltin.xkey) = "region_id";
+}
+
+// idea_id -> customized idea material
+// 根据idea_id替换idea的素材,比如标题,描述,brand,落地页URL
+// 支持动态创意素材替换实验
+
+enum IdeaFieldType {
+    TEXT    =   1;
+    URL     =   2;
+    IMAGE   =   3; 
+}
+
+message CustomizedIdeaMaterialDict {
+    message VersionField {
+        optional uint32 version     =   1;
+
+        message Field {
+            optional uint32 type     =   1; // IdeaFieldType
+            optional bytes key              =   2;
+            optional bytes value            =   3;
+        }
+        repeated Field fields       =   2;
+    }
+
+    optional uint64 idea_id                 =   1;
+    repeated VersionField version_fields    =   2;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+// 触发deeplink时，需要进行宏模板{BACKAPP}替换
+message DeeplinkPkgDict {
+    optional uint64 user_id         = 1;
+    optional uint32 cmatch          = 2;
+    // IOS: 1, ANDROID: 2
+    optional uint32 os              = 3;
+    optional bytes package_name     = 4;
+    optional bytes user_package_str = 5;
+
+    option(xbuiltin.xkey) = "user_id, cmatch, os, package_name";
+}
+
+message DeeplinkPkgDictV2 {
+    optional uint32 cmatch          = 1;
+    // IOS: 1, ANDROID: 2
+    optional uint32 os              = 2;
+    optional bytes package_name     = 3;
+    optional bytes user_package_str = 4;
+
+    option(xbuiltin.xkey) = "cmatch, os, package_name";
+}
+
+// 配置user/plan/unit等级别物料字段一致性校验
+// 优先级如下：
+// 1. unit
+// 2. plan
+// 3. user
+message PaFieldCheckDict {
+
+    message Field {
+        // 是否允许字段缺失或为空
+        // 若允许缺失，则多个field为空的商品也可通过校验
+        optional uint32 allow_empty = 1;
+        // 需要校验的字段名
+        optional bytes  field_name  = 2;
+    }
+    optional uint64 user_id     = 1;
+    optional uint64 plan_id     = 2;
+    optional uint64 unit_id     = 3;
+    repeated Field  fields      = 4;
+
+    option(xbuiltin.xkey) = "user_id, plan_id, unit_id";
+}
+
+// Idea 动态商品相关标题替换字典
+message IdeaDyncTitleDict {
+    optional uint64 product_field = 1; //Product ID、Third Category Sign
+    optional uint64 type = 2; // 0: Product ID， 1：Third Category Sign
+    optional uint64 version = 3;
+    repeated bytes titles = 4;
+    option(xbuiltin.xkey) = "product_field,type,version";
+};
+
+// Idea 动态商品相关配置，利用字典实现精细化管理
+// <cmatch, pa_mt_id, version> 查找该字典，在该字典的才会做标题替换
+message IdeaDyncTitleConfDict {
+    optional uint64 cmatch = 1;
+    optional uint64 pa_mt_id = 2;
+    optional uint64 version = 3;
+    option(xbuiltin.xkey) = "cmatch,pa_mt_id,version";
+};
+
+// 自动标题推荐，广告白名单控制
+// 主要用于实验，根据特定广告主、plan、unit、idea圈流量对比效果
+message IdeaDyncTitleAdWhitelistDict {
+    // 白名单类型，0: user id, 1: plan id, 2: unit id, 3: idea id
+    optional uint32 type = 1;
+    // 对应白名单的值，如 user id, plan id, unit id, idea id
+    optional uint64 value = 2;
+    // 作用的字典版本
+    optional uint64 dict_version = 3;
+    option(xbuiltin.xkey) = "type,value,dict_version";
+}
+
+// 自动标题推荐，流量控制, 全流量使用
+// 根据特定userid、planid、unitid、ideaid圈指定比例流量对比效果
+message IdeaDyncTitleFullFlowDict {
+    // 白名单类型，0: user id, 1: plan id, 2: unit id, 3: idea id
+    optional uint32 type = 1;
+    // 圈定值user id, plan id, unit id, idea id
+    optional uint64 value = 2;
+    // 作用的字典版本
+    optional uint32 dict_version = 3 [default = 0];
+    // 圈定流量比例
+    optional uint64 flow_rate = 4 [default = 100];
+    option(xbuiltin.xkey) = "type,value";
+}
+
+// idea浮层配置，以"_"分割传给图片裁剪服务器，参数名为ft
+message IdeaFloatTextDict {
+    optional uint64 idea_id         = 1;
+    // 浮层位置,0表示底部，暂时仅支持底部
+    optional uint32 position        = 2;
+    // 浮层背景颜色，以8位16进制表示的RGBA
+    optional bytes backgroud_color  = 3;
+    // 浮层大小，浮层位于底部时表示浮层高度
+    optional uint32 backgroud_size  = 4;
+    // 浮层文字颜色，以8位16进制表示的RGBA
+    optional bytes text_color       = 5;
+    // 浮层文字大小，高度像素数
+    optional uint32 text_size       = 6;
+    // 文字对齐方式，0表示水平居中且垂直居中，暂时仅支持0
+    optional uint32 text_align      = 7;
+    // 字体，0表示默认字体，目前仅支持0
+    optional uint32 text_font       = 8;
+    // 文本内容模板，GBK编码，支持${}、{{}}两种模板
+    optional bytes text_template    = 9;
+    // 文本长度限制
+    optional int32 text_max_length  = 10;
+    // 文本内容模板, 支持不同图片配置不同内容, 但是样式必须相同, GBK编码，支持${}、{{}}两种模板
+    repeated bytes text_template_list    = 11;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+// idea慧视视频URL配置,一个idea可支持配置多组实验的视频URL
+message PaIdeaHuishiVideoDict {
+    message VideoUrlWithVersion {
+        optional uint32 dict_version    = 1;
+        repeated bytes  video_urls      = 2;
+        optional uint32 auto_poster     = 3 [default=0];  // 是否支持自动设置视频poster
+    }
+    optional uint64 idea_id         = 1;
+    repeated VideoUrlWithVersion video_url_with_versions = 2;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+// idea慧图视频URL配置,一个idea可支持配置多组视频URL
+message PaIdeaHuituVideoDict {
+    optional uint64 idea_id         = 1;
+    repeated bytes  video_urls      = 2;
+    optional uint32 auto_poster     = 3 [default=0];  // 是否支持自动设置视频poster
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+// 创意标题替换实验映射词表
+message ImageAlgoDict {
+    optional uint32 user_id         = 1;
+    optional bytes algo_new      = 2;
+
+    option(xbuiltin.xkey) = "user_id";
+}
+
+// 图片dhash词典，用于相似图片去重
+message ImageDhashDict {
+    // 图片url
+    optional bytes url          = 1;
+    // dhash 16*16灰度二值化
+    optional uint64 dhash1      = 2;
+    optional uint64 dhash2      = 3;
+    optional uint64 dhash3      = 4;
+    optional uint64 dhash4      = 5;
+
+    option(xbuiltin.xkey) = "url";
+}
+
+message ImageTag {
+    optional bytes tag = 1;
+    // idx 表示对第几张图片生效
+    repeated uint32 idx = 2;
+}
+
+// 图片替换配置词典
+message ImageReplace {
+    optional uint64 idea_id = 1;
+    repeated ImageTag image_tags = 2;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+// 图片词典
+message Image {
+    // 图片tag, 一组待替换图片的 tag
+    optional bytes tag =1;
+    // 图片地址
+    repeated bytes urls =2;
+
+    option(xbuiltin.xkey) = "tag";
+}
+
+// 对于自提图片url，进行裁剪豁免
+message ImageServiceWhitelistDict {
+    optional bytes img_service_url     = 1;
+
+    option(xbuiltin.xkey) = "img_service_url";
+}
+
+// 创意裁剪策略替换映射词表
+message ImageUserMtAlgoDict {
+
+    // algo 根据userid mtid 替换
+    optional uint64 user_id = 1;
+    optional uint64 mt_id = 2;
+    optional bytes algo_new = 3;
+
+    option(xbuiltin.xkey) = "user_id, mt_id";
+}
+
+// 因流量有mt准入，所以在特定条件下把mt做自动转换
+message PaMtAutoConvertDict {
+
+    // MT 转置类型
+    // 1. 单品三图 转 单品大图
+    // 2. 三品三图 转 三品大图 (相对原始有升级, 转置后使用三品)
+    // 3. 单品大图 转 开屏
+    // 4. JD三图   转 大图
+    // 5. 图 转 视频
+    // 6. 贴吧 单品三图 转 单品大图
+    // 7. 贴吧 三品三图 转 三品大图
+    // 8. 贴吧 三品三图下载 转 三品大图
+    // 9. IOS下载 单品三图 转 单品大图
+    // 10. IOS下载 三品三图 转 三品大图
+    // 11. ANDROID下载 单品三图 转 单品大图
+    // 12. ANDROID下载 三品三图 转 三品大图
+
+    enum MtTransType {
+        UNKNOWN_TYPE                             = 0;
+
+        MT_1_3_TO_1_1_LARGE                      = 1;
+        MT_3_3_TO_3_1_LARGE                      = 2;
+
+        MT_1_1_LARGE_TO_OPEN_SCREEN              = 3;
+        MT_JDZT_3_TO_1_LARGE                     = 4;
+
+        IMAGE_TO_VIDEO                           = 5;
+
+        TIEBA_MT_1_3_TO_1_1_LARGE                = 6;
+        TIEBA_MT_3_3_TO_1_1_LARGE                = 7;
+        TIEBA_DLD_MT_3_3_TO_3_1_LARGE            = 8;
+
+        IOS_DLD_MT_1_3_TO_1_1_LARGE              = 9;
+        IOS_DLD_MT_3_3_TO_3_1_LARGE              = 10;
+
+        ANDROID_DLD_MT_1_3_TO_1_1_LARGE          = 11;
+        ANDROID_DLD_MT_3_3_TO_3_1_LARGE          = 12;
+    }
+
+    // cmatch
+    optional uint64 cmatch              = 1;
+    // 转换前pa_mt_id
+    optional uint64 ori_mt              = 2;
+    // 转换后pa_mt_id
+    optional uint64 auto_mt             = 3;
+    // 转置类型
+    optional uint32 trans_type     = 4; // MtTransType
+
+    option(xbuiltin.xkey) = "cmatch, ori_mt";
+}
+
+// 因流量有mt准入，所以在特定条件下把mt做自动转换
+message PaMtAutoConvertDictV2 {
+    // cmatch
+    optional uint64 cmatch              = 1;
+    // 转换前pa_mt_id
+    optional uint64 ori_mt              = 2;
+    // 转换后pa_mt_id
+    optional uint64 auto_mt             = 3;
+
+    // mt转置类型,可能有如下情况
+    // 1.单品三图转单品大图
+    // 2.三品三图转单品大图
+    // 3.单品大图开屏
+    // 4.JD三图转大图
+    enum MtTransType {
+        UNKNOWN_TYPE                                                = 0;
+        // 单品三图转单品大图
+        ONE_PRODUCT_THREE_IMAGE_TO_ONE_PRODUCT_THREE_LARGE_IMAGE        = 1;
+        THREE_PRODUCT_THREE_IMAGE_TO_ONE_PRODUCT_THREE_LARGE_IMAGE      = 2;
+        ONE_PRODUCT_LARGE_IMAGE_TO_OPEN_SCREEN                          = 3;
+        JD_THREE_LARGE_IMAGE_TO_ONE_IMAGE                         = 4;
+        IMAGE_TO_VIDEO                                              = 5;
+    }
+
+    // 转置类型
+    optional uint32 trans_type     = 4; // MtTransType
+
+    option(xbuiltin.xkey) = "cmatch, ori_mt";
+}
+
+// mt转置黑名单词表
+message MtTransBlackDict {
+
+    // 指定的ID维度
+    // 比如可能有user维度,plan维度,unit维度,ideaid维度
+    enum MtTransIdType {
+        UNKNOWN_TYPE    =   0;
+        USER_TYPE       =   1;
+        PLAN_TYPE       =   2;
+        UNIT_TYPE       =   3;
+        IDEA_TYPE       =   4;
+    }
+
+    // id类型,如广告userid类型
+    optional uint32 type                        = 1; // MtTransIdType
+    // id取值,如广告userid
+    optional uint64 id                          = 2; 
+
+    option(xbuiltin.xkey) = "type, id";
+}
+
+// mt转置素材信息查询词表
+// 假设明确是单品三图转单品大图这种转置类型
+// 那么需要插入或者修改的key是imgUrl字段,对应的值可指定图片URL
+message MtTransMaterialDict {
+    // mt转置类型,可能有如下情况
+    // 1.单品三图转单品大图
+    // 2.三品三图转单品大图
+    // 3.单品大图开屏
+    optional uint32 trans_type         = 1;
+
+    enum IdeaFieldType {
+        TEXT    =   1;
+        URL     =   2;
+        IMAGE   =   3; 
+    }
+
+     message ImgSize {
+        optional uint32 width           = 1;
+        optional uint32 height          = 2;
+    }
+    
+    message Field {
+        optional uint32 type     =   1; // IdeaFieldType 
+        optional bytes key              =   2;
+        optional bytes value            =   3;
+        // 当type为img时此字段才有效，用来根据流量尺寸匹配慧图模版
+        optional ImgSize imgSize        =   4;
+    }
+    repeated Field fields               = 2;
+
+    option(xbuiltin.xkey) = "trans_type";
+}
+
+// MT 转置后素材模板信息查询词表
+// 主要是慧图或慧视的 URL 模板 
+message MtTransMaterialExDict {
+
+    // 字段类型
+    enum IdeaFieldType {
+        TEXT    =   1;
+        URL     =   2;
+        IMAGE   =   3; 
+    }
+
+    // 图片尺寸要求
+    message ImgSize {
+        optional uint32 width           = 1;
+        optional uint32 height          = 2;
+    }
+    
+    // 字段信息
+    message Field {
+        optional uint32 type     =   1; // IdeaFieldType
+        optional bytes key              =   2;
+        optional bytes value            =   3;
+    }
+
+    // 慧图/慧视 素材模板信息
+    message MaterialTemplate {
+
+        // 模板 ID
+        optional uint32 tpl_id          = 1;
+        // 是否是多商品, 是:1, 否:0
+        optional uint32 is_multi_prod    = 2;
+        // 需要的商品数量, 0 表示不限
+        optional uint32 prod_num        = 3;
+        // 需要的图片数量
+        optional uint32 image_num        = 4;
+        // 外部模板尺寸大小
+        optional ImgSize outer_tpl_size  =   5;
+        // 内部素材宽度比例值, 例如宽=400, 高度=200, 此处填 2
+        optional uint32 inner_r_width         = 6;
+        // 内部素材高度比例值, 例如宽=400, 高度=200, 此处填 1
+        optional uint32 inner_r_height         = 7;
+        // 所需字段(替换的 IMAGE/URL 选择第一个满足条件的)
+        repeated Field fields            = 8;
+    }
+
+    // 词典版本
+    optional uint32 dict_version       = 1;
+    // 转置类型
+    optional uint32 trans_type         = 2;
+    // 转置后所需的素材模板信息
+    repeated MaterialTemplate templates = 3;    
+
+    option(xbuiltin.xkey) = "dict_version, trans_type";
+}
+
+// 大图样式用户渲染Img的字段
+message Field {
+    optional bytes field_key       = 1; // Key
+    optional bytes field_value     = 2; // Value
+}
+
+// 多品大图白名单
+message MultiProdOneImgWhiteDict {
+    optional uint64 idea_id                 = 1; // unitid
+    optional uint64 product_num             = 2; // 商品数
+    repeated Field user_defined_fields      = 3; //用户自定义Key-Value
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+// 新优化流, 优化项
+message OptField {
+    // 待替换的商品属性, 如果是完整替换, 该项无效; 如果是局部属性替换, 指定原属性值, 如: image
+    optional bytes from_field = 1;
+    // 替换后的商品属性, 如:optimizer.opt_title
+    optional bytes to_field = 2;
+    // 替换后的占位符, 例如: "${optimizer.opt_title}", 注意'$'等符号, 在配置词典写好, 避免每次需要在线拼接
+    optional bytes to_field_placeholder = 3;
+}
+
+// 新优化流 优化流量准入以及优化项配置
+message PaProdFormalOptInfoDict {
+    // 替换类型
+    enum OptType {
+        FULL_REPLACE = 0;  // 对value进行完整替换
+        INNER_REPLACE = 1; // 对value进行局部属性替换
+    }
+
+    optional uint64 mt_id = 1;
+    optional uint64 exp_id = 2;
+    optional uint64 cmatch = 3;
+    // 待替换的 mt_content 中的 key
+    optional bytes key = 4;
+    // 替换类型, 完整替换或者局部替换(类型OpType)
+    optional uint32 opt_type = 5;
+    // 替换率, 0到1 之间, 用于控制替换比例, 保持一定程度的多样性
+    optional float opt_ratio = 6;
+    // 替换项, 一个key下允许有多个替换需求
+    repeated OptField opt_fields = 7;
+    option(xbuiltin.xkey) = "mt_id, exp_id, cmatch, key";
+}
+
+// 备选标题元素
+message OptTitleItem {
+
+    // 标题签名
+    optional uint32 title_sign = 1;
+    // 标题原文
+    optional bytes title = 2;
+    // 标题质量分, 用于比较
+    optional float score = 3;
+}
+
+// 商品分类目优质标题模板
+message PaProdCateTitleTplDict {
+
+    // 词典版本, 便于实验
+    optional uint64 dict_version = 1;
+
+    // 类目的 sign, 便于查询, 参考: ps_product->third_category_sign
+    optional uint32 category_sign = 2;
+    optional uint32 sub_category_sign = 3;
+    optional uint32 third_category_sign = 4;
+
+    // 类目明文, 便于人工配置词典
+    optional bytes category = 5;
+    optional bytes sub_category = 6;
+    optional bytes third_category = 7;
+
+    // 分类目的优质标题模板, 商品属性未替换
+    repeated OptTitleItem opt_title_items = 8;
+
+    option(xbuiltin.xkey) = "dict_version,category_sign,sub_category_sign,third_category_sign";
+}
+
+// 商品类目改写词表
+// 例如: 三级类目为: 美妆护肤 > 香水彩妆 > 其它彩妆,
+//       当标题中引用 ${thirdCategory} 商品属性, 会造成badcase
+//       如: "这款其他彩妆降价了", 可以修改成: "彩妆", 使得标题变为: "这款彩妆降价了"
+message PaProdCategoriesRewriteDict {
+    // 词典版本, 便于实验
+    optional uint64 dict_version = 1;
+    // 商品类目明文, 词表文件 GBK 编码
+    optional bytes category = 2;
+    optional bytes sub_category = 3;
+    optional bytes third_category = 4;
+    // 待修改的类目属性(驼峰形式), category,subCategory,thirdCategory
+    optional bytes rewrite_key = 5;
+    // 修改后的值
+    optional bytes rewrite_value = 6;
+    option(xbuiltin.xkey) = "dict_version,category,sub_category,third_category,rewrite_key";
+}
+
+message ProdOptInfoReplace {
+    message OptInfo {
+        optional bytes key = 1;
+        optional bytes value = 2;
+    }
+    optional uint64 pid = 1;
+    optional uint32 expid = 2;
+    repeated OptInfo opt_info = 3;
+    option(xbuiltin.xkey) = "pid, expid";
+}
+
+// 创意标题替换实验映射词表
+message TitleCheckReplace {
+    optional uint32 version         = 1;
+    optional bytes title_old        = 2;
+    optional bytes title_new        = 3;
+
+    option(xbuiltin.xkey) = "version, title_old";
+}
+
+// unit查找monitor url配置
+message UnitMonitorUrlMapDict {
+    optional uint64 unit_id         = 1;
+    optional bytes monitor_url      = 2;
+
+    option(xbuiltin.xkey) = "unit_id";
+}
+
+// 需要app 过滤的广告计划设置
+message PaUserAkeyDict {
+    optional uint64 ad_user_id = 1;
+    optional bytes  akey       = 2;
+
+    option(xbuiltin.xkey) = "ad_user_id";
+}
+
+// 预防措施：
+//   防止图片裁剪出错时，错误图片数据被缓存,即使图片服务修复之后，cdn缓存数据还是错误
+// 所以增加该词典，当某个用户CDN图片缓存被污染时，修改该词典，生成新的图片源链接，强制CDN缓存刷新
+message UserCdnPostfixDict {
+    optional uint64 user_id         = 1;
+    optional bytes cdn_postfix      = 2;
+
+    option(xbuiltin.xkey) = "user_id";
+}
+
+// CMATCH 维度控制慧图 url 添加置灰参数
+message PaCmatchHuituPostfixDict {
+    optional uint64 cmatch          = 1;
+    optional bytes postfix          = 2;
+
+    option(xbuiltin.xkey) = "cmatch";
+}
+
+// 新优化流  userid 粒度白名单
+message PaTemplateReplaceUseridWhitelistDict {
+    optional uint64 userid  = 1;
+    option(xbuiltin.xkey) = "userid";
+}
+
+// 用于控制是否需要产品名称和触发词硬性匹配
+message PaUserHardProdNameVerify {
+    optional uint64 user_id = 1;
+    optional uint64 strat_id = 2;
+        
+    option(xbuiltin.xkey) = "user_id";
+}
+
+// 根据cmatch 查询对应流量视频时长限制
+message VideoCmatchDurationLimitDict {
+    optional uint64 cmatch = 1;
+    optional uint64 max_duration = 2;
+    optional uint32 max_capacity = 3;
+
+    option(xbuiltin.xkey) = "cmatch";
+}
+
+// idea水印配置，以"_"分割传给图片裁剪服务器，参数名为wm
+// wm_mt为水印样式ID
+message IdeaWatermarkDict {
+    optional uint64 idea_id         = 1;
+    repeated uint64 wm_mt           = 2;
+
+    option(xbuiltin.xkey) = "idea_id";
+}
+
+// user水印配置，以"_"分割传给图片裁剪服务器，参数名为wm
+// wm_mt为水印样式ID
+message UserWatermarkDict {
+    optional uint64 user_id         = 1;
+    repeated uint64 wm_mt           = 2;
+
+    option(xbuiltin.xkey) = "user_id";
+}
+
+message DpaLiveMtIdeaWhitelist {
+    optional uint64 idea_id = 1;
+    optional uint64 src_id = 2;
+    optional uint64 live_start_time = 3 [default = 0];
+    optional uint64 live_end_time = 4 [default = 0];
+
+    option(xbuiltin.xkey) = "idea_id, src_id";
+}
+
+// 机型信息表
+// 存储机型、以及对应的品牌和价格
+message DeviceModel {
+    optional bytes device_model = 1; // 机型
+    optional bytes device_brand = 2; // 品牌
+    optional uint32 device_price = 3; // 价位 元
+    optional uint32 device_brand_id = 4; // 机型品牌 id
+    optional uint32 device_price_id = 5; // 机型价位区间
+
+    option(xbuiltin.xkey) = "device_model";
+}
+
+// 因流量有mt准入，所以在特定条件下把mt做自动转换
+message PaMtAutoConvertVersionDict {
+
+    // MT 转置类型
+    // 1. 单品三图 转 单品大图
+    // 2. 三品三图 转 三品大图 (相对原始有升级, 转置后使用三品)
+    // 3. 单品大图 转 开屏
+    // 4. JD三图   转 大图
+    // 5. 图 转 视频
+    // 6. 贴吧 单品三图 转 单品大图
+    // 7. 贴吧 三品三图 转 三品大图
+    // 8. 贴吧 三品三图下载 转 三品大图
+    // 9. IOS下载 单品三图 转 单品大图
+    // 10. IOS下载 三品三图 转 三品大图
+    // 11. ANDROID下载 单品三图 转 单品大图
+    // 12. ANDROID下载 三品三图 转 三品大图
+
+    enum MtTransType {
+        UNKNOWN_TYPE                             = 0;
+
+        MT_1_3_TO_1_1_LARGE                      = 1;
+        MT_3_3_TO_3_1_LARGE                      = 2;
+
+        MT_1_1_LARGE_TO_OPEN_SCREEN              = 3;
+        MT_JDZT_3_TO_1_LARGE                     = 4;
+
+        IMAGE_TO_VIDEO                           = 5;
+
+        TIEBA_MT_1_3_TO_1_1_LARGE                = 6;
+        TIEBA_MT_3_3_TO_1_1_LARGE                = 7;
+        TIEBA_DLD_MT_3_3_TO_3_1_LARGE            = 8;
+
+        IOS_DLD_MT_1_3_TO_1_1_LARGE              = 9;
+        IOS_DLD_MT_3_3_TO_3_1_LARGE              = 10;
+
+        ANDROID_DLD_MT_1_3_TO_1_1_LARGE          = 11;
+        ANDROID_DLD_MT_3_3_TO_3_1_LARGE          = 12;
+    }
+
+    // version
+    optional uint32 version             = 1;
+    // cmatch
+    optional uint64 cmatch              = 2;
+    // 转换前pa_mt_id
+    optional uint64 ori_mt              = 3;
+    // 转换后pa_mt_id
+    optional uint64 auto_mt             = 4;
+    // 转置类型 (MtTransType)
+    optional uint32 trans_type     = 5;
+
+    option(xbuiltin.xkey) = "version, cmatch, ori_mt";
+}
+
+message PaRTAUserDict {
+    optional uint64 rta_user_id = 1;
+    optional uint32 rta_cust_id = 2;
+    repeated uint64 rta_id      = 3; // strategy id
+
+    option(xbuiltin.xkey) = "rta_user_id";
+}
+
+// 需要app 过滤的广告计划设置
+message PaThreePictureOrderConf {
+    optional uint64 user_id             = 1;
+    optional uint64 plan_id             = 2;
+    optional uint64 unit_id             = 3;
+    repeated uint32 image_order         = 4;
+
+    option(xbuiltin.xkey) = "user_id, plan_id, unit_id";
+}
+
+// 商品类目过滤词表
+message PaCategoryFiterDict {
+    optional uint64 cmatch = 1;
+    optional bytes appsid_or_tu = 2;
+    // 商品类目明文, 词表文件 GB2312(euc-cn) 编码
+    optional bytes category = 3;
+    option(xbuiltin.xkey) = "cmatch, appsid_or_tu, category";
+}
+

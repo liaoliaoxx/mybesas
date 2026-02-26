@@ -1,0 +1,16 @@
+import "xbox_option.proto";
+package feed.feedas.item_to_item;
+
+message UserVector {
+    optional int32 idx = 1;
+    optional float weight = 2;
+};
+
+message FeedUserqRes {
+    required int32 vec_len = 1;
+    repeated UserVector user_vector = 2;
+    optional int32 cvr_vec_len = 3;
+    repeated UserVector cvr_user_vector = 4;
+    option (xbox.options).generate_xbox = true;
+};
+

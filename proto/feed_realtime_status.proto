@@ -1,0 +1,21 @@
+package user_gate.feed_realtime_status;
+
+message DictInfo {
+       optional bytes realtime_total_status      = 1[default = ""];
+       optional bytes realtime_ideaid_status     = 2[default = ""];
+       optional bytes realtime_mtid_status       = 3[default = ""];
+       optional bytes realtime_cmatch_status     = 4[default = ""];
+       optional bytes realtime_rank_status       = 5[default = ""];
+       optional bytes realtime_cmatch_rank_status= 6[default = ""];
+       optional bytes realtime_word_status       = 7[default = ""];
+       optional bytes realtime_trade1_status     = 8[default = ""];
+       optional bytes realtime_trade2_status     = 9[default = ""];
+       optional bytes realtime_trade3_status     = 10[default = ""];
+       optional bytes realtime_brand_status      = 11[default = ""];
+       optional bytes realtime_title_term_status = 12[default = ""];
+       optional bytes realtime_negative_title_term = 13[default = ""];
+       optional bytes realtime_new_trade1_status = 14[default = ""];
+       optional bytes realtime_new_trade2_status = 15[default = ""];
+ 
+};
+

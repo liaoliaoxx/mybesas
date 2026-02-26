@@ -1,0 +1,24 @@
+package feed.feedas;
+
+message ImageFeatureKey {
+    optional bytes class_4wtop1       = 1;
+    optional bytes class_4wtop2       = 2;
+    optional bytes class_4wtop3       = 3;
+    optional bytes class_970top1      = 4;
+    optional bytes class_970top2      = 5;
+    optional bytes class_970top3      = 6;
+    optional bytes text_score         = 7;
+    optional bytes table_score        = 8;
+    optional bytes screen_score       = 9;
+    optional bytes card_score         = 10;
+    optional bytes board_score        = 11;
+    optional bytes disgust_score      = 12;
+    optional bytes qr_score           = 13;
+    optional bytes pure_score         = 14;
+    optional bytes face_number        = 15;
+    optional bytes ocr_ratio          = 16;
+    optional bytes ocr_filter         = 17;
+    optional bytes aesthetic_score    = 18;
+    optional bytes sharpness_score    = 19;
+
+};

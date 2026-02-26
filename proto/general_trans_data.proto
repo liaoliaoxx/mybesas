@@ -1,0 +1,18 @@
+package im.trans_data;
+
+message GeneralTransData {
+    optional bytes data_type = 1;  // 数据类型
+    repeated GeneralTransInfo trans_info_list = 2;  // 每个数组元素表示一个具体业务
+}
+
+message GeneralTransInfo {
+    required bytes key = 1; // key
+    optional bytes value = 2;   // value
+    repeated Pair value_list = 3;  // key可能对应的数组形式的value
+}
+
+// 通用的k-v pair对^M
+message Pair {
+    optional bytes key = 1; // key
+    optional bytes value = 2;   //value
+}

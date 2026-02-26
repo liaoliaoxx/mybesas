@@ -1,0 +1,24 @@
+import "xbox_option.proto";
+package feed.feedas.pc_ee_mt;
+
+message ele_info {
+    optional bytes ele_sign = 1;
+    optional uint64 title_sign = 2;
+    optional bytes csid = 3;
+    optional uint64 video_sign = 4;
+    optional uint32 eshow = 5;
+    optional uint32 click = 6;
+    optional uint32 mt_id = 7;
+    optional uint32 pic_set = 8;
+    optional float cvr = 9;
+    optional uint32 stage = 10;
+};
+
+message PcEeMtNew {
+    repeated ele_info prog_title_info = 1;
+    repeated ele_info prog_video_info = 2;
+    repeated ele_info prog_pic_info = 3;
+    repeated ele_info prog_comb_info = 4;
+    option (xbox.options).generate_xbox = true;
+};
+//key = idea + strategy+ A

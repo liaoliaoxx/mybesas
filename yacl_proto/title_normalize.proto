@@ -1,0 +1,21 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message TitleNormalizeVerConf {
+    optional int32 version                      = 1[default = 0];
+    required bytes ori_str                      = 2;
+    required bytes replace_str                  = 3;
+};
+
+message TitleLengthLimitConf {
+    required uint32 mt_id                       = 1;
+    required uint32 length_limit                = 2;
+}
+
+message TitleNormalizeConf {
+    repeated TitleNormalizeVerConf title_normalize_ver_conf          = 1;
+    repeated TitleLengthLimitConf title_length_limit_conf            = 2; 
+    option(yacl.ovlexp_accelerate_array_depth) = 2; 
+    option(yacl.yacl_conf_file) = true;
+};
+

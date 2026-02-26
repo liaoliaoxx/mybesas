@@ -1,0 +1,5 @@
+package feed.feedas;
+
+message LiteSearchNoresRedisCache {
+    required bool has_res = 1;
+};

@@ -1,0 +1,55 @@
+## -- coding: gbk --
+
+##### Example 01 #######################################################################################################
+
+[besas_conf_diff]
+switches.conf -i "DYNC_enable_foo:1"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_foo:0"
+
+[besas_data_diff]
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/empty/empty.1|deploy_name=./data/bar_dict.txt|
+
+##### Example 02 #######################################################################################################
+
+<enable_foo>
+switches.conf -i "DYNC_enable_foo:1"
+
+<enable_foo_nodiff>
+switches.conf -u "DYNC_enable_foo:0"
+
+<bar_dict>
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/empty/empty.1|deploy_name=./data/bar_dict.txt|
+
+[besas_conf_diff]
+INCLUDE enable_foo
+
+[besas_conf_nodiff]
+INCLUDE enable_foo_nodiff
+
+[besas_data_diff]
+INCLUDE bar_dict
+
+##### Example 03 #######################################################################################################
+
+<enable_foo>
+switches.conf -i "DYNC_enable_foo:1"
+
+<enable_foo_nodiff>
+switches.conf -u "DYNC_enable_foo:0"
+
+<bar_dict>
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/empty/empty.1|deploy_name=./data/bar_dict.txt|
+
+[besas_conf_diff]
+INCLUDE enable_foo
+switches.conf -i "DYNC_enable_baz:1"
+
+[besas_conf_nodiff]
+INCLUDE enable_foo_nodiff
+switches.conf -u "DYNC_enable_baz:0"
+
+[besas_data_diff]
+INCLUDE bar_dict
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/empty/empty.1|deploy_name=./data/new_dict.txt|

@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message TopEntityZhuida{
+    optional bytes entity = 1 [default = "-"];
+    optional uint32 thr = 2 [default = 1000];
+    optional uint32 min_num = 3 [default = 2];
+    option (xbuiltin.xkey) = "entity";
+}

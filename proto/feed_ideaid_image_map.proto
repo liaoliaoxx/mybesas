@@ -1,0 +1,62 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedIdeaidImageMap {
+    optional uint64 idea_id = 1;
+    optional bytes images = 2;
+
+    option(xbuiltin.xkey) = "idea_id";
+};
+
+message FeedWildcardImageMap {
+    required uint64 idea_id = 1;
+    required uint32 c_pid = 2;
+    required bytes images = 3;
+    optional bytes targeturl = 4[default = ""];
+
+    option(xbuiltin.xkey) = "idea_id, c_pid";
+};
+
+message ImageFtrlModel {
+    required uint64 attr_sign = 1;
+    required double weight = 2[default = 0.0];
+    option (xbuiltin.xkey) = "attr_sign";
+};
+
+message ImageFeatureMap {
+    required bytes csid              = 1;
+    optional bytes class4wtop1       = 2;
+    optional bytes class4wtop2       = 3;
+    optional bytes class4wtop3       = 4;
+    optional bytes class970top1      = 5;
+    optional bytes class970top2      = 6;
+    optional bytes class970top3      = 7;
+    optional bytes textscore         = 8;
+    optional bytes tablescore        = 9;
+    optional bytes screenscore       = 10;
+    optional bytes cardscore         = 11;
+    optional bytes boardscore        = 12;
+    optional bytes digustscore       = 13;
+    optional bytes qrscore           = 14;
+    optional bytes purescore         = 15;
+    optional bytes facenumber        = 16;
+    optional bytes ocrratio          = 17;
+    optional bytes ocrfilter         = 18;
+    optional bytes aestheticscore    = 19;
+    optional bytes sharpnessscore    = 20;
+
+    option(xbuiltin.xkey) = "csid";
+};
+
+message AndersenBlacklist {
+    optional uint64 blacklist_id = 1;
+    optional uint32 id_type      = 2;
+    option (xbuiltin.xkey)       = "blacklist_id, id_type";
+};
+
+message AndersenCsidBlacklist {
+    optional uint32 userid  = 1;
+    optional bytes csid     = 2;
+    option (xbuiltin.xkey)  = "userid";
+};

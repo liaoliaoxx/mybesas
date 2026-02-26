@@ -1,0 +1,2 @@
+123456	www.baidu.com
+123789	www2.baidu.com

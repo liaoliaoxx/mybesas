@@ -1,0 +1,24 @@
+import "xbox_option.proto";
+package feed.feedas.agile_feedback;
+
+message AgileFeedbackControlItem {
+    enum AgileFeedbackControlType {
+        AFCT_IDEAID = 1;
+        AFCT_UNITID = 2;
+        AFCT_PLANID = 3;
+        AFCT_USERID = 4;
+        AFCT_BRAND_SIGN = 5;
+        AFCT_ENTITY_SIGN = 6;
+        AFCT_MEG_TRADE1 = 7;
+    }
+
+    optional uint32 control_type = 1;
+    optional uint64 control_id = 2;
+    optional uint32 agile_feedback_bitmap = 3;
+}
+
+message AgileFeedbackControl {
+    repeated AgileFeedbackControlItem agile_feedback_control_items = 1;
+    option (xbox.options).generate_xbox = true;
+}
+

@@ -1,0 +1,12 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+// 动态标题实验
+message PaIdeaDyncTitleConf {
+
+    // 实验版本号
+    optional uint32 dict_version = 1;
+
+    option(yacl.yacl_conf_file) = true;
+}

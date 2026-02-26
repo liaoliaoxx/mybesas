@@ -1,0 +1,13 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message CBDesc {
+    required uint32 type_id                     = 1[(yacl.key) = true];
+    optional uint32 is_use_default_vaule        = 2[default = 0]; 
+};
+
+message CBControlConf {
+    repeated CBDesc cibao_desc                  = 1;
+    option(yacl.ovlexp_accelerate_array_depth)  = 2; 
+    option(yacl.yacl_conf_file) = true;
+};

@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message ZhitouDeviceUrlDict {
+    optional string device_brand = 1;
+    optional string url_prefix = 2;
+    option (xbuiltin.xkey) = "device_brand"; 
+}

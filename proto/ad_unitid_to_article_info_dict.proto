@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message AdUnitidToArticleInfoDict {
+    required uint64 unit_id = 1;
+    repeated string article_nid = 2;
+    repeated string article_sign = 3;
+    
+    option(xbuiltin.xkey) = "unit_id";  
+};

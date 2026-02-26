@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BesRoiqBrandFormatDict {
+    optional string bes_brand = 1;
+    optional string bes_brand_format = 2;
+    option (xbuiltin.xkey) = "bes_brand";
+}

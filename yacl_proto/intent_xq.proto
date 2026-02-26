@@ -1,0 +1,18 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message TradeId {
+    required int32 trade_id             = 1 [default = 100];
+    required float weight_trade_q       = 2 [default = 1.0];
+    required float thr_trade_q          = 3 [default = 0.0];
+};
+
+message IntentXQ {
+    required int32 id                   = 1 [default = 0];
+    repeated TradeId trade_id           = 2;
+};
+
+message IntentXQConf {
+    repeated IntentXQ intent_xq    = 1;
+    option(yacl.yacl_conf_file) = true;
+};

@@ -1,0 +1,42 @@
+{
+ "fields": [
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 60,
+    "key": "title"
+   }
+  },
+  {
+   "image": {
+    "width": 720,
+    "key": "imgUrl",
+    "height": 1280
+   }
+  },
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 8,
+    "key": "brand"
+   }
+  },
+  {
+   "url": {
+    "key": "targetUrl"
+   }
+  },
+  {
+   "image": {
+    "width": 720,
+    "key": "poster",
+    "height": 1280
+   }
+  }
+ ],
+ "title_key": "title",
+ "desc_key": "brand",
+ "click_url_key": "targetUrl",
+ "product_num": 1,
+ "image_size": 1
+}

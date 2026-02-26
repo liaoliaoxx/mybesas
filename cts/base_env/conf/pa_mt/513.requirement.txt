@@ -1,0 +1,35 @@
+{
+ "fields": [
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 70,
+    "key": "title"
+   }
+  },
+  {
+   "url": {
+    "key": "targetUrl"
+   }
+  },
+  {
+   "text": {
+    "min_length": 1,
+    "max_length": 16,
+    "key": "brand"
+   }
+  },
+  {
+   "image": {
+    "width": 220,
+    "key": "imgUrl",
+    "height": 220
+   }
+  }
+ ],
+ "title_key": "title",
+ "desc_key": "brand",
+ "click_url_key": "targetUrl",
+ "product_num": 3,
+ "image_size": 3
+}

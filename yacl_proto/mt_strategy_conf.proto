@@ -1,0 +1,14 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message MtStrategyDesc {
+    required string name = 1[(yacl.key) = true];
+    optional string src_id_list = 2;
+    optional string mt_id_list = 3;
+    optional string filter_id_list = 4;
+}
+
+message MtStrategyConf {
+    repeated MtStrategyDesc mt_strategy= 1;
+    option(yacl.yacl_conf_file) = true;
+}

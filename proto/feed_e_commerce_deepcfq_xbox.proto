@@ -1,0 +1,9 @@
+import "xbox_option.proto";
+package feed.feedas.feed_e_commerce_deepcfq_xbox;
+
+message FeedECommerceDeepcfq {
+    optional int32 version              = 1;
+    optional int32 dim                  = 2;
+    repeated float weight               = 3;
+    option (xbox.options).generate_xbox = true;
+};

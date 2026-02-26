@@ -1,0 +1,13 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message QuotePair {
+    required uint32 trochi_index = 1[(yacl.key) = true];
+    optional uint32 quoted_index = 2;
+};
+
+message QuoteConfParam {
+    repeated QuotePair quote_pair = 1;
+
+    option(yacl.yacl_conf_file) = true;
+};

@@ -1,0 +1,18 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message ColdBootUCFRoiqIdMappingFeature {
+    optional uint32 id_type = 1;
+    optional uint64 id = 2;
+    optional uint32 cmatch = 3;
+    optional uint32 ocpc_common_tag = 4;
+    optional uint32 mp_userid = 5;
+    optional uint64 mp_planid = 6;
+    optional uint64 mp_unitid = 7;
+    optional uint64 mp_ideaid = 8;
+    optional uint32 mp_transid = 9;
+    optional uint32 mp_mtid = 10;
+    optional string mp_brand = 11;
+    optional string mp_title = 12;
+    option(xbuiltin.xkey) = "id_type, id, cmatch, ocpc_common_tag";
+};
+

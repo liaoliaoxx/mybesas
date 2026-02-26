@@ -1,0 +1,25 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message MtExperInfo {
+    required uint32 exper_id = 1[(yacl.key) = true];
+    repeated uint32 proc_id = 2;
+};
+
+message MtTranferInfo {
+    required uint32 cmatch = 1[(yacl.key) = true];
+    required uint32 mt_id = 2;
+};
+
+message MtProcessInfo {
+    required uint32 mt_id = 1[(yacl.key) = true];
+    required string mt = 2;
+    required uint32 select_exper = 3 [default=0];
+    repeated MtExperInfo exper = 4;
+    repeated MtTranferInfo transfer_exper = 6;
+};
+
+message MtInfoConf {
+    repeated MtProcessInfo mt_info = 1;
+    option(yacl.yacl_conf_file) = true;
+}

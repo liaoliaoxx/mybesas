@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas.dynamic_ads;
+
+message DynamicAdsContent {
+    required bytes content_json = 1;
+    option (xbox.options).generate_xbox = true;
+};

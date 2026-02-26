@@ -1,0 +1,19 @@
+import "yacl-options.proto";
+package feed.feedas;
+message OcpcTranstypeInfo {
+    required int32 trans_type = 1 [(yacl.key) = true];
+    optional float ocpc_bid_ratio = 2 [default=1.0];
+    optional int32 default_max_roiq = 3 [default=500000];
+    optional float ocpc_bid_ratio_qk = 4 [default=1.0];
+    optional int32 default_max_roiq_qk = 5 [default=500000];
+};
+
+message SrcOcpcTranstypeConf {
+    required int32 src_id = 1 [(yacl.key) = true];
+    repeated OcpcTranstypeInfo ocpc_transtype_conf = 2;
+};
+
+message OcpcTranstypeConf {
+    repeated SrcOcpcTranstypeConf src_ocpc_transtype_conf = 1;
+    option(yacl.yacl_conf_file) = true;
+};

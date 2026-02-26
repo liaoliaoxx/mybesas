@@ -1,0 +1,20 @@
+import "yacl-options.proto";
+package feed.feedas;
+message OcpcDeepTranstypeInfo {
+    required int32 deep_trans_type = 1 [(yacl.key) = true];
+    optional float ocpc_deep_bid_ratio = 2 [default=1.0];
+    optional int32 cmatch_key = 3 [default=0];
+    optional float ocpc_deep_bid_weight = 4 [default=0.0];
+    optional int32 pass_deep_ocpc_status_adjust_weight = 5 [default=0];
+    optional int32 coef_cmatch_key = 6 [default=0];
+};
+
+message SrcOcpcDeepTranstypeConf {
+    required int32 src_id = 1 [(yacl.key) = true];
+    repeated OcpcDeepTranstypeInfo ocpc_deep_transtype_conf = 2;
+};
+
+message OcpcDeepTranstypeConf {
+    repeated SrcOcpcDeepTranstypeConf src_ocpc_deep_transtype_conf = 1;
+    option(yacl.yacl_conf_file) = true;
+};

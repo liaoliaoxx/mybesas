@@ -1,0 +1,56 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message RedisAppsidInfo {
+    optional string appsid = 1;
+    optional string tu_cache_ttl_black_list = 2[default = ""];
+    optional string tu_cache_ttl_white_list = 3[default = ""];
+}
+
+message RedisSrcInfo {
+    required int32 src_id = 1[(yacl.key) = true];
+    optional uint32 key_ttl = 2[default = 3600];
+    optional string appsid_cache_ttl_black_list = 3[default = ""];
+    optional string appsid_cache_ttl_white_list = 4[default = ""];
+    repeated RedisAppsidInfo redis_app_sid_info = 5;
+    optional uint32 tu_cache_ttl = 6[default = 0];
+    optional string tu_cache_ttl_black_list = 7[default = ""];
+    optional string tu_cache_ttl_white_list = 8[default = ""];
+    optional uint32 appsid_empty_key_ttl = 9[default = 3600];
+    optional string appsid_empty_ttl_black_list = 10[default = ""];
+    optional string appsid_empty_ttl_white_list = 11[default = ""];
+    optional string tu_empty_ttl_black_list = 12[default = ""];
+    optional string tu_empty_ttl_white_list = 13[default = ""];
+}
+
+message RedisConf {
+    optional uint32 key_ttl = 1[default = 3600];
+    optional uint32 adv_truncate_num = 2[default = 160];
+
+    optional string metainfo_bns = 3[default = ""];
+    optional string metainfo_load_balancer_name = 4[default = ""];
+    optional uint32 metainfo_timeout_ms = 5[default = 20];
+    optional uint32 metainfo_ttl = 6[default = 604800];
+
+    optional uint32 nl_key_ttl = 7[default = 3600];
+    optional uint32 ls_key_ttl = 8[default = 120];
+    optional uint32 bes_cache_key_ttl = 9[default = 300];
+    optional uint32 nores_cache_key_ttl = 10[default = 300];
+    repeated uint32 hour_redis_ttls = 11;
+    optional uint32 hunpai_key_ttl = 12[default = 30];
+    optional string hunpai_cache_srcids = 13[default = ""];
+    optional uint32 adv_ttl = 14[default = 30];
+    optional uint32 ums_key_ttl = 15[default = 3600];
+    optional uint32 brush_schedule_key_ttl = 16[default = 28800];
+    optional uint32 cuid_refresh_key_ttl = 17[default = 7200];
+    optional string cuid_refresh_cmatch_white_list = 18;
+    optional uint32 key_priority = 19[default = 0];
+    optional uint32 cuid_day_refresh_key_ttl = 20[default = 86400];
+    optional uint32 adv_cache_type = 21[default = 0];
+    repeated RedisSrcInfo redis_src_infos = 22;
+    optional uint32 cache_ttl = 23[default = 0];
+    optional uint32 bes_cache_empty_key_ttl = 24[default = 900];
+    optional uint32 beslite_cache_key_ttl = 25[default = 3600];
+    optional uint32 bes_realtime_query_ttl = 26[default = 3600];
+    option(yacl.yacl_conf_file) = true;
+};

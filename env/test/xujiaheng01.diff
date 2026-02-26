@@ -1,0 +1,66 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -u "DYNC_enable_realtime_redis:1"
+switches.conf -d "DYNC_bes_downgrade_filter"
+switches.conf -d "DYNC_buy_sell_tag_update"
+switches.conf -d "DYNC_buy_sell_fix_temp_v4"
+switches.conf -d "DYNC_buy_sell_bid_trunc_v2"
+switches.conf -d "DYNC_dynamic_trans_data_v1"
+
+besas_dict.conf -d "buy_sell_uid_tag"
+besas_dict.conf -d "bes_ocpc_bid_limit_dict_new"
+besas_dict.conf -d "userid_check_app_dict"
+besas_dict.conf -d "dynamic_component_dict"
+
+trochi_index/trochi_index_1249.conf -d "trochi_index[index=1249].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1250.conf -d "trochi_index[index=1250].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1251.conf -d "trochi_index[index=1251].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1288.conf -d "trochi_index[index=1288].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1293.conf -d "trochi_index[index=1293].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1301.conf -d "trochi_index[index=1301].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1378.conf -d "trochi_index[index=1378].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1408.conf -d "trochi_index[index=1408].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1511.conf -d "trochi_index[index=1511].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1527.conf -d "trochi_index[index=1527].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_1609.conf -d "trochi_index[index=1609].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3007.conf -d "trochi_index[index=3007].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3911.conf -d "trochi_index[index=3911].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3912.conf -d "trochi_index[index=3912].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3913.conf -d "trochi_index[index=3913].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3914.conf -d "trochi_index[index=3914].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3915.conf -d "trochi_index[index=3915].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3916.conf -d "trochi_index[index=3916].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3917.conf -d "trochi_index[index=3917].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_3918.conf -d "trochi_index[index=3918].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_4289.conf -d "trochi_index[index=4289].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5250.conf -d "trochi_index[index=5250].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5251.conf -d "trochi_index[index=5251].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5288.conf -d "trochi_index[index=5288].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5289.conf -d "trochi_index[index=5289].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5293.conf -d "trochi_index[index=5293].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5301.conf -d "trochi_index[index=5301].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5302.conf -d "trochi_index[index=5302].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5408.conf -d "trochi_index[index=5408].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5527.conf -d "trochi_index[index=5527].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_5609.conf -d "trochi_index[index=5609].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_8293.conf -d "trochi_index[index=8293].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_8301.conf -d "trochi_index[index=8301].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9288.conf -d "trochi_index[index=9288].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9300.conf -d "trochi_index[index=9300].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9303.conf -d "trochi_index[index=9303].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9306.conf -d "trochi_index[index=9306].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9307.conf -d "trochi_index[index=9307].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9308.conf -d "trochi_index[index=9308].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9997.conf -d "trochi_index[index=9997].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9998.conf -d "trochi_index[index=9998].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+trochi_index/trochi_index_9999.conf -d "trochi_index[index=9999].strategy_descriptions[name=filter].plugin_desc[plugin_name=applist_check_filter]"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_realtime_redis:0"
+
+[besas_data_diff]
+remove ./data/buy_sell_uid_tag.txt
+remove ./data/bes_ocpc_bid_limit_dict_new.txt
+remove ./data/userid_check_app_dict.txt
+remove ./data/dynamic_component_dict.txt

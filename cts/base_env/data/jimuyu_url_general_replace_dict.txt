@@ -1,0 +1,3 @@
+www.baidu.com	www.baidu1.com	0	7889158861	1
+www.baidu2.com/aaa	www.baidu3.com?x=1	0	7889158861	2
+www.baidu3.com	www.baidu1.com	0	7889158861	3

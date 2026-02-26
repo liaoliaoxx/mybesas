@@ -1,0 +1,8 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message BesDeviceEncConf {
+    repeated uint64 target_src = 1;
+    option(yacl.yacl_conf_file) = true;
+}

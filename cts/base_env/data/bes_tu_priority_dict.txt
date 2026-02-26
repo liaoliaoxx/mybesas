@@ -1,0 +1,10 @@
+672	6488653	qimaolist1	1	bc
+672	6141075	qimaolist1	2	bc
+672	6389679	qimaolist2	1	bc
+672	6389553	qimaolist2	2	bc
+672	6196278	qimaolist2	3	bc
+672	6531770	qimaolist3	1	bc
+672	6219112	qimaolist3	2	bc
+672	6139182	qimaolist4	1	bc
+672	6522270	qimaolist4	2	bc
+672	6522271	qimaolist4	4	bc

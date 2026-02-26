@@ -1,0 +1,12 @@
+import "xbox_option.proto";
+package feed.feedas.otpa;
+
+message AudienceTargetPackageItem {
+    required uint64 id              = 1;
+    required uint32 source_weight   = 2;
+};
+
+message AudienceTargetPackage {
+    repeated AudienceTargetPackageItem pkg_items = 1;
+    option (xbox.options).generate_xbox          = true;
+};

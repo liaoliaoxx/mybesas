@@ -1,0 +1,32 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message PaProdOptInfoConf {
+    // 版本id, 用于控制分流量的优化词表版本
+    optional uint32 prod_opt_exp_id = 1;
+    // 允许优化的mt_content key 白名单
+    repeated bytes opt_key_whitemap = 2;
+    // 允许优化的商品field白名单
+    repeated bytes opt_prod_field_whitemap = 3;
+
+    // 分类目标题模板词表版本, 默认版本为 0
+    optional uint32 prod_cate_title_tpl_version = 4 [default = 0];
+
+    // 需要判断图片替换条件的key, 例如, 用于控制特定场景下不做图片替换
+    repeated bytes conditinal_opt_img_key_whitemap = 5;
+
+    // 需要userid控制的key, 例如: title
+    repeated bytes need_userid_control_key_whitemap = 6;
+
+    // 商品类目在线改写词表版本
+    optional uint32 prod_categories_rewrite_version = 7 [default = 0];
+
+    // 商品分类目标题改写, score 阈值
+    optional float prod_cate_title_tpl_score_thr = 8 [default = 0];
+
+    // 慧图抠图模板, 词典版本
+    optional uint32 huitu_ic_tpl_dict_version = 9 [default = 0];
+
+    option(yacl.yacl_conf_file) = true;
+}

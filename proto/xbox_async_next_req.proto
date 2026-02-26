@@ -1,0 +1,12 @@
+import "xbox_option.proto";
+package feed.feedas.asyncreq;
+
+message HighQualityAdvItem {
+    required uint32 matchtype_bucketid = 1;
+    required uint64 winfoid = 2;
+};
+
+message Async_Req_Next{
+    repeated HighQualityAdvItem  async_req_next_list = 1;
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message BesThirdAdxAdcpmRatio {
+    optional bytes app_sid = 1;
+    optional bytes tu = 2;
+    optional float ad_cpm_ratio = 3[default = 0.6];
+    option(xbuiltin.xkey) = "app_sid, tu";
+}

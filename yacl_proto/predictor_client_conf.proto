@@ -1,0 +1,22 @@
+import "yacl-options.proto";
+package feed.feedas.conf;
+
+message ModelConf {
+    required string model_name = 1[(yacl.key) = true];
+    required string module_name = 2;
+    required string cmd = 3;
+    optional uint32 package_size = 4[default = 10];
+    repeated string query_schema = 5;
+    repeated string pair_schema = 6;
+    repeated string style_schema = 7;
+};
+
+message PhaseConf {
+    required string phase_name = 1[(yacl.key) = true];
+    repeated ModelConf model = 2;
+};
+
+message PredictorConf {
+    repeated PhaseConf phase = 1;
+    option(yacl.yacl_conf_file) = true;
+};

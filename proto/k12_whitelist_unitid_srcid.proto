@@ -1,0 +1,21 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message K12WhitelistUnitidSrcid {
+    optional uint64 unit_id = 1;
+    optional uint32 src_id = 2;
+    option(xbuiltin.xkey) = "unit_id, src_id";
+};
+
+message K12flqUseridWhitelist {
+    optional uint32 user_id = 1;
+    option(xbuiltin.xkey) = "user_id";
+};
+
+message K12FLExpInfo { 
+    optional uint32 user_id = 1;
+    optional string exp_ids = 2; // use , split 
+    option(xbuiltin.xkey) = "user_id";
+};
+

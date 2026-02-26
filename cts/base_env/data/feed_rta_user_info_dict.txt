@@ -1,0 +1,66 @@
+7a60de63a6f97017c69caf8259930a4f	http://rta.umeng.com/baidu/getdata	60	0	[	10101	10102	10103	]	1	3600	1	1	0	0		0	0	1
+477112aed54deff31a57e99b8d808140	https://public-api.data.mgtv.com/sdk/baidu-rta?token=WhljdtDyLciBBxN7yJlowYGQJKa3Hdqw	60	0	[	]	1	3600	1	1	0	0		0	0	1
+4c5f0d86816992e198292f1fcd86cef3	https://apprta.58.com/baidu/rta/notice	60	0	[	]	1	3600	1	1	0	0		0	0	1
+992287207de0b62f27533e812ef959e3	https://promotion-partner.kuaishou.com/rest/n/rta/baidu	60	0	[	]	1	900	1	1	0	0		0	0	1
+17170e39ac16bf5d31e604c941aaf388	http://sofire.baidu-int.com/rtad/query/31568399	60	0	[	]	1	3600	1	1	0	0		0	0	1
+999e12f4ce43c75aa455806baeb63bb3	http://pdv.pinduoduo.com/api/pebble/baidu/rta	60	0	[	]	1	3600	1	1	0	0		0	0	1
+a290d62565b811de573ffa955e2b2566	https://bd.r.dadanzhu.cn/rta/bd/dhh/req.htm	60	0	[	15001	]	1	3600	1	1	0	0		0	0	1
+fbf9b6ff8694caf2f66609631892414c	http://baidurta.ata-t.com/api/rta/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+e2b3676e9658c6d7001417f28ec707e5	http://api.rta.durianclicks.com/rta/api?rta_type=baidu	60	0	[	1001	]	1	3600	1	1	0	0		0	0	1
+71661860d0dd255b27f29c222fb516ab	http://sofire.baidu-int.com/rtad/query/32326670	60	0	[	]	1	3600	1	1	0	0		0	0	1
+a2676fb10c9af095955fc49737a26520	http://ac.o2.qq.com/rtb/baidu_rta/bid_request?media_id=22322	60	0	[	]	1	3600	1	1	0	0		0	0	1
+e2fc8504c8e5c6245c4010378dfd9bea	https://bj-adpolicy.soulapp.cn/baidu/query	60	8	[	]	1	3600	1	1	0	0		0	0	1
+70867227fcc8666992554265749832c6	http://dsp.xiaohongshu.com/api/nebula/rta/v1/baidu/ad_info	60	0	[	2000000	2010014	2010100	2010728	2011428	2011500	2012800	2110014	2110100	2110728	2111428	2111500	2112800	5000000	6000000	]	1	3600	1	1	0	0		0	0	1
+344bf13ca3ad8f8d1f1df644def5d1e2	http://rta.biliapi.com/api/baidu_bidback	60	0	[	11112	11113	11115	11116	3600	]	1	1800	1	1	0	0		0	0	1
+be5bc56fd465ef7c9ea1a5972128ff8a	http://line3-adscore-api.biligame.net/rta/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+a772a0eee7bc744a0df20fe3f8752335	https://vud.video.qq.com/rta/baidu	60	0	[	10002	10003	10004	10005	10006	10008	]	1	0	1	1	0	0		0	0	1
+2578aa24e5decf1a0bb1e8a83272b692	http://sofire.baidu-int.com/rtad/query/31568402	60	0	[	]	1	3600	1	1	0	0		0	0	1
+a57f37405d4af48311bb3b93e5816c98	https://www.dxmbaoxian.com/baidu/rta	60	0	[	]	1	3600	1	1	0	1		0	1	1
+843f5af231beb459f8af9ab6ac59cacf	http://sofire.baidu-int.com/rtad/query/31511354	60	0	[	]	1	3600	1	1	0	0		0	0	1
+e9e5f4ab45aaab715f69946052203372	http://sofire.baidu-int.com/rtad/query/29203927	60	0	[	]	1	0	1	1	0	0		0	0	1
+5f775282c3233b48445428b36c62fffa	https://adsrta.tianyancha.com/ads_rta/baidu/	60	0	[	]	1	3600	1	1	0	0		0	0	1
+12ecb3bbb6f201fb765711d3d98ad7b0	https://dsp.dianping.com/api/dpp/baidu	60	0	[	10000	30000	40000	]	1	3600	1	1	0	0		0	0	1
+70afe1fd210d0ba19af6683f995db6e9	https://mkt-rta-baidu-api.tuhu.cn/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+640f783eb762de9e2f3e19677ec5f3fc	http://rta1.yy.com:9000/rta_baidu	60	0	[	10361	10362	]	1	3600	1	1	0	0		0	0	1
+a565316813d50bcd0747cb8cb93fe700	http://m.kuaishou.com	60	0	[	]	1	3600	1	1	0	0		0	0	1
+51fac91a7a85d13de02b68d76ce6b3e4	http://sofire.baidu-int.com/rtad/query/31712672	60	0	[	]	1	0	1	1	0	0		0	0	1
+9a486154f54c5000f03e137ad1697927	https://gdtrtbdsp.meituan.com/rta?rta_site_param=baidu_rta	60	0	[	1000851	]	1	3600	1	1	0	0		0	0	1
+4fe86305b78dd92deef6fe7cb74f369b	http://rta.mediaget.cn/rta/bdTbRta	60	0	[	]	1	3600	1	1	0	0		0	0	1
+1c734325047dd46dd0416028ba443546	http://taobao.usergrowth.dhh.delivery.batchask	60	0	[	]	1	3600	1	1	0	0		0	0	1
+4de5dcb6e9c09947627ea1196f5e712e	http://rta.baidu.adxmax.com/2.0/ack/baidu	60	0	[	2	3	]	1	3600	1	1	0	0		0	0	1
+b5cf97cf894d70b3e99621c9eb862df5	uts.baidu.com/rta/bes/mbd	60	0	[	]	1	3600	1	1	0	0		0	0	1
+ff8e86a0a99ababcbcf106a110b2293d	https://ugrta.3g.qq.com/v1/getBaiduRtaResult?output=proto2	60	0	[	]	1	1800	1	1	0	0		0	0	1
+bb71794cc11a7a36b199f8997679b6f4	https://ugapi.alipay.com/gateway.do?	60	0	[	]	1	3600	1	1	0	0		1	0	1
+bd5bfac22f43d31f6686f6ae9397ea6d	https://baidu-rta.wtzw.com/rta/exposure	60	0	[	100000	200001	200002	]	1	3600	1	1	0	0		0	0	1
+ca8b54dc1ff281000a6ace29a33c7e51	http://sofire.baidu-int.com/rtad/query/31159307	60	0	[	]	1	3600	1	1	0	0		0	0	1
+828c8d845e2853be6e303766fc3e71ad	http://rta.lianxinapp.com/v1/rta/baidu	60	0	[	100000	]	1	3600	1	1	0	0		0	0	1
+42b0054c5f928585120351f21bffce71	http://sofire.baidu-int.com/rtad/query/31661699	60	0	[	]	1	3600	1	1	0	0		0	0	1
+5e2e62646e92226d3392ad1df0496b98	http://gw.ug.1688.com/openapi/http/1/alibaba.integration.ad/com.alibaba.growth.rta.BaiduExchange/103654	60	0	[	]	1	600	1	1	0	0		0	0	1
+f7475392e37a7e58ccdc9231e56cb66c	https://mktrta.ppdai.com/v1/rta/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+65cd59b001ed48dc339710d71b9ee193	https://youku-dsp.youku.com/bdrta/bid	60	0	[	70001	70002	70003	70004	70005	70006	70007	70008	70009	70010	70011	70012	70013	]	1	3600	1	1	0	0		0	0	1
+d5ed3f2c6507e11b11d2ce624bbe9d01	http://d-rta.vtd.vip.com/rta/Id4N2hDB/v1	60	0	[	]	1	3600	1	1	0	0		0	0	1
+f1818e344491c4cf9805ba9dee1d3a40	https://ugrta.html5.qq.com/rta/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+91d216e3652d0e8b557a79b096558b2f	http://rta.o2.qq.com/rta/baidu?media_id=22322	60	0	[	107615	]	1	3600	1	1	0	0		0	0	1
+bc0437d0d18b630c041e4e25e2cb3d70	https://bombonera-dsp.taobao.com/cpm/baidu/ask	60	0	[	1	10300701	10300703	110300704	12	123456	13	14	17	18	19	19920218	2	20	22	23	25	26	27	28	29	3	30	4	7	8	9	]	1	3600	1	1	0	0		0	0	1
+f3d5be06dbc4d0ce8a3bde5dc3dc7228	http://sofire.baidu-int.com/rtad/query/31876544	60	0	[	]	1	3600	1	1	0	0		0	0	1
+9a86e00cfaa748502dc09be85c52f4ef	uts.baidu.com/rta/bes/new	60	0	[	]	1	3600	1	1	0	0		0	0	1
+df33d6ee99e1c9d614e6a5e29d87b0c4	http://106.12.225.66:8604/dxm.ad.RtaService.shoubai_rta	60	0	[	1	2	3	4	5	6	7	]	1	3600	1	1	0	1		0	1	1
+a731496469386473e42de8763add9907	https://opensouke.jd.com/rta/baidu/sk	60	0	[	123172914	125136216	125136217	125136220	125136221	125136224	125136228	]	1	3600	1	1	0	0		0	0	1
+469c72fae565bc39730484267ff478fb	http://rta.wfclive.cn/ad/openapi/rta/ask/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+4d5c94efe850d9c7c8072c63d1efd8d7	http://123.57.173.122:9999/user/rta	60	0	[	]	1	3600	1	1	0	0		0	0	1
+d1ea0b51a2514682a4ba0621585b5aa7	http://ope.tanx.com/baidu_rta	60	0	[	]	1	600	1	1	0	0		0	0	1
+74f1312650eb69a47ccaa3b632b6e6f0	http://syh3.zuoyebang.com/com/adapter/baidu	60	8	[	10701	]	1	3600	1	1	0	0		0	0	1
+1185e710b3a89f119bc0bb9e3b2fc9c2	https://cen-api.edm.weibo.cn/baidu/rta	60	0	[	]	1	3600	1	1	0	0		0	0	1
+f93d8323db78c249caaf884aae8d142f	http://rta.nutsta.cn/rta/baidu/issued	60	0	[	]	1	300	1	1	0	0		0	0	1
+ebde41db0df348e986a556948dd6ddf8	http://8.136.233.4/adx/rtatest/xianyu/baidu.do	60	0	[	102	]	1	3600	1	1	0	0		0	0	1
+ae08e0892a0f226dd0e32ea93f339c22	http://rest.dsp.daikuan.360.cn/rta?exid=5	60	0	[	]	1	3600	1	1	0	0		0	0	1
+db7c9108bf1fe13a0efbbc7d6b22c2b8	https://harmony.immomo.com/rta/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+4fef4b7dc2265ba63e19abe50eb0604f	https://integralwall.baidu.com/integralwall/interact/rta	60	8	[	1	]	1	3600	1	1	0	0		0	0	1
+5e64864306d9b45e3c09dad6e286ffd5	http://baidurta.bxsnews.com/rta/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+4a5c9313b8414a1c88801220c9e453e9	http://growth-api.iqiyi.com/api/rta/silent/baidu?token=ada14118348b49eaa522e8e8ef7013ba	60	0	[	]	1	3600	1	1	0	0		0	0	1
+2fc038d7435663fc07ec56f0f7a05602	https://adserver.surge.alibaba.com/baiduUnion/ask	60	0	[	10700711	10700712	]	1	3600	1	1	0	0		0	0	1
+06e2edf1151558ba8db155aaa6de1659	uts.baidu.com/rta/bes/hk_new	60	0	[	]	1	3600	1	1	0	0		0	0	1
+521c517b9f78e5ac5dead14c7692678f	http://sofire.baidu-int.com/rtad/query/29203921	60	0	[	]	1	0	1	1	0	0		0	0	1
+cca354482594a8afecc7f2f059037362	http://sofire.baidu-int.com/rtad/query/31876563	60	0	[	]	1	3600	1	1	0	0		0	0	1
+e88dfb48dce4d9c4d9a03d08facd380a	http://rta-bid.ctrip.com/rta/baidu	60	0	[	]	1	3600	1	1	0	0		0	0	1
+5450c93b5e2978fa47a18ca2aa845819	https://rta.data.lianjia.com/rta/baidu	60	0	[	13115	]	1	3600	1	1	0	0		0	0	1

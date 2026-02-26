@@ -1,0 +1,21 @@
+import "yacl-options.proto";
+import "strategy_plugin_conf.proto";
+package feed.feedas;
+
+message PluginParamsDesc {
+    required uint32 index = 1[(yacl.key) = true];
+    required string src_list = 2;
+    optional string level_list = 3[default="0"];
+    optional PluginParams plugin_params = 4;
+};
+
+message PluginDesc {
+    required string plugin_name = 1[(yacl.key) = true];
+    repeated PluginParamsDesc plugin_params_desc = 4;
+};
+
+message StrategyPluginParamsConf {
+    repeated PluginDesc plugin_desc = 1;
+    option(yacl.yacl_conf_file) = true;
+    option (yacl.ovlexp_accelerate_array_depth) = 2;
+};

@@ -1,0 +1,14 @@
+import "yacl-options.proto";
+package feed.feedas;
+message IadAppTradeConf {
+    required uint32 appbit = 1[(yacl.key) = true];
+    optional string ios_appname = 2;
+    optional string ios_apptrade = 3;
+    optional string android_appname = 4;
+    optional string android_apptrade = 5;
+};
+message IadAppTradeListConf {
+    repeated IadAppTradeConf iad_app_trade_conf = 1;
+    option(yacl.ovlexp_accelerate_array_depth) = 2;
+    option(yacl.yacl_conf_file) = true; 
+};

@@ -1,0 +1,78 @@
+#ifndef APP_ECOM_FEED_FEEDAS_FEEDAS_STRATEGY_SMART_BID_H
+#define APP_ECOM_FEED_FEEDAS_FEEDAS_STRATEGY_SMART_BID_H 
+
+#include "remix_pub.h"
+#include "feedas_process_data.h"
+#include "feedas_adv_data.h"
+#include "strategy_plugin_conf.yacl.h"
+#include "strategy_plugin_dict.pb.h"
+#include "strategy_plugin_manager.h"
+#include "price.h"
+
+namespace feed {
+namespace feedas {
+
+typedef adv_list_t::iterator iterator;
+bool get_bid_ratio(
+		advt_data_t* adv,
+		const PluginParams* params,
+		float &bid_ratio);
+float set_video_adjust_ratio(const PluginParams* params, float union_video_adjust_ratio);
+bool calc_bes_virtual_adcpm(advt_data_t* adv_data);
+
+DECLARE_PLUGIN_FUNCTION(user_smart_bid)
+DECLARE_PLUGIN_FUNCTION(roiq_smart_bid)
+DECLARE_PLUGIN_FUNCTION(bes_ocpc_shallow_bid)
+DECLARE_PLUGIN_FUNCTION(bes_ocpc_iaa_remain_bid)
+DECLARE_PLUGIN_FUNCTION(besroiq_smart_bid)
+DECLARE_PLUGIN_FUNCTION(ocpc_bid)
+DECLARE_PLUGIN_FUNCTION(ocpc_smart_bid)
+DECLARE_PLUGIN_FUNCTION(bes_smart_bid)
+DECLARE_PLUGIN_FUNCTION(anti_virtual_bid)
+DECLARE_PLUGIN_FUNCTION(ocpc_deeproiq_bid)
+DECLARE_PLUGIN_FUNCTION(bes_user_adjust_bid)
+DECLARE_PLUGIN_FUNCTION(ocpc_deep_obid_pk)
+DECLARE_PLUGIN_FUNCTION(bes_ocpc_deep_obid)
+DECLARE_PLUGIN_FUNCTION(bes_remain_adjust_bid)
+DECLARE_PLUGIN_FUNCTION(bes_antiq_adjust_bid)
+DECLARE_PLUGIN_FUNCTION(bes_vvq_adjust_bid)
+DECLARE_PLUGIN_FUNCTION(calc_base_bid)
+DECLARE_PLUGIN_FUNCTION(base_bid_adjust)
+DECLARE_PLUGIN_FUNCTION(set_rrate_bid)
+DECLARE_PLUGIN_FUNCTION(reachq_threshold_filter)
+DECLARE_PLUGIN_FUNCTION(preconvq_bid_ratio)
+DECLARE_PLUGIN_FUNCTION(assistq_ecpc_bid_ratio)
+DECLARE_PLUGIN_FUNCTION(ctrq_ecpc_bid_adjust)
+DECLARE_PLUGIN_FUNCTION(reshow_adv_bid_adjust)
+DECLARE_PLUGIN_FUNCTION(feedpayq_bid_ratio)
+DECLARE_PLUGIN_FUNCTION(bes_feedpayq_bucket_bid_ratio)
+DECLARE_PLUGIN_FUNCTION(video_ratio_mul_to_plus)
+DECLARE_PLUGIN_FUNCTION(bes_assistq_bid_ratio)
+DECLARE_PLUGIN_FUNCTION(bid_ratio_by_assistq)
+DECLARE_PLUGIN_FUNCTION(liveroiq_bid_ratio)
+DECLARE_PLUGIN_FUNCTION(bes_boost_transfer)
+DECLARE_PLUGIN_FUNCTION(adjust_bid_by_user_type)
+DECLARE_PLUGIN_FUNCTION(limit_bid)
+DECLARE_PLUGIN_FUNCTION(bes_trunc_bid_by_bound)
+DECLARE_PLUGIN_FUNCTION(bes_trade_bid_trunc)
+DECLARE_PLUGIN_FUNCTION(bes_trunc_bid_by_bidtype)
+DECLARE_PLUGIN_FUNCTION(bes_boost_bid_support)
+DECLARE_PLUGIN_FUNCTION(appsid_crowd_bid_support)
+DECLARE_PLUGIN_FUNCTION(adjust_bid_by_age)
+DECLARE_PLUGIN_FUNCTION(adjust_bid_by_region)
+DECLARE_PLUGIN_FUNCTION(adjust_bid_by_region_operator)
+DECLARE_PLUGIN_FUNCTION(program_idea_bid_support)
+DECLARE_PLUGIN_FUNCTION(iap_vote_bid_support)
+DECLARE_PLUGIN_FUNCTION(bes_ocpc_bid_ratio_support)
+DECLARE_PLUGIN_FUNCTION(bes_pv_brush_adpcm_bid_ratio)
+DECLARE_PLUGIN_FUNCTION(bes_bid_trunc)
+DECLARE_PLUGIN_FUNCTION(bes_ov_compet_boost)
+DECLARE_PLUGIN_FUNCTION(bes_huawei_compet_boost)
+DECLARE_PLUGIN_FUNCTION(bes_tu_user_adcpmdividbarrel_new)
+DECLARE_PLUGIN_FUNCTION(bes_media_accelerate_coldboost_plugin_new)
+DECLARE_PLUGIN_FUNCTION(bes_bid_exit)
+DECLARE_PLUGIN_FUNCTION(adjust_bid_by_q_buk)
+DECLARE_PLUGIN_FUNCTION(bes_iaa_freq_crowd_adjust)
+} // namespace feedas
+} // namespace feed
+#endif

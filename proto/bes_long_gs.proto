@@ -1,0 +1,22 @@
+import "xbox_option.proto";
+package feed.feedas.bes_long_gs;
+
+message BesLongGs {
+    optional bytes clk_session_cmatch = 1;
+    optional bytes clk_session_trade2 = 2;
+    optional bytes clk_session_entity = 3;
+    optional bytes clk_session_brand = 4;
+    optional bytes clk_session_cate2 = 5;
+    optional bytes clk_session_actor_seller = 6;
+    optional bytes cv_session_cmatch = 7;
+    optional bytes cv_session_trade2 = 8;
+    optional bytes cv_session_entity = 9;
+    optional bytes cv_session_brand = 10;
+    optional bytes cv_session_cate2 = 11;
+    optional bytes cv_session_actor_seller = 12;
+    optional bytes cv_session_cv_type = 13;
+
+    option (xbox.options).generate_xbox = true;
+}
+
+

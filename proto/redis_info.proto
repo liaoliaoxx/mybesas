@@ -1,0 +1,107 @@
+package redis;
+import "predictor_interface.proto";
+
+message RedisItem {
+    required uint64 timestamp = 1;
+    repeated uint64 idea_id = 2;
+    repeated uint64 unit_id = 3;
+};
+
+message RedisInfo {
+    repeated RedisItem redis_item = 1;
+};
+
+message QRedisItem {
+    required uint64 timestamp = 1;
+    optional uint64 unit_id = 2;
+    optional uint64 idea_id = 3;
+    optional uint64 orig_ctrq = 4; // orig_ctrq
+    optional uint64 deeproiq = 5; // deeproiq
+    optional uint64 orig_roiq = 6; // orig_roiq
+    optional uint64 eplayq = 7;
+};
+
+message QRedisInfo {
+    repeated QRedisItem filter_redis_item = 1;
+    repeated QRedisItem qcache_redis_item = 2;
+};
+
+message UmsInfo {
+    optional bytes feed_attention_short_attentions = 1;
+    optional bytes feed_attention_statics = 2;
+    optional bytes feed_primary_category = 3;
+    optional bytes feed_secondary_category = 4;
+    optional bytes feed_news_style_super = 5;
+    optional bytes feed_attention_dislike = 6;
+    optional bytes feed_attention_video = 7;
+    optional bytes feed_video_category = 8;
+    optional bytes feed_video_sub_category = 9;
+    optional bytes feed_attention_short_attentions2 = 10;
+    optional bytes feed_attention_video2 = 11;
+    optional uint32 ums_advanced_user = 12;
+    optional bytes feed_attention_short_attentions_new = 13;
+    optional bytes feed_attention_short_dislike_attention_new = 14;
+    optional bytes feed_attention_statics_new = 15;
+    optional bytes feed_primary_category_new = 16;
+    optional bytes feed_secondary_category_new = 17;
+    optional bytes feed_news_style_super_new = 18;
+    optional bytes feed_attention_video_new = 19;
+    optional bytes feed_video_category_new = 20;
+    optional bytes feed_video_sub_category_new = 21;
+    optional bytes feed_attention_short_recent_click_new = 22;
+    optional bytes bdapp_activity_video_wtype = 23;
+    optional bytes lite_taskuser_is_active_df = 24;
+    optional int32 lite_taskuser_is_new = 25;
+    optional bytes bdapp_activity_fuwtype = 26;
+};
+
+message RedisDetailPageTitle {
+    required uint64 ideaid = 1;
+    required uint32 matchtype = 2;
+    required uint64 winfoid = 3;
+    required uint32 bucket = 4;
+};
+
+message RedisDetailPageTitleList {
+    repeated RedisDetailPageTitle redis_detail_page_title = 1;
+};
+
+message EntityZhuidaState {
+    required bytes entity = 1;
+    required uint64 timestamp =2;
+};
+
+message EntityZhuidaStateList {
+    repeated EntityZhuidaState zhuida_state = 1;
+};
+
+message PredictorCacheAdvItem {
+    optional uint64 timestamp_delay = 1[default=0];
+    optional uint64 com_idea_id = 2[default=0];
+    repeated feed.predictor.api.ResQuality result_qualities = 3;
+};
+
+message PredictorCacheModelItem {
+    optional string model_name = 1[default=""];
+    repeated PredictorCacheAdvItem adv_items = 2;
+};
+
+message PredictorCachePhaseItem {
+    optional string phase_name = 1[default=""]; //phase名
+    repeated PredictorCacheModelItem model_items = 2;
+};
+
+message PredictorCacheRedisItem {
+    optional uint64 last_update_timestamp_sec = 1[default=0];
+    repeated PredictorCachePhaseItem phase_items = 2;
+};
+
+message BesRealTimeQueryItem {
+    optional bytes query = 1;
+    optional bytes tu = 2;
+    optional uint64 search_time = 3;
+}
+
+message BesRealTimeQueryList{
+    repeated BesRealTimeQueryItem bes_realtime_query_item = 1;
+}

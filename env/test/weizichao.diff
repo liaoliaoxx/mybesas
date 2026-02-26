@@ -1,0 +1,13 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -u "DYNC_enable_parse_bes_noval_title:1"
+switches.conf -u "DYNC_enable_parse_bes_noval_category:1"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_parse_bes_noval_title:0"
+switches.conf -u "DYNC_enable_parse_bes_noval_category:0"
+
+
+[besas_data_diff]
+

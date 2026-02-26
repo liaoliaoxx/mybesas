@@ -1,0 +1,11 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -u "DYNC_enable_bes_vvq_seek:1"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_enable_bes_vvq_seek:0"
+
+
+[besas_data_diff]
+

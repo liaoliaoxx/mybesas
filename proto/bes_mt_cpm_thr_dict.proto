@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message BesMtCpmThrDict {
+    required bytes key = 1;
+    required float video_cpm_thr = 2;
+    required float pic_cpm_thr = 3;
+    option (xbuiltin.xkey) = "key";
+};

@@ -1,0 +1,23 @@
+import "xbox_option.proto";
+package feed.feedas.bes_cuidbook;
+message BesCuidbook{
+    optional string game_pay_name = 1;
+    optional string game_pay_name_count = 2;
+    optional string game_pay_name_value = 3;
+    optional string game_pay_category = 4;
+    optional string game_clk_name = 5;
+    optional string game_clk_name_count = 6;
+    optional string game_clk_category = 7;
+    optional string game_activate_name = 8;
+    optional string game_activate_name_count = 9;
+    optional string game_activate_category = 10;
+    optional string game_query_name = 11;
+    optional string game_query_name_count = 12;
+    optional string game_query_category = 13;
+    optional string game_applist_name_install_longdays = 14;
+    optional string game_applist_name_install_longdays_count = 15;
+    optional string game_applist_category_install_longdays = 16;
+    optional string game_ry_fh_game_label_weight_longdays = 17;
+
+    option (xbox.options).generate_xbox = true;
+};

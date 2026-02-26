@@ -1,0 +1,1198 @@
+package xbm_stub;
+
+message UIDEmbedding {
+    optional bytes uid_embed = 1[default = ""];
+};
+
+message UserLevel {
+    required uint32 level = 1;
+}
+
+message IntentXboxItem {
+    required string intent = 1;
+    // optional int32 weight = 2;
+    // optional int32 branch = 3;
+};
+
+message IntentXbox {
+    repeated IntentXboxItem items = 1;
+};
+
+message IntentXboxMultiKeyItem {
+    required string intent = 1;
+    optional int32 weight = 2;
+    optional int32 branch = 3;
+};
+
+message IntentXboxMultiKey {
+    repeated IntentXboxMultiKeyItem items = 1;
+};
+
+message IntentXboxOld {
+    repeated bytes query = 1;
+};
+
+// message QueryTrade {
+//    required uint32 trade = 1;
+// };
+
+message QueryPackage {
+    repeated bytes query = 1;
+};
+
+message FeedCPMServer {
+    optional float acp = 1;
+    optional int32 tradeid = 2;
+};
+
+message LdaInfo {
+    optional int32 vector_id = 1;
+    optional double weight   = 2;
+};
+
+message XboxUserLdaAdVector {
+    repeated LdaInfo lda_info_list = 1;
+};
+
+message LdaInfoNews {
+    optional int32 vector_id = 1;
+    optional double weight   = 2;
+};
+
+message XboxUserLdaNewsVector {
+    repeated LdaInfoNews lda_info_news_list = 1;
+};
+
+message CookieBrandCtrq {
+    required float ctrq_ratio = 1;
+};
+
+message QueryToIntentsItem{
+    required bytes query = 1;
+    required double weight = 2;
+};
+
+message QueryToIntents {
+    repeated QueryToIntentsItem query_item = 1;
+};
+
+message OtpaPackageItem {
+    required uint64 id          = 1;
+    required double weight      = 2;
+    required uint32 source      = 3;
+};
+
+message OtpaPackage{
+    repeated OtpaPackageItem pkg_items       = 1;
+};
+
+message DeepIntentQUserVecProto {
+    repeated float weights = 1;
+}
+
+message FeedAdvSign {
+    repeated float adv_vector = 1;
+}
+
+message CuidChurnRatio {
+    required float churn_ratio = 1;
+}
+
+message CuidTimeOnline {
+    required uint32 time_online = 1;
+}
+
+message DeepIntentQQueryVecProto {
+    repeated float weights = 1;
+}
+
+message CookieTrade2Ctrq {
+    required float ctrq_ratio = 1;
+};
+
+message ReplaceWord {
+    optional bytes anti_sex       = 1;
+    optional bytes work_place     = 2;
+    optional bytes hot_game       = 3;
+    optional bytes close_person   = 4;
+    optional bytes money_scene    = 5;
+    optional bytes subway_station = 6;
+    optional bytes social_circle  = 7;
+    optional bytes mall           = 8;
+};
+
+message VideoOccasion {
+    required uint32 position_x      = 1;
+    required uint32 position_y      = 2;
+    required uint32 start_time      = 3;
+    required uint32 duration        = 4;
+    required uint32 type            = 5;
+};
+
+message VideoKeyword {
+    required bytes text             = 1;
+    required uint32 weight          = 2;
+    required uint32 source          = 3;
+}
+
+message UserAdsVector {
+    repeated float score = 1;
+}
+
+message VideoFeature{
+    repeated VideoOccasion occasions        = 1;
+    repeated VideoKeyword keywords          = 2;
+};
+
+message HaokanInterestItem {
+    required uint64 id      = 1;
+    required uint32 weight  = 2;
+};
+
+message HaokanInterestIds{
+    repeated HaokanInterestItem interest_ids  = 1;
+};
+
+message MedivhExtendedAttributeItem {
+    required bytes name = 1;
+    required bytes value = 2;
+}
+message MedivhIntentItem {
+    required uint32 trade = 1;
+    required bytes intent = 2;
+    required bytes entity = 3;
+    required double weight = 4;
+    repeated MedivhExtendedAttributeItem extention = 5;
+}
+
+message MedivhIntentArray{
+    repeated MedivhIntentItem intent_items = 1;
+}
+
+message MedivhIntentIdItem {
+    required uint32 trade = 1;
+    required bytes intent = 2;
+    required bytes entity = 3;
+    required float weight = 4;
+};
+
+message MedivhIntentIdArray {
+    repeated MedivhIntentIdItem intent_items = 1;
+};
+
+message AndersenJson {
+    required bytes img_json = 1;
+};
+
+message SessionLog {
+    optional uint64 ideaid = 1;
+    optional uint64 time = 2;
+};
+
+message UserSession{
+    repeated SessionLog sessionlog= 1;
+};
+
+message HighQualityAdvItem {
+    required uint32 matchtype_bucketid = 1;
+    required uint64 winfoid = 2;
+};
+
+message Async_Req_Next{
+    repeated HighQualityAdvItem  async_req_next_list = 1;
+};
+
+message BrandInfo {
+    required uint64 sign = 1;
+    required uint32 freq = 2;
+};
+
+message UserSessionBrand {
+    repeated BrandInfo brand_info = 1;
+};
+
+message VideoAdSemVec {
+    repeated bytes sem_vecs = 1;
+};
+
+message BesqProfile {
+    repeated bytes profile = 1;
+};
+
+message AudienceTargetPackageItem {
+    required uint64 id              = 1;
+    required uint32 source_weight   = 2;
+};
+	
+message AudienceTargetPackage {
+    repeated AudienceTargetPackageItem pkg_items = 1;
+};
+
+message FeedMtTrans {
+    required uint32 mt_id_ori = 1;
+    required uint32 mt_id_overwrite = 2;
+    required bytes mt_json_overwrite = 3;
+    required float discount_ratio = 4;
+    required uint32 is_cpv_mode = 5;
+    required uint32 is_filter = 6;
+    required float bid_discount_ratio =7;
+    required bytes android_version = 8;
+    required bytes ios_version = 9;
+};
+
+message CpmTradeResult {
+    required double cpm  = 1;
+    required int32 trade = 2;
+    optional double post_epvq = 3[default = 0.0];
+};
+
+message IdeaidMaterial{
+    repeated bytes material = 1;
+};
+
+message PosUserInfo {
+    required bytes user_info_content = 1;
+};
+
+message GameInterestQueryDict {
+    optional bytes query = 1;
+    optional uint64 num = 2;
+};
+
+message QuitSupportCuidDict {
+    repeated uint32 trade1 = 1;
+};
+
+message NovelScene {
+    optional uint64 gid = 1;
+    optional bytes penname = 2;
+    optional bytes site = 3;
+    optional bytes description = 4;
+    optional uint64 chaptercount = 5;
+    optional bytes category = 6;
+    optional bytes tagname = 7;
+    optional uint64 bookstatus = 8;
+    optional uint64 word_sum = 9;
+    optional uint64 price_status = 10;
+    optional uint64 book_type = 11;
+    optional bytes bookemb = 12;
+    optional bytes pretrain_emb1 = 13;
+    optional bytes pretrain_emb2 = 14;
+    optional uint64 placeholder1 = 15;
+    optional uint64 placeholder2 = 16;
+};
+
+message BesAttention {
+    optional string bes_refresh_state = 1;
+    optional string bes_refresh_count = 2;
+    optional string bes_category_profile = 3;
+    optional string bes_site_profile = 4;
+    optional string bes_feed_attention_video = 5;
+    optional string bes_feed_attention_short_attentions = 6;
+    optional string bes_realtime_total_status = 7;
+    optional string bes_realtime_ideaid_status = 8;
+    optional string bes_realtime_mtid_status = 9;
+};
+
+message BesClkConvProfile {
+    optional string bes_clk_conv_profile_day30 = 1;
+    optional string bes_clk_conv_profile_day7 = 2;
+    optional string dev_entity_clk_1m_cate_profile = 3;
+    optional string dev_entity_cv_1m_cate_profile = 4;
+    optional string dev_entity_clk_1m_profile = 5;
+    optional string dev_entity_cv_1m_profile = 6;
+    optional string bes_address_level = 7;
+};
+
+message BesMtjProfile {
+    optional string bes_mtj_title_term_7day_profile = 1;
+    optional string bes_k_entity = 2;
+    optional string bes_k_root_cate = 3;
+    optional string bes_k_leaf_cate = 4;
+};
+
+message BesInterestedTerm {
+    optional string clks_pattern = 1;
+    optional string main_interest_2day = 2;
+    optional string general_interest_2day = 3;
+    optional string main_interest_7day = 4;
+    optional string general_interest_7day = 5;
+    optional string main_interest_14day = 6;
+    optional string general_interest_14day = 7;
+    optional string main_interest_30day = 8;
+    optional string general_interest_30day = 9;
+};
+
+message DevIdGameProfile {
+    optional bytes game_query_profile = 1[default = "-"];
+    optional bytes game_title_profile = 2[default = "-"];
+    optional bytes gt_game_profile = 3[default = "-"];
+    optional bytes game_tag_profile = 4[default = "-"];
+    optional bytes mtj_title_profile = 5[default = "-"];
+    optional bytes entity_profile = 6[default = "-"];
+    optional bytes tieba_profile = 7[default = "-"];
+    optional bytes game_attention = 8[default = "-"];
+};
+
+message BesMtTransformMaterial {
+    repeated bytes url = 1;
+    repeated bytes csid = 2;
+    required uint32 image_type = 3;
+    required uint32 mt_id = 4;
+    required bytes posterior_info = 5;
+    required bytes ext_info = 6;
+};
+
+message OpenscreenMtTransformMaterial {
+    required uint32 mt_id = 1;
+    required uint32 width = 2;
+    required uint32 height = 3;
+    required string pic_url = 4;
+    required string video_url = 5;
+};
+
+message MaterialContent{
+        required bytes material = 1;
+};
+
+message ExitAdInfo {
+    required bytes id = 1;
+    required uint32 id_type = 2;
+};
+
+message UserPreferenceAdInfoDict {
+    repeated ExitAdInfo exit_ad_info = 1;
+};
+
+message AdVectorCos {
+    required float cos = 1;
+}
+
+message AdVectorInnerProc {
+    required float ctr_innerproc = 1;
+    required float cvr_innerproc = 2;
+};
+
+message DynamicAdsContent {
+    required bytes content_json = 1;
+};
+
+message ele_info {
+    optional bytes ele_sign = 1;
+    optional uint64 title_sign = 2;
+    optional bytes csid = 3;
+    optional uint64 video_sign = 4;
+    optional uint32 eshow = 5;
+    optional uint32 click = 6;
+    optional uint32 mt_id = 7;
+    optional uint32 pic_set = 8;
+    optional float cvr = 9;
+    optional uint32 stage = 10;
+};
+message PcEeMtNew {
+    repeated ele_info prog_title_info = 1;
+    repeated ele_info prog_video_info = 2;
+    repeated ele_info prog_pic_info = 3;
+    repeated ele_info prog_comb_info = 4;
+};
+
+message ImageInfo {
+    required bytes csid         = 1;
+    required bytes url          = 2;
+    required uint32 ver         = 3;
+    required uint32 pos         = 4;
+    required uint32 src         = 5;
+    required bytes ext_info     = 6;
+};
+
+message DynamicImageContent {
+    repeated ImageInfo img_info = 1;
+}
+
+message ImageInfoFea {
+    repeated bytes image_fea = 1;
+};
+
+message AdvAttention {
+    required bytes adv_attention = 1;
+};
+
+message LongTermFeaXbox {
+    repeated bytes fea = 1;
+};
+
+message IdeaHistoricalInfo {
+    required int64 display_num = 1;
+};
+
+message AttentionItem {
+    optional string att_term = 1;
+    optional float weight = 2;
+    optional float score = 3;
+    optional uint64 shows_num = 4;
+    optional uint64 shows_timestamp = 5;
+    optional uint64 click_num = 6;
+    optional uint64 click_timestamp = 7;
+    optional uint64 last_click_show_num = 8;
+    optional uint64 cur_total_show = 9;
+    optional uint32 sum_show_bid = 10;
+    optional uint32 sum_click_bid = 11;
+};
+
+message UserModelAttention {
+    optional uint64 update_time = 1;
+    repeated AttentionItem att_set = 2;
+};
+
+message AdcpmFeaInfo {
+    required float fea_ratio = 1;
+}
+
+message AdClkSeq {
+    required bytes trade2_clk_seq = 1;
+    required bytes brand_clk_seq = 2;
+    required bytes word_clk_seq = 3;
+};
+
+message SdkApplist {
+    repeated uint64 applist = 1;
+};
+
+message OcpcFavorInfo {
+    required uint32 cuid_tag_id = 1;
+    required float favor_bid_ratio = 2;
+}
+
+message OcpcGameFavorCuidInfo {
+    repeated OcpcFavorInfo ocpc_favor_info = 1;
+}
+message TiebaBrandInfo {
+    required uint64 sign = 1;
+    required double weight = 2;
+};
+
+message BrandWeight {
+    repeated TiebaBrandInfo brand_info = 1;
+};
+
+message TiebaCuidIgnoreAds {
+    required bool tag = 1;
+};
+
+message HaokanCuidTag {
+    required uint32 tag = 1;
+};
+
+message UserVector {
+    optional int32 idx = 1;
+    optional float weight = 2;
+};
+
+message FeedUserqRes {
+    required int32 vec_len = 1;
+    repeated UserVector user_vector = 2;
+    optional int32 cvr_vec_len = 3;
+    repeated UserVector cvr_user_vector = 4;
+};
+
+message BesUserVector {
+    optional int32 idx = 1;
+    optional float weight = 2;
+};
+
+message BesUserqRes {
+    repeated float user_vector = 1;
+};
+
+message CliqueGraphUserqRes {
+    repeated float user_vector = 1;
+    repeated bytes similar_users = 2;
+    repeated uint32 user_tags = 3;
+    repeated bytes user_labels = 4;
+    repeated uint32 user_profiles = 5;
+};
+
+// ǿ�źű�ǩ�����ڷֲ㴥����
+message HierarchyTriggerSignals {
+    optional bytes signal_type = 1;
+    repeated bytes signals = 2;
+};
+
+// ��׬��ص�ͳ������
+message WangzhuanStatistics{
+    optional uint32 app_inst_num = 1;                               // ��׬app��װ����
+    optional uint32 app_act_num_in7days = 2;                        // ��׬app��7���Ծ����
+    optional uint32 app_act_num_in30days = 3;                       // ��׬app��30���Ծ����
+    optional uint32 app_act_days_in7days = 4;                       // ��׬app��7���ж������л�Ծ
+    optional uint32 app_act_days_in30days = 5;                      // ��׬app��30���ж������л�Ծ
+    optional uint32 app_act_minutes_in7days_from_media_req = 6;     // ��׬app��7���ڻ�Ծʱ��(����)     
+    optional uint32 app_act_minutes_in30days_from_media_req = 7;    // ��׬app��30���ڻ�Ծʱ��(����)    
+    optional uint32 app_act_hours_in7days_from_media_req = 8;       // ��׬app��7�����ж���Сʱ�л�Ծ   
+    optional uint32 app_act_hours_in30days_from_media_req = 9;      // ��׬app��30�����ж���Сʱ�л�Ծ  
+    optional uint32 app_act_minutes_in7days_from_jingyu = 10;       // ��׬app��7���ڻ�Ծʱ��(����)     
+    optional uint32 app_act_minutes_in30days_from_jingyu = 11;      // ��׬app��30���ڻ�Ծʱ��(����)    
+    optional uint32 app_act_hours_in7days_from_jingyu = 12;         // ��׬app��7�����ж���Сʱ�л�Ծ   
+    optional uint32 app_act_hours_in30days_from_jingyu = 13;        // ��׬app��30�����ж���Сʱ�л�Ծ  
+};
+
+message UserUnderstandSignal {
+    optional uint32 first_pv_date = 1;                              // �豸��һ�ι�����pv�����ڣ���1970��1��1��0��ļ����������0��ձ�ʾδ֪��
+    optional uint32 last_pv_date = 2;                               // �豸���һ�ι�����pv�����ڣ���1970��1��1��0��ļ����������0��ձ�ʾδ֪��
+    repeated WangzhuanStatistics wangzhuan_statistics = 3;          // ��׬��ص�ͳ�����ݣ����һ��Ԫ����Ч��
+    repeated HierarchyTriggerSignals hierarchy_trigger_signals = 4; // �ֲ㴥���źš�
+};
+
+message ActiveBlacklist {
+    repeated uint32 userids = 1;
+}
+
+message EshowFreqControlCrowds {
+    optional uint32 eshow_freq_cnt = 1;
+}
+
+message BesIaaFreqCrowd {
+    optional uint64 shuaci_pv = 1;
+}
+
+message BesInterestItem {
+    required uint64 id      = 1;
+    required uint32 weight  = 2;
+    optional uint32 source = 3;
+};
+
+message BesInterestIds {
+    repeated BesInterestItem interest_ids  = 1;
+};
+
+message NovelDynamicInterval {
+    repeated bytes interval = 1;
+};
+
+message UserRichqRatio {
+    required float richq_ratio = 1;
+    optional uint32 source = 2;
+};
+
+message Title2Vec{
+    repeated float score = 1;
+};
+
+message SsgEshowItem {
+    required uint32 ssg = 1;
+    required uint64 last_eshow_time = 2;
+    required uint32 eshow_count = 3;
+};
+
+message CuidPostCtrGroup {
+    required uint32 cuid_group_id = 1;
+};
+
+message UserIntentionQueryItem {
+    required bytes entity = 1;
+    required float click = 2;
+    required uint32 click_timestamp = 3;
+}
+
+message UserIntentionQueryList {
+    repeated UserIntentionQueryItem user_intention_query_items = 1;
+}
+
+message UserIntentionQuery2Entity {
+    repeated bytes query_entities = 1;
+}
+
+message cuidRefreshPred	{
+    required uint32 pred = 1;
+}
+
+message ShantouPaadrest {
+    required bytes content = 1;
+    required bytes field_metas = 2;
+    required bytes image_metas = 3;
+    optional int32 flag = 4 [default=1];
+    optional bytes huitu_videos = 5;
+}
+
+message ShantouPaadrestNew {
+    repeated bytes key_name = 1;
+    repeated int32 value_index = 2 [packed = true];
+    repeated bytes values = 3;
+    optional bytes field_metas = 4;
+    optional bytes image_metas = 5;
+    optional int32 flag = 6 [default=1];
+    optional bytes huitu_videos = 7;
+}
+
+message StoreInfoXboxSchema {
+    required uint64 store_id = 1; // key
+    required bytes content = 2;
+    required uint32 flag = 3; // 0:��Ч��1����Ч
+}
+
+message PcWindowTrans {
+    optional string url = 1;
+    optional uint32 mtid = 2;
+}
+
+message RoiqFeaIdMapping {
+    optional uint32 mp_userid = 1;
+    optional uint64 mp_planid = 2;
+    optional uint64 mp_unitid = 3;
+    optional uint64 mp_ideaid = 4;
+    optional uint32 mp_transid = 5;
+    optional uint32 mp_mtid = 6;
+    optional string mp_brand = 7;
+    optional string mp_title = 8;
+}
+
+message V2hMaterial {
+    required string poster_ext = 1;
+    required uint64 csid_ext = 2;
+    required uint64 csid = 3;
+    required string bottom_pic = 4; 
+    required uint32 cover_tag = 5[default=1]; 
+    required float width_heigth_ratio = 6; 
+    required float right_margin_ratio = 7;
+    required float start_clip_ratio = 8;
+    required float end_clip_ratio = 9;
+};
+
+message AgileFeedbackControlItem {
+    enum AgileFeedbackControlType {
+        AFCT_IDEAID = 1;
+        AFCT_UNITID = 2;
+        AFCT_PLANID = 3;
+        AFCT_USERID = 4;
+        AFCT_BRAND_SIGN = 5;
+        AFCT_ENTITY_SIGN = 6;
+        AFCT_MEG_TRADE1 = 7;
+    }
+
+    optional uint32 control_type = 1;
+    optional uint64 control_id = 2;
+    optional uint32 agile_feedback_bitmap = 3;
+}
+
+message AgileFeedbackControl {
+    repeated AgileFeedbackControlItem agile_feedback_control_items = 1;
+}
+
+message LiveGoodsInfo {
+    optional bytes goods_id = 1[default = ""];
+}
+
+message LiveRoom {
+    optional uint64 live_room_id = 1[default = 0];
+    optional bytes live_room_anchor_id = 2[default = ""];
+    optional uint64 live_room_start_time = 3[default = 0];
+    optional bytes live_room_title = 4[default = ""];
+    optional uint64 live_room_watch_num = 5[default = 0];
+    optional uint64 live_room_living_time = 6[default = 0];
+    optional uint32 live_room_max_watch_num = 7[default = 0];
+    optional uint32 live_room_cmt_num = 8[default = 0];
+    optional uint32 live_room_like_num = 9[default = 0];
+    optional uint32 live_room_tbean_num = 10[default = 0];
+    optional uint32 live_room_order_num = 11[default = 0];
+    optional uint32 live_room_pay_num = 12[default = 0];
+    optional uint64 live_room_order_gmv = 13[default = 0];
+    optional uint64 live_room_pay_gmv = 14[default = 0];
+    optional uint32 live_room_share_num = 15[default = 0];
+    optional uint32 live_room_collect_num = 16[default = 0];
+    optional uint32 live_room_show = 17[default = 0];
+    optional uint32 live_room_click = 18[default = 0];
+    repeated LiveGoodsInfo goods_info_list = 19;
+    optional uint32 live_status = 20[default = 1];
+    //��չ�ֶ� json��ʽ (���������ֶ�)
+    optional bytes live_ext = 21[default = ""];
+    //���Ͽ�id(nid)
+    optional bytes live_nid_id = 22[default = ""];
+    //ֱ������ ֱ������ 3yyֱ�� 1�㳡 0ý��
+    optional uint32 live_type = 23[default = 0];
+    //�������ͼ (1:1)�����㳡��Ч
+    optional bytes live_cover_high = 24[default = ""];
+    //���ߵ�thirdID ����b��ID
+    optional bytes author_third_id = 25[default = ""];
+    //ֱ��������
+    optional bytes author_display_name = 26[default = ""];
+    //ֱ�����ߵ�iconͷ��
+    optional bytes author_icon = 27[default = ""];
+    //ֱ�����ߵ�����
+    optional bytes author_sign = 28[default = ""];
+    //ֱ����rtmp��ʽ
+    optional bytes live_rtmp = 29[default = ""];
+    //ֱ����flv��ʽ
+    optional bytes live_flv  = 30[default = ""];
+    //ֱ����hls��ʽ
+    optional bytes live_hls = 31[default = ""];
+    //ֱ����������������0��ʾ������1��ʾ����
+    optional uint32 live_screen = 32[default = 0];
+    //ֱ������λ��
+    optional bytes live_location = 33[default = ""];
+    //ֱ�� һ�����࣬�ַ���
+    optional bytes live_tag = 34[default = ""];
+    //ֱ�� ��������,json����
+    optional bytes live_live_tag = 35[default = ""];
+    //ֱ�� feed��ǩ��json����
+    optional bytes live_feed_tag = 36[default = ""];
+}
+
+message Cmatch2BoostPvType {
+    optional uint32 cmatch = 1;
+    optional uint32 boost_pv_type = 2;
+}
+
+message BoostPvItem {
+    repeated Cmatch2BoostPvType cmatch2boost_pv_types = 1;
+};
+
+message VideoMmdict {
+    optional bytes title_mmdict = 1;
+    optional bytes video_mmdict = 2;
+}
+
+
+message DuxiaodianOrderOptimize {
+    required string search_key = 1;  // spuid��floating_detail_url������
+    required float floating_price = 2; // �۸�
+    required string floating_icon = 3; // ��ƷͼƬ
+    required string floating_title = 4; // ��Ʒ��
+    optional string floating_button_url = 5; // ��Ʒ����URL
+    optional string floating_detail_url = 6; // ��Ʒ����ҳURL
+    optional float floating_origin_price = 7; // ԭ��
+    optional string floating_subtitle = 8; // �Ż�ȯ�İ�
+    optional string floating_taglist = 9; // Ӫ����ǩ
+}
+
+message EplayIdeaid30days {
+    repeated uint64 ideaid_list_30days = 1;
+};
+
+message VideoIdeaidQuantMmdict {
+    optional bytes quant_category = 1;
+    optional bytes recent24h_quantid = 2;
+    optional bytes title_category = 3;
+    optional bytes recent30d_title_mmdict = 4;
+    optional bytes url_category = 5;
+    optional bytes recent30d_url_mmdict = 6;
+};
+
+message CreditAcgFeature {
+    required uint32 person_credit = 1;
+    required uint32 job_stable = 2;
+    required uint32 high_consumer = 3;
+    required uint32 bx_score_13 = 4;
+    required uint32 bx_score_10 = 5;
+    required uint32 wx_model_694 = 6;
+    required uint32 newuser = 7;
+    required uint32 za_fraud = 8;
+    required uint32 jiexin_score = 9;
+}
+
+message AssistUnionModelQ {
+    optional float q_value = 1;
+};
+
+message FeedGraphUserVec {
+    required int32 version              = 1;
+    required int32 dim                  = 2;   
+    repeated float weight               = 3; 
+}
+
+message VideoProfile7day {
+    required bytes history_shows_7day = 1;
+    required bytes history_fplays_7day = 2;
+    required bytes history_clks_7day = 3;
+    required bytes seqs_time_bucket_clk_7day = 4;
+    required bytes history_splays_7day = 5;
+    required bytes profile_hour_show_splay_7day = 6;
+    required bytes profile_time_bucket_show_clk_3day = 7;
+    required bytes profile_video_url_sign_show_clk_7day = 8;
+    required bytes profile_trade2_kuaihua_clk_7day = 9;
+    required bytes profile_mt_id_kuaihua_clk_7day = 10;
+    required bytes profile_brand_kuaihua_clk_7day = 11;
+    required bytes profile_hour_show_clk_7day = 12;
+    required bytes haokan_emb = 13; 
+}
+
+message EntityItem {
+    optional bytes entity = 1;
+    optional uint32 thr = 2;
+};
+message MegTradeItem {
+    optional uint32 trade2 = 1;
+    optional float thr = 2;
+};
+
+message UeThreshold {
+    repeated EntityItem entity_items = 1;
+    repeated MegTradeItem meg_trade_items = 2;
+};
+
+message BesBsAssistq {
+    repeated uint32 assistq = 1;
+}
+
+message UserHistoryClickResults {
+    repeated bytes query = 1;
+};
+
+message EntityAdvAggItem {
+    optional bytes key                      = 1;
+    optional float shows                    = 2;
+    optional float click                    = 3;
+    optional float conv                     = 4;
+    optional uint32 show_time               = 5;
+    optional uint32 click_time              = 6;
+    optional uint32 show_on_click           = 7;
+};
+
+message EntityAdvAggInfo {
+    repeated EntityAdvAggItem entity_agg_180days    = 1;
+};
+
+message BesAdClickEntityList {
+    optional EntityAdvAggInfo bes_ad_click_entity_list = 1;
+};
+
+message NovelWebpVideo {
+    required bytes resolution = 1;
+    required bytes aspect_ratio = 2;
+    required bytes key_frames = 3;
+    required bytes high_light_4s = 4;
+    required bytes high_light_4s_webp = 5;
+};
+
+message StyleOptimizationCtrq {
+    optional float ctrq = 1;
+};
+
+message CuidSequentialEvent {
+    optional uint32 show_list = 1[default = 0];
+    optional uint32 click_list = 2[default = 0];
+    optional uint32 conv_list = 3[default = 0];
+};
+
+message AdDevidMatchedTerm {
+    optional bytes matched_term_2day_bes = 1;
+    optional bytes matched_term_7day_bes = 2;
+    optional bytes matched_term_14day_bes = 3;
+    optional bytes matched_term_30day_bes = 4;
+    optional bytes matched_term_2day_mtj = 5;
+    optional bytes matched_term_7day_mtj = 6;
+    optional bytes matched_term_14day_mtj = 7;
+    optional bytes matched_term_30day_mtj = 8;
+};
+
+message GameCrowdItem {
+    required uint64 game_crowd_id = 1;
+};
+
+message AssistAttention {
+    repeated AssistItem items = 1;
+};
+
+message AssistItem {
+    optional bytes term = 1;
+    optional float weight = 2;
+    optional float score = 3;
+};
+
+message FeedECommerceDeepcfq {
+    optional int32 version              = 1;
+    optional int32 dim                  = 2;   
+    repeated float weight               = 3; 
+};
+
+message  BesLpSdkTimeProfile{
+    optional string cmatch_lptime_profile = 1;
+    optional string mt_id_lptime_profile = 2;
+    optional string rank_lptime_profile = 3;
+    optional string word_lptime_profile = 4;
+    optional string winfoid_lptime_profile = 5;
+    optional string userid_lptime_profile = 6;
+    optional string brand_lptime_profile = 7;
+    optional string company_lptime_profile = 8;
+    optional string trans_type_lptime_profile = 9;
+    optional string query_lptime_profile = 10;
+    optional string title_lptime_profile = 11;
+    optional string bidword_lptime_profile = 12;
+    optional string trade1_lptime_profile = 13;
+    optional string trade2_lptime_profile = 14;
+    optional string unitid_lptime_profile = 15;
+    optional string atid_lptime_profile = 16;
+    optional string wnettype_lptime_profile = 17;
+    optional string mining_type_lptime_profile = 18;
+    optional string feed_csid_lptime_profile = 19;
+    optional string video_id_lptime_profile = 20;
+    optional string program_adv_flag_lptime_profile = 21;
+    optional string feed_virtual_mt_ids_lptime_profile = 22;
+    optional string feed_ad_entity_tag_lptime_profile = 23;
+    optional string at_flag_lptime_profile = 24;
+    optional string adv_nst_info_lptime_profile = 25;
+};
+
+message BesCuidbook{
+    optional string game_pay_name = 1;
+    optional string game_pay_name_count = 2;
+    optional string game_pay_name_value = 3;
+    optional string game_pay_category = 4;
+    optional string game_clk_name = 5;
+    optional string game_clk_name_count = 6;
+    optional string game_clk_category = 7;
+    optional string game_activate_name = 8;
+    optional string game_activate_name_count = 9;
+    optional string game_activate_category = 10;
+    optional string game_query_name = 11;
+    optional string game_query_name_count = 12;
+    optional string game_query_category = 13;
+    optional string game_applist_name_install_longdays = 14;
+    optional string game_applist_name_install_longdays_count = 15;
+    optional string game_applist_category_install_longdays = 16;
+    optional string game_ry_fh_game_label_weight_longdays = 17;
+};
+
+
+message BesAtCuidbook{
+    optional string pay_name = 1;
+    optional string pay_name_count = 2;
+    optional string pay_category = 3;
+    optional string pay_name_value = 4;
+    optional string clk_name = 5;
+    optional string clk_name_count = 6;
+    optional string clk_category = 7;
+    optional string active_name = 8;
+    optional string active_name_count = 9;
+    optional string active_category = 10;
+    optional string query_name = 11;
+    optional string query_name_count = 12;
+    optional string query_name_category = 13;
+    optional string game_applist_name_install_longdays = 14;
+    optional string game_applist_name_install_longdays_count = 15;
+    optional string game_applist_category_install_longdays = 16;
+    optional string game_model_result_mohuan = 17;
+    optional string game_model_result_xianxia = 18;
+    optional string game_model_result_buyu = 19;
+    optional string game_model_result_celv = 20;
+    optional string game_model_result_chuanqi = 21;
+    optional string game_ry_fh_game_label_weight_longdays = 22;
+    optional string game_ry1q2q_pay_level_longdays = 23;
+    optional string game_gdt_result_pay_label_months = 24;
+    optional string game_gdt_result_pay_class_months = 25;
+    optional string game_name_app_stay_times = 26;
+    optional string game_name_app_stay_times_count = 27;
+    optional string game_cate_app_stay_times = 28;
+    optional string game_name_app_start_up = 29;
+    optional string game_name_app_start_up_count = 30;
+    optional string game_cate_app_start_up = 31;
+    optional string game_sdk_total_profile = 32;
+    optional string game_sdk_cmatch_profile = 33;
+    optional string game_sdk_trade_profile = 34;
+    optional string game_sdk_brand_profile = 35;
+    optional string game_sdk_apppkg_profile = 36;
+    optional string game_sdk_gamename_profile = 37;
+    optional string game_sdk_gametag_profile = 38;
+    optional string commerce_pay_name = 39;
+    optional string commerce_pay_name_count = 40;
+    optional string commerce_pay_category = 41;
+    optional string commerce_collect_name = 42;
+    optional string commerce_collect_name_count = 43;
+    optional string commerce_collect_category = 44;
+    optional string commerce_add_name = 45;
+    optional string commerce_add_name_count = 46;
+    optional string commerce_add_category = 47;
+    optional string novel_diaoqi_category = 48;
+    optional string novel_diaoqi_category_count = 49;
+    optional string novel_fans_category = 50;
+    optional string novel_fans_category_count = 51;
+    optional string novel_read_name = 52;
+    optional string novel_read_name_count = 53;
+    optional string novel_read_category = 54;
+    optional string ad_entity_category = 55;
+    optional string qimao_fea0 = 56;
+    optional string qimao_fea1 = 57;
+    optional string qimao_fea2 = 58;
+    optional string qimao_fea3 = 59;
+    optional string dxd_catelist = 60;
+    optional string history_query = 61;
+    optional string history_query_applist = 62;
+    optional string user_action_info = 63;
+};
+
+message BesAdEntity{
+    optional string ad_entity_category = 1;
+    optional string dxd_prod_cate1 = 2;
+    optional string dxd_prod_cate2 = 3;
+    optional string dxd_prod_name = 4;
+    optional string dxd_prod_price = 5;
+    optional string dxd_has_discounts = 6;
+    optional string ads_entity = 7;
+    optional string ads_cate = 8;
+    optional string shop_name = 9;
+    optional string seller_name = 10;
+    optional string prod_brand = 11;
+    optional string image_entity = 12;
+    optional string image_category_2rd = 13;
+    optional string image_category_3rd = 14;
+    optional string ocr_filter_text = 15;
+    optional string ocr_raw_text = 16;
+};
+
+message BesCtrqCacheAwareXbox {
+    optional sint64 show = 2;
+    optional sint64 click = 3;
+    optional sint32 pred = 4;
+    optional sint32 weight_lr_person = 5;
+    optional sint32 weight_lr_basic = 6;
+    repeated sint32 weight_mf = 7;
+};
+
+message BesCtrqCompLevelAwareXbox {
+    optional sint64 show = 2;
+    optional sint64 click = 3;
+    optional sint32 pred = 4;
+    optional sint32 weight_lr_person = 5;
+    optional sint32 weight_lr_basic = 6;
+    repeated sint32 weight_mf = 7;
+};
+
+message BesWinqAwareXbox {
+    optional sint64 show = 2;
+    optional sint64 click = 3;
+    optional sint32 pred = 4;
+    optional sint32 weight_lr_person = 5;
+    optional sint32 weight_lr_basic = 6;
+    repeated sint32 weight_mf = 7;
+};
+
+message BesShopXbox {
+    optional bytes bes_shop_bundle_id = 1;
+    optional bytes bes_shop_market_id = 2;
+    optional bytes bes_shop_app_name = 3;
+    optional bytes bes_shop_app_base_category = 4;
+    optional bytes bes_shop_app_download_num = 5;
+    optional bytes bes_shop_app_comment_score = 6;
+    optional bytes bes_shop_app_comment_count = 7;
+    optional bytes bes_shop_app_dev_name = 8;
+    optional bytes bes_shop_app_size = 9;
+    optional bytes bes_shop_is_sale = 10;
+};
+
+message BesUserActionData {
+    optional bytes visit_days = 1;
+    optional bytes visit_days_last_week = 2;
+    optional bytes visit_seq_last_week_by_weekday = 3;
+    optional bytes visit_seq_last_week_by_time = 4;
+    optional bytes visit_hours = 5;
+    optional bytes visit_hours_last_week = 6;
+    optional bytes visit_hours_holiday = 7;
+    optional bytes visit_hours_1day_ago_holiday = 8;
+    optional bytes visit_hours_1day_later_holiday = 9;
+    optional bytes top_freq_visit_hour = 10;
+    optional bytes top_freq_visit_weekday = 11;
+    optional bytes visit_hours_by_weekday = 12;
+    optional bytes data_date = 13;
+    optional bytes data_type = 14;
+};
+
+message BesUserAction {
+    optional bytes bes_user_action_info = 1;
+    repeated BesUserActionData user_action_data = 2;
+    optional bytes k_appsid_visit_count = 3;
+    optional bytes k_appsid_visit_days = 4;
+    optional bytes k_appsid_visit_days_last_week = 5;
+    optional bytes k_appsid_visit_hours = 6;
+    optional bytes k_appsid_visit_hours_last_week = 7;
+    repeated bytes k_appsid_visit_hours_by_weekday = 8;
+    optional bytes k_appsid_visit_gap_first_days = 9;
+    optional bytes k_appsid_visit_gap_last_days = 10;
+    optional bytes k_novel_visit_days = 11;
+    optional bytes k_novel_visit_hours = 12;
+    optional bytes k_shop_visit_days = 13;
+    optional bytes k_shop_visit_gap_last_days = 14;
+    optional bytes k_shop_visit_top_freq_hour = 15;
+    optional bytes watch_video_gap_first_day = 16;
+    optional bytes watch_pay_video_gap_first_day = 17;
+    optional bytes watch_video_gap_last_day= 18;
+    optional bytes watch_pay_video_gap_last_day= 19;
+    optional bytes watch_length_lw= 20;
+    optional bytes watch_pay_length_lw = 21;
+    optional bytes watch_length_lm = 22;
+    optional bytes watch_pay_length_lm = 23;
+    optional bytes watch_free_pay_days_lw = 24;
+    optional bytes watch_video_id_lm = 25;
+    optional bytes watch_video_id_lw = 26;
+    optional bytes watch_pay_video_days_lw = 27;
+    optional bytes watch_pay_video_days_lm = 28;
+    optional bytes gs_pay_userid_fea = 29;
+    optional bytes gs_pay_trade2_fea = 30;
+}
+
+message BesPlayProfile {
+    repeated bytes day3_profile_list = 1;
+    repeated bytes day7_profile_list = 2;
+    repeated bytes day30_profile_list = 3;
+};
+
+message BesAigcTitle {
+    repeated bytes title_list = 1;
+}
+
+message BesUserVisitAction {
+    optional bytes appsid_visit_count = 1[default = "-"];
+    optional bytes appsid_visit_days_last_week = 2[default = "-"];
+    optional bytes appsid_visit_hours_last_week = 3[default = "-"];
+    optional bytes appsid_top_freq_visit_hour = 4[default = "-"];
+    repeated bytes appsid_visit_hours_by_weekday = 5;
+    optional bytes appsid_visit_gap_first_days = 6[default = "-"];
+    optional bytes appsid_visit_gap_last_days = 7[default = "-"];
+    optional bytes novel_visit_days_last_week = 8[default = "-"];
+    optional bytes novel_visit_hours_last_week = 9[default = "-"];
+    optional bytes novel_visit_seq_last_week_by_time = 10[default = "-"];
+    optional bytes novel_visit_hours_by_weekday = 11[default = "-"];
+    optional bytes novel_visit_gap_first_days = 12[default = "-"];
+    optional bytes video_visit_hours_last_week = 13[default = "-"];
+    optional bytes online_earning_visit_hours_last_week = 14[default = "-"];
+    optional bytes shop_visit_days = 15[default = "-"];
+    optional bytes shop_visit_hours = 16[default = "-"];
+    optional bytes shop_visit_hours_last_week = 17[default = "-"];
+    repeated bytes other_visit_hours_by_weekday = 18;
+    optional bytes other_top_freq_visit_hour = 19[default = "-"];
+    optional bytes other_visit_gap_first_days = 20[default = "-"];
+    optional bytes trade_visit_count = 21[default = "-"];
+    optional bytes visit_list = 22[default = "-"];
+
+};
+
+message BesLongGs {
+    optional bytes clk_session_cmatch = 1;
+    optional bytes clk_session_trade2 = 2;
+    optional bytes clk_session_entity = 3;
+    optional bytes clk_session_brand = 4;
+    optional bytes clk_session_cate2 = 5;
+    optional bytes clk_session_actor_seller = 6;
+    optional bytes cv_session_cmatch = 7;
+    optional bytes cv_session_trade2 = 8;
+    optional bytes cv_session_entity = 9;
+    optional bytes cv_session_brand = 10;
+    optional bytes cv_session_cate2 = 11;
+    optional bytes cv_session_actor_seller = 12;
+    optional bytes cv_session_cv_type = 13;
+}
+
+message ModelVector {
+    optional bytes q_name = 1;
+    repeated float vector = 2;
+    optional bytes qtype = 3;
+};
+
+message BesRecallModelVector {
+    repeated ModelVector model_vector = 1;
+};
+
+message BesDeviceEntityList {
+    repeated uint64 entity_id = 1;
+};
+
+message YifangCrowdDeviceid {
+    repeated uint64 crowdid = 1; 
+}

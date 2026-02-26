@@ -1,0 +1,31 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+// key:图片增强在formal表里的字段
+// value:被替换的字段
+// 如key=optimizer.DI_IE_image,对应value=image
+message PaImageEnhancementConf {
+    optional bytes key                              = 1;
+    optional bytes value                            = 2;
+}
+
+message PaImageRenderConf {
+    required bytes service_url                      = 1;
+    required bytes algo                             = 2;
+    required uint32 algo_level                      = 3;
+    required bytes anti_fake                        = 4;
+    required bytes user_cdn_postfix_key             = 5;
+    required bytes cmatch_cdn_postfix_key           = 6;
+    required bytes service_url_huitu                = 7;
+    optional bytes service_url_huitu_video          = 8; // 动态视频生成URL前缀
+    optional bytes pa_video_url                     = 9; // 动态视频实际播放URL前缀
+
+    optional bytes dy_landing_url                   = 101;  // 动态落地页URL前缀
+
+    repeated PaImageEnhancementConf image_eh_confs    = 201;  // 图片增强配置
+
+    optional uint32 creative_exp_version            = 301;  // 动态创意实验版本号,通过爱迪生进行实验
+
+    option(yacl.yacl_conf_file) = true;
+}

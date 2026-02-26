@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BlackCuidTagListDict{
+    optional string cuid = 1;
+    optional uint32 tag = 2;
+    option (xbuiltin.xkey) = "cuid";
+}

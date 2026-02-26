@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas;
+
+message GameCrowdItem {
+    required uint64 game_crowd_id = 1;
+    option (xbox.options).generate_xbox = true;
+};

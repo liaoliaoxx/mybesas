@@ -1,0 +1,26 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message PCStrategyInfoDesc {
+    optional string strategy_name = 1;
+    optional double epsilon = 2 [default = 0.0];
+    optional uint32 confi_eshow = 3 [default = 0];
+    optional uint32 confi_click = 4 [default = 0];
+};
+
+message PCCmatchInfoDesc {
+    optional uint32 cmatch_id = 1;
+    optional string valid_mt_list = 2;
+    optional uint32 opt_strategy = 3 [default = 0];
+    repeated PCStrategyInfoDesc strategy_info = 4;
+};
+
+message ProgrammaticCreativeCmatchMtInfoDesc {
+    optional string valid_cmatch_list = 1;
+    repeated PCCmatchInfoDesc cmatch_info = 2;
+};
+
+message ProgrammaticCreativeCmatchMtInfoConf {
+    repeated ProgrammaticCreativeCmatchMtInfoDesc programmatic_creative_cmatch_mt_info = 1;
+    option(yacl.yacl_conf_file) = true;
+}

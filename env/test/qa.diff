@@ -1,0 +1,110 @@
+
+
+<offline_bda_close>
+gflags.conf -i "bda_close_exp:yes"
+bsproxy_nano/switches.conf -i "DYNC_fix_bda_diff:1"
+bsproxy_nano/switches.conf -u "DYNC_diversity_idea_random_init_on:0"
+bsproxy_nano/switches.conf -i "DYNC_new_adv_flag_xinxin_nodiff:1"
+
+<fix_bda_diff_xinxin_nodiff>
+gflags.conf -i "bda_test:yes"
+global_params.conf -i "qa_bda_ignore_gst_downstreams:"
+
+<simulation_pblog_xinxin_nodiff>
+switches.conf -u "DYNC_set_bda_nodiff_simulation:1"
+
+<random_ctrq_xinxin_nodiff>
+switches.conf -i "DYNC_random_ctrq_nodiff:1"
+
+<bc_directional_info_xinxin_nodiff>
+switches.conf -i "DYNC_bc_directional_info_nodiff:1"
+
+<feed_short_attention_xinxin_nodiff>
+switches.conf -i "DYNC_feed_short_attention_shuffle:1"
+
+<feed_page_attention_xinxin_nodiff>
+switches.conf -i "DYNC_feed_page_attention_shuffle:1"
+
+<bar_name_multi_query_xinxin_nodiff>
+switches.conf -i "DYNC_bar_name_multi_query_shuffle:1"
+
+<kt_app_list_xinxin_nodiff>
+switches.conf -i "DYNC_feed_app_list_shuffle:1"
+
+<process_mt_random_pic_xinxin_nodiff>
+switches.conf -i "DYNC_process_mt_random_pic_cts:1"
+
+<xbox_extract_type_xinxin_nodiff>
+switches.conf -i "DYNC_xbox_extract_type_shuffle:1"
+
+<seg_multi_query_xinxin_nodiff>
+switches.conf -d "DYNC_seg_multi_query_norandom"
+switches.conf -i "DYNC_seg_multi_query_norandom:1"
+
+<tm_diff_xinxin>
+switches.conf -i "DYNC_tm_diff_xinxin:1"
+
+<set_noyacl_merge_ovlexp_xinxin>
+gflags.conf -u "enable_feedcc:no"
+
+<feedbs_intent_trigger_xinxin_nodiff>
+switches.conf -i "DYNC_bda_test_with_no_random:1"
+
+<print_pending_to_asp_xinxin_nodiff>
+switches.conf -u "DYNC_print_pending_to_asp:0"
+
+<ocpc_user_vector_print_xinxin_nodiff>
+switches.conf -i "DYNC_ocpc_user_vector_print_xinxin:1"
+
+<fix_time_xinxin_nodiff>
+switches.conf -i "DYNC_fix_time_xinxin_nodiff:1"
+
+<set_random_to_constant_nodiff>
+switches.conf -i "DYNC_set_random_to_constant:1"
+
+<feed_ctr_threshold_exploration_xinxin_nodiff>
+switches.conf -i "DYNC_select_threshold_out_ctr_ad_xinxin_nodiff:1"
+
+<smart_title_xinxin_nodiff>
+switches.conf -i "DYNC_select_smart_title_no_random:1"
+
+<encourage_video_style_xinxin_nodiff>
+switches.conf -i "DYNC_encourage_video_style_xinxin_nodiff:1"
+
+<random_mt_trans_xinxin>
+switches.conf -i "DYNC_random_mt_trans_xinxin:1"
+
+<video_quality_score_filter_xinxin_nodiff>
+switches.conf -u "DYNC_enable_video_quality_score_filter_xinxin:1"
+
+<new_adv_thr_ratio_adjust_xinxin_nodiff>
+switches.conf -i "DYNC_set_new_adv_status_xinxin_nodiff:1"
+
+
+<xinxin_nodiff>
+INCLUDE offline_bda_close
+INCLUDE fix_bda_diff_xinxin_nodiff
+INCLUDE simulation_pblog_xinxin_nodiff
+INCLUDE random_ctrq_xinxin_nodiff
+INCLUDE bc_directional_info_xinxin_nodiff
+INCLUDE feed_short_attention_xinxin_nodiff
+INCLUDE feed_page_attention_xinxin_nodiff
+INCLUDE bar_name_multi_query_xinxin_nodiff
+INCLUDE kt_app_list_xinxin_nodiff
+INCLUDE process_mt_random_pic_xinxin_nodiff
+INCLUDE xbox_extract_type_xinxin_nodiff
+INCLUDE seg_multi_query_xinxin_nodiff
+INCLUDE tm_diff_xinxin
+INCLUDE set_noyacl_merge_ovlexp_xinxin
+INCLUDE feedbs_intent_trigger_xinxin_nodiff
+INCLUDE print_pending_to_asp_xinxin_nodiff
+INCLUDE ocpc_user_vector_print_xinxin_nodiff
+INCLUDE fix_time_xinxin_nodiff
+INCLUDE set_random_to_constant_nodiff
+INCLUDE feed_ctr_threshold_exploration_xinxin_nodiff
+INCLUDE smart_title_xinxin_nodiff
+INCLUDE encourage_video_style_xinxin_nodiff
+INCLUDE random_mt_trans_xinxin
+INCLUDE video_quality_score_filter_xinxin_nodiff
+INCLUDE new_adv_thr_ratio_adjust_xinxin_nodiff
+

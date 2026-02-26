@@ -1,0 +1,9 @@
+import "xbox_option.proto";
+package feed.feedas.cpmserver;
+
+message FeedCPMServer {
+    optional float acp = 1;
+    optional int32 tradeid = 2;
+
+    option (xbox.options).generate_xbox = true;
+};

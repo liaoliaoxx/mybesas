@@ -1,0 +1,22 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message InterestConf {
+    required int32 interest_id = 1[(yacl.key) = true];   //兴趣id
+    required int32 type = 2;                             //兴趣 id 类型，0表示等于，1表示取模等于
+    optional int32 min_weight = 3[default = 0];          //最小权重
+};
+
+message SrcGeedDesc {
+    required int32 src_id = 1[(yacl.key) = true];               // 0表示默认配置，其他等于 src_id
+    repeated InterestConf interest_conf = 2;                    //兴趣配置
+    repeated int32 kaiwu_looklike_source = 3;                   //开物人群包来源
+    optional int32 kaiwu_ei_query_list_limit = 4[default = 100]; //开物关键词长度限制
+    repeated bytes user_schemas = 5;                             //传递给GD的用户级别特征
+}
+
+//区分src的全局相关配置，仅针对GD
+message SrcGeedControl {
+    repeated SrcGeedDesc src_geed_desc = 1;
+    option(yacl.yacl_conf_file) = true;
+}

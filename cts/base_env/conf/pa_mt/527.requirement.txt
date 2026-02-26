@@ -1,0 +1,30 @@
+{
+    "fields": [
+    {
+        "text": {
+            "min_length": 1,
+            "max_length": 12,
+            "key": "brand"
+        }
+    },
+    {
+        "image": {
+            "width": 800,
+            "key": "imgUrl",
+            "height": 120
+        }
+    },
+    {
+        "text":{
+            "min_length":1,
+            "max_length":60,
+            "key":"title"
+        }
+    }
+    ],
+    "title_key": "title",
+    "desc_key": "brand",
+    "click_url_key": "DOWNLOAD_IOS_APP_URL",
+    "product_num": 1,
+    "image_size": 1
+}

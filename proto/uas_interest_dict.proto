@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+message UasInterestMap {
+    required uint32 uas_interest_id = 1;
+    repeated uint32 feed_interest_id = 2;
+    
+    option(xbuiltin.xkey) = "uas_interest_id";  
+};

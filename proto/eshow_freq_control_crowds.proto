@@ -1,0 +1,9 @@
+import "xbox_option.proto";
+package feed.feedas.eshow_freq_control_crowds;
+
+message EshowFreqControlCrowds {
+    optional uint32 eshow_freq_cnt = 1;
+    option (xbox.options).generate_xbox = true;
+}
+
+

@@ -1,0 +1,31 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message StrategyInfoDesc {
+    required string strategy_name = 1[(yacl.key) = true];
+    optional double epsilon = 2 [default = 0.0];
+    optional uint32 confi_eshow = 3 [default = 0];
+    optional uint32 confi_click = 4 [default = 0];
+};
+
+message CmatchInfoDesc {
+    required uint32 cmatch_id = 1[(yacl.key) = true];
+    optional uint32 select_strategy = 2 [default = 0];
+    repeated StrategyInfoDesc strategy_info = 3; 
+    optional uint32 bes_3pic_to_big_select_strategy = 4 [default = 5];
+    optional uint32 bes_3pic_to_1pic_select_strategy = 5 [default = 0];
+    optional uint32 is_sign = 6 [default = 0];
+    optional uint32 select_download_strategy = 7 [default = 0];
+};
+
+message Pic3to1CmatchInfoDesc {
+    optional string pic_3to1_cmatch_id = 1;
+    repeated CmatchInfoDesc cmatch_info = 2;
+    optional string material_content_table = 3;
+    optional string download_pic_3to1_cmatch_id = 4;
+};
+
+message Pic3to1CmatchInfoConf {
+    repeated Pic3to1CmatchInfoDesc pic_3to1_cmatch_info = 1;
+    option(yacl.yacl_conf_file) = true;
+}

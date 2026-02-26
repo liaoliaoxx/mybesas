@@ -1,0 +1,11 @@
+import "xbox_option.proto"; 
+package feed.feedas.userldadict;
+
+message LdaInfoNews {
+    optional int32 vector_id = 1;
+    optional double weight   = 2;
+};
+message XboxUserLdaNewsVector {
+    repeated LdaInfoNews lda_info_news_list = 1;
+    option (xbox.options).generate_xbox = true;
+};

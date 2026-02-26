@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BesTuGroupDict {
+    optional string tu = 1;
+    optional string tu_group = 2;
+    option (xbuiltin.xkey) = "tu";
+};

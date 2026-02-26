@@ -1,0 +1,13 @@
+import "xbox_option.proto";
+package feed.feedas.bes_trade_game_profile;
+message DevIdGameProfile {
+    optional bytes game_query_profile = 1[default = "-"];
+    optional bytes game_title_profile = 2[default = "-"];
+    optional bytes gt_game_profile = 3[default = "-"];
+    optional bytes game_tag_profile = 4[default = "-"];
+    optional bytes mtj_title_profile = 5[default = "-"];
+    optional bytes entity_profile = 6[default = "-"];
+    optional bytes tieba_profile = 7[default = "-"];
+    optional bytes game_attention = 8[default = "-"];
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,17 @@
+package feed.feedas.bes_user_action;
+message BesUserAction {
+    optional bytes visit_days = 1;
+    optional bytes visit_days_last_week = 2;
+    optional bytes visit_seq_last_week_by_weekday = 3;
+    optional bytes visit_seq_last_week_by_time = 4;
+    optional bytes visit_hours = 5;
+    optional bytes visit_hours_last_week = 6;
+    optional bytes visit_hours_holiday = 7;
+    optional bytes visit_hours_1day_ago_holiday = 8;
+    optional bytes visit_hours_1day_later_holiday = 9;
+    optional bytes top_freq_visit_hour = 10;
+    optional bytes top_freq_visit_weekday = 11;
+    optional bytes visit_hours_by_weekday = 12;
+    optional bytes data_date = 13;
+    optional bytes data_type = 14;
+};

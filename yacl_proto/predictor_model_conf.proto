@@ -1,0 +1,41 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message SchemaSet {
+    repeated string schemas = 1;
+};
+
+message ModelPreconditions {
+    repeated uint32 src_ids = 1;
+};
+
+message SeparateModelConf {
+    required string     model_name = 1[(yacl.key) = true];
+    optional string     cmd = 2;
+    optional uint32     enabled = 3;
+    optional SchemaSet  query_schemas = 4;
+    optional SchemaSet  pair_schemas = 5;
+    //非来源于广告的pair数据需要自定义handler处理
+    optional SchemaSet  extra_pair_schemas = 6;
+    optional string     response_handler = 7;
+    optional string     predict_condition = 8;
+    // 模块名字，实验平台使用
+    optional string     module_name = 9;
+    optional uint32     model_id = 10[default=0];
+    optional uint32     model_gid = 11[default=0];
+};
+
+// PredictPhase的含义是某一个请求阶段，每一个阶段可以请求多个q
+message PredictPhase {
+    required string            phase_name = 1[(yacl.key) = true];
+    repeated SeparateModelConf models = 2;
+}
+
+message PredictorModelConf {
+
+    // 类似于mixer中的qs_if阶段，整体统一请求一批q
+    repeated PredictPhase predict_phases = 1;
+
+    option (yacl.ovlexp_accelerate_array_depth) = 2;
+    option(yacl.yacl_conf_file) = true;
+};

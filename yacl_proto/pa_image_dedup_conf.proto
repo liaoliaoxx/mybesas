@@ -1,0 +1,16 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+
+// 图片去重相关配置
+message PaImageDedupConf {
+    // dhash相似图片判断阈值(0-64)，超过该阈值则认为为相同图片
+    optional uint32 dhash_thres     = 1;
+
+    // 多品多图，查优化流获取图片签名
+    // 优化流基线实验id
+    optional uint32 exp_id      = 2;
+
+    option(yacl.yacl_conf_file) = true;
+}

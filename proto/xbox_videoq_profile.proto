@@ -1,0 +1,19 @@
+import "xbox_option.proto";
+package feed.feedas.videoq_xbox;
+
+message VideoProfile7day {
+    required bytes history_shows_7day = 1;
+    required bytes history_fplays_7day = 2;
+    required bytes history_clks_7day = 3;
+    required bytes seqs_time_bucket_clk_7day = 4;
+    required bytes history_splays_7day = 5;
+    required bytes profile_hour_show_splay_7day = 6;
+    required bytes profile_time_bucket_show_clk_3day = 7;
+    required bytes profile_video_url_sign_show_clk_7day = 8;
+    required bytes profile_trade2_kuaihua_clk_7day = 9;
+    required bytes profile_mt_id_kuaihua_clk_7day = 10;
+    required bytes profile_brand_kuaihua_clk_7day = 11;
+    required bytes profile_hour_show_clk_7day = 12;
+    required bytes haokan_emb = 13; 
+    option (xbox.options).generate_xbox = true;
+};

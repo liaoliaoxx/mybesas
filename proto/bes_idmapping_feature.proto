@@ -1,0 +1,15 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message BesIdMappingFeature {
+    optional uint32 id_type = 1;
+    optional uint64 id = 2;
+    optional uint32 bes_mp_userid = 3;
+    optional uint64 bes_mp_planid = 4;
+    optional uint64 bes_mp_unitid = 5;
+    optional uint64 bes_mp_ideaid = 6;
+    optional uint32 bes_mp_transid = 7;
+    optional uint32 bes_mp_mtid = 8;
+    optional string bes_mp_brand = 9;
+    optional string bes_mp_title = 10;
+    option(xbuiltin.xkey) = "id_type, id";
+};

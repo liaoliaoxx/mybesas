@@ -1,0 +1,19 @@
+import "xbuiltin-options.proto";
+import "xbox_option.proto";
+package feed.feedas.dict;
+message DeepIntentQDict {
+    optional bytes flag_key = 1;
+    optional float weight_0 = 2;
+    optional float weight_1 = 3;
+    option (xbuiltin.xkey) = "flag_key";
+}
+
+message DeepIntentQUserVecProto {
+    repeated float weights = 1;
+    option (xbox.options).generate_xbox = true;
+}
+
+message DeepIntentQQueryVecProto {
+    repeated float weights = 1;
+    option (xbox.options).generate_xbox = true;
+}

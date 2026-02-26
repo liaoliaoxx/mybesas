@@ -1,0 +1,19 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message MiningTypeRelCtrRatio {
+    required int32 mining_type_id = 1[(yacl.key) = true];
+    optional float user_ad_relevance_thr = 2[default = 0.55];
+    optional float ctr_thr_ratio = 3[default = 1.0];
+    optional float ann_ocpc_bid_ratio = 4[default = 1.0];
+};
+
+message MiningTypeRelCtrRatioSrcConf {
+    required int32 src_id = 1[(yacl.key) = true];
+    repeated MiningTypeRelCtrRatio mining_type_rel_ctr_ratio = 2;
+};
+
+message MiningTypeRelCtrRatioConf {
+    repeated MiningTypeRelCtrRatioSrcConf mining_type_rel_ctr_src_conf = 1;
+    option(yacl.yacl_conf_file) = true;
+};

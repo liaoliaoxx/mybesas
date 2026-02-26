@@ -1,0 +1,39 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message OtpaGlobalConf {
+    required uint32 max_package_num             = 1 [ default = 50 ];
+    required bytes pkg_id_tag                   = 2 [ default = "" ];
+    required bytes pkg_id_optimized_tag         = 3 [ default = "" ];
+    required bytes xbox_table_name              = 4;
+    required bytes xbox_optimized_table_name    = 5;
+    required double pkg_weight_threshold        = 6 [ default = 0.0 ];
+    required uint32 max_replace_num             = 7 [ default = 50 ];
+    required uint32 default_source_limit        = 8 [ default = 50];
+    required uint32 rt_package_filter           = 9 [ default = 5];
+};
+
+message OtpaSrcConf {
+    required uint32 src_id                      = 1;
+    optional uint32 max_package_num             = 2;
+    optional double pkg_weight_threshold        = 3 [ default = 0.0 ];
+};
+
+message OtpaSwitchConf {
+    required uint32 otpa_switch_type                 = 1;
+    required uint32 replaced_type                    = 2;
+};
+
+message OtpaSourceConf {
+    required bytes  source_name                 = 1;
+    required uint32 source_value                = 2;
+    required uint32 source_limit                = 3 [ default = 50 ];
+};
+
+message OtpaConfig{
+    required OtpaGlobalConf         otpa_global_conf            = 1;
+    repeated OtpaSrcConf            otpa_src_conf               = 2;
+    repeated OtpaSwitchConf         otpa_switch_conf            = 3;
+    repeated OtpaSourceConf         otpa_source_conf            = 4;
+    option(yacl.yacl_conf_file) = true;
+};

@@ -1,0 +1,14 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message PaMixerConfig {
+    // Maximum number of ads returned by pamixer
+    optional uint32 ad_req_num              = 1 [default = 20];
+
+    optional uint32 pamixer_truncate_num    = 2 [default = 20];
+
+    optional double log_pamixer_idea_filter_sample_ratio = 3 [default = 0.5];
+
+    option(yacl.yacl_conf_file) = true;
+};
+

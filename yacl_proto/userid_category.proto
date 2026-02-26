@@ -1,0 +1,14 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message UseridCategoryDesc {
+    required uint32 category = 1[(yacl.key) = true];
+    optional float ctrq_adjust_ratio = 2[default=1.0];
+    optional float cpc_mincpm_ratio = 3[default=1.0];
+    optional float cpm_mincpm_ratio = 4[default=1.0];
+}
+
+message UseridCategoryConf {
+    repeated UseridCategoryDesc userid_category = 1;
+    option(yacl.yacl_conf_file) = true;
+}

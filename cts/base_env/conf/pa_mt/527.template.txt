@@ -1,0 +1,26 @@
+{
+ "reserved": {
+  "siteid": ${siteid},
+  "sjhAppid": ${sjhAppid}
+ },
+ "app_url": "${DOWNLOAD_IOS_APP_URL}",
+ "app_name": "${DOWNLOAD_APP_NAME}",
+ "title": "${title}",
+ "apk_name": "${DOWNLOAD_APK_NAME}",
+ "pictures": [
+  {
+   "image": "${imgUrl_1}"
+  }
+ ],
+ "brand": "${brand}",
+ "app_id": "${DOWNLOAD_APP_ID}",
+ "mt": 527,
+ "url_type": "${DOWNLOAD_URL_TYPE}",
+ "app_version": "${DOWNLOAD_APP_VERSION}",
+ "doc_id": "${DOWNLOAD_DOC_ID}",
+ "user_portrait": "${userPortrait}",
+ "exposure_url": "${exposureUrl}",
+ "monitor_url": "${monitorUrl}",
+ "url": "${DOWNLOAD_IOS_APP_URL}",
+ "na_url": "${naUrl}"
+}

@@ -1,0 +1,2 @@
+21111111	kwai://featured?openFrom=xxl_ks_bdfeeds_pl_dawang&type=lahuo&character=picture&category=lieqi&siteSet=lianmeng&template=datu&adid=5589&accountId={{USER_ID}}&adgroupId={{UNIT_ID}}&adId={{IDEA_ID}}&sid={{SID}}&idfa={{IDFA}}&imei={{IMEI_MD5}}&oaid={{OAID}}&campaignId={{PLAN_ID}}
+71111111	kwai://featured?openFrom=xxl_ks_bdfeeds_pl_dawang&type=lahuo&character=picture&category=lieqi&siteSet=lianmeng&template=datu&adid=5589&accountId={{USER_ID}}&adgroupId={{UNIT_ID}}&adId={{IDEA_ID}}&sid={{SID}}&idfa={{IDFA}}&imei={{IMEI_MD5}}&oaid={{OAID}}&campaignId={{PLAN_ID}}

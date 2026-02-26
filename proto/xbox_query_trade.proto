@@ -1,0 +1,8 @@
+import "xbox_option.proto";
+
+package feed.feedas;
+
+message QueryTrade {
+    required uint32 trade = 1;
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,22 @@
+import "xbox_option.proto";
+package feed.feedas.bes_ad_entity;
+message BesAdEntity{
+    optional string ad_entity_category = 1;
+    optional string dxd_prod_cate1 = 2;
+    optional string dxd_prod_cate2 = 3;
+    optional string dxd_prod_name = 4;
+    optional string dxd_prod_price = 5;
+    optional string dxd_has_discounts = 6;
+    optional string ads_entity = 7;
+    optional string ads_cate = 8;
+    optional string seller_name = 9;
+    optional string shop_name = 10;
+    optional string prod_brand = 11;
+    optional string image_entity = 12;
+    optional string image_category_2rd = 13;
+    optional string image_category_3rd = 14;
+    optional string ocr_filter_text = 15;
+    optional string ocr_raw_text = 16;
+
+    option (xbox.options).generate_xbox = true;
+};

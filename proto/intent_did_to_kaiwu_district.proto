@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message IntentDidToKaiwuDistrict{
+    optional uint64 intent_id = 1;
+    optional uint64 kaiwu_district = 2;
+
+    option (xbuiltin.xkey) = "intent_id";
+}

@@ -1,0 +1,28 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message PaUrlTemplateWhiteNameConf {
+
+    message TemplateName {
+        optional bytes name = 1;
+    }
+
+    // 原生OCPC的monitorurl豁免参数列表
+    repeated TemplateName feedas_ocpc_names     = 1;
+    // 其它广告monitorurl豁免参数列表
+    repeated TemplateName other_ocpc_names      = 2;
+    // na_url 豁免参数列表
+    repeated TemplateName na_url_names          = 3;
+    // target_url 豁免参数列表
+    repeated TemplateName target_url_names      = 4;
+    // 曝光监测URL 豁免参数列表
+    // 除不包含CLICK_ID和CLICK_KEY以外，应同monitorUrl保持一致
+    repeated TemplateName exposure_url_names    = 5;
+    // 原生中文标题通配符
+    repeated TemplateName title_names      = 6;
+    // ios universal link通配符
+    repeated TemplateName ulk_url_names             = 7;
+
+    option(yacl.yacl_conf_file) = true;
+}

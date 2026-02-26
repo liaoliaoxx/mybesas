@@ -1,0 +1,15 @@
+## -- coding: gbk --
+
+<add_user_open_flag>
+switches.conf -i "DYNC_add_user_open_flag:1"
+
+<add_user_open_flag_nodiff>
+switches.conf -u "DYNC_add_user_open_flag:0"
+
+[besas_conf_diff]
+INCLUDE add_user_open_flag
+
+[besas_conf_nodiff]
+INCLUDE add_user_open_flag_nodiff
+
+[besas_data_diff]

@@ -1,0 +1,72 @@
+import "xbox_option.proto";
+package feed.feedas;
+
+message UIDEmbedding {
+    optional bytes uid_embed = 1[default = ""];
+    option (xbox.options).generate_xbox = true;
+};
+
+message UIDVecEmbedding {
+    repeated float emb = 1;
+};
+
+message LiveRoom {
+    optional uint64 live_room_id = 1[default = 0];
+    optional bytes live_room_anchor_id = 2[default = ""];
+    optional uint64 live_room_start_time = 3[default = 0];
+    optional bytes live_room_title = 4[default = ""];
+    optional uint32 live_room_watch_num = 5[default = 0];
+    optional uint32 live_room_living_time = 6[default = 0];
+    optional uint32 live_room_max_watch_num = 7[default = 0];
+    optional uint32 live_room_cmt_num = 8[default = 0];
+    optional uint32 live_room_like_num = 9[default = 0];
+    optional uint32 live_room_tbean_num = 10[default = 0];
+    optional uint32 live_room_order_num = 11[default = 0];
+    optional uint32 live_room_pay_num = 12[default = 0];
+    optional uint64 live_room_order_gmv = 13[default = 0];
+    optional uint64 live_room_pay_gmv = 14[default = 0];
+    optional uint32 live_room_share_num = 15[default = 0];
+    optional uint32 live_room_collect_num = 16[default = 0];
+    optional uint32 live_room_show = 17[default = 0];
+    optional uint32 live_room_click = 18[default = 0];
+    repeated LiveGoodsInfo goods_info_list = 19;
+    optional uint32 live_status = 20[default = 1];
+    //扩展字段 json格式 (二期新增字段)
+    optional bytes live_ext = 21[default = ""];
+    //物料库id(nid)
+    optional bytes live_nid_id = 22[default = ""];
+    //直播类型 直播类型 3yy直播 1秀场 0媒体
+    optional uint32 live_type = 23[default = 0];
+    //竖版封面图 (1:1)，仅秀场有效
+    optional bytes live_cover_high = 24[default = ""];
+    //作者的thirdID 作者b端ID
+    optional bytes author_third_id = 25[default = ""];
+    //直播作者名
+    optional bytes author_display_name = 26[default = ""];
+    //直播作者的icon头像
+    optional bytes author_icon = 27[default = ""];
+    //直播作者的描述
+    optional bytes author_sign = 28[default = ""];
+    //直播流rtmp格式
+    optional bytes live_rtmp = 29[default = ""];
+    //直播流flv格式
+    optional bytes live_flv  = 30[default = ""];
+    //直播流hls格式
+    optional bytes live_hls = 31[default = ""];
+    //直播横屏或者竖屏，0表示竖屏，1表示横屏
+    optional uint32 live_screen = 32[default = 0];
+    //直播地理位置
+    optional bytes live_location = 33[default = ""];
+    //直播 一级分类，字符串
+    optional bytes live_tag = 34[default = ""];
+    //直播 二级分类,json数组
+    optional bytes live_live_tag = 35[default = ""];
+    //直播 feed标签，json数组
+    optional bytes live_feed_tag = 36[default = ""];
+
+    option (xbox.options).generate_xbox = true;
+}
+
+message LiveGoodsInfo {
+    optional bytes goods_id = 1[default = ""];
+}

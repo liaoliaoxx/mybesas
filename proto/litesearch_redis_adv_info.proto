@@ -1,0 +1,74 @@
+import "xbuiltin-options.proto";
+package feed.feedas;
+
+message ProductInfo {
+    required uint64 product_id      = 1;
+    optional uint64 trigger_channel = 2;
+    optional uint32 pdsq = 3;
+};
+
+message StoreInfo {
+    optional uint64 store_id = 1;
+    optional uint64 page_id = 2;
+};
+
+message CacheAdvItem{
+    required uint64 ideaid = 1;
+    required uint32 matchtype = 2;
+    required uint64 winfoid = 3;
+    required uint32 bucket = 4;
+    required uint32 orig_ctrq = 5;
+    required uint32 orig_roiq = 6;
+    optional uint32 mining_type = 7;
+    optional uint32 ad_type = 8;
+    optional uint32 deeproiq = 9;
+    optional uint32 eplayq = 10;
+    optional uint32 bs_roiq = 11;
+    optional uint32 bs_cali_roiq = 12;
+    optional uint64 unitid = 13;
+    optional uint64 planid = 14;
+    optional uint32 besassistq = 15;
+    optional uint32 besassistq_model_id = 16;
+    optional uint32 remain_deeproiq = 17;
+    optional uint32 ceplayq = 18;
+    optional uint32 eplay_convq = 19;
+    repeated uint32 mining_type_trigger_list = 20;
+    optional uint32 bs_deeproiq = 21;
+    optional uint32 winq = 22;
+    optional uint32 delay_deeproiq = 23;
+    optional uint32 winq_param2 = 24;
+    optional uint32 remarketq = 25;
+
+    optional uint64 product_set_id = 50;       // 商品组id
+    repeated ProductInfo product_list = 51;    // 商品id列表
+    repeated StoreInfo store_list = 52;        // 门店id列表
+};
+
+message LiteSearchRedisCache{
+    repeated CacheAdvItem cache_adv_list = 1;
+    optional uint32 cache_type = 2;
+    optional uint32 cache_flag = 3;
+    optional uint64 lifetime_end = 4;
+};
+
+message TuMapping {
+    required string tu = 1;
+    required string mapping_tu = 2;
+    option (xbuiltin.xkey) = "tu";
+};
+message TuMappingLevel {
+    optional string tu = 1;
+    optional string mapping_tu = 2;
+    optional uint32 level = 3;
+    optional string next_tu = 4;
+    option (xbuiltin.xkey) = "tu";
+};
+
+message TuMappingLevelNew {
+    optional string tu = 1;
+    optional string group_tu = 2;
+    optional string group_ratio = 3;
+    option (xbuiltin.xkey) = "tu";
+};
+
+

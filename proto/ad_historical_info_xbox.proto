@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas.ad_historical_info;
+
+message IdeaHistoricalInfo {
+    required int64 display_num = 1;
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,11 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+global_params.conf -u "clique_graph_user_vec_xbox_key_list:[oaid_first],{oaid},{imei},{idfa},{caid},{cptm},{cpt},{cp},{cmtu},{scene_cpt},{scenek_cpt}"
+
+[besas_conf_nodiff]
+global_params.conf -u "clique_graph_user_vec_xbox_key_list:[oaid_first],{oaid},{imei},{idfa},{caid},{cptm},{cpt},{cp},{cmtu},{scene_cpt}"
+
+
+[besas_data_diff]
+

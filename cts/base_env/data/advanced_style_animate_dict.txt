@@ -1,0 +1,2 @@
+11	11	{"gesture_info": {"line_width": 5, "color": "#FFFFFF"}}
+12	12	{"gesture_info": {"line_width": 5, "color": "#000000"}}

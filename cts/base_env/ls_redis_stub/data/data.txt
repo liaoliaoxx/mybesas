@@ -1,0 +1,1 @@
+SET	A377367517B4C7570DE8A5B1EB191DD2	{"cache_adv_list": [{"ideaid": 1543155874530910, "matchtype": 0, "winfoid": 222, "bucket": 123, "orig_ctrq": 1, "orig_roiq": 2}]}

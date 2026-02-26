@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BesAnnGetuiDict {
+    required bytes key = 1; // mt
+    optional uint32 value = 2;
+    option (xbuiltin.xkey) = "key";
+};

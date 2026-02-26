@@ -1,0 +1,10 @@
+import "xbox_option.proto";
+
+package feed.feedas.store;
+
+message StoreInfoXboxSchema {
+    required uint64 store_id = 1; // key
+    required bytes content = 2;
+    required uint32 flag = 3; // 0:无效，1：有效
+    option(xbox.options).generate_xbox = true;
+}

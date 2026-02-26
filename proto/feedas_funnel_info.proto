@@ -1,0 +1,223 @@
+package baidu.feedasfunnel;
+
+// 语言种类枚举，需要持续补充
+enum LanguageType {
+    ZN_CH = 0;   // 中文
+    THAI = 1;    // 泰文
+    // 以下补充标准列表
+}
+
+// 日志字符编码枚举
+enum CodeType {
+    CODE_TYPE_UNKNOWN = 0;   // 未知
+    UTF8 = 1;      // utf8，建议选用此编码打印
+    GBK = 2;       // gbk
+    GB18030 = 3;   // gb18030
+}
+
+message Common {
+//--------------------以下描述日志基础信息--------------------
+    // 日志所属产品线名称，此名称不会自动生成
+    optional string product_name = 1[default = "feed"];
+    // 日志名称，此名称不会自动生成
+    optional string module_name = 2[default = "feedas"];
+    // 标识用户request的唯一id。logid主要用处将处理逻辑能够串联起来。我们强烈建议one action one logid。如果上游传入logid，本地将不要再重复生成，而是将上游的logid设置本字段中。
+    required string logid = 3;
+    // 此日志中使用的语言，默认为中文，不需要每行都打印，修改default来实现设置。
+    optional LanguageType language = 4[default = ZN_CH];
+    // 日志的字符编码，默认为未知，不需要每行都打印，修改default来实现设置。
+    optional CodeType code_type = 5[default = UTF8];
+//--------------------以下描述日志时间信息--------------------
+    // 服务器端记录的日志时间戳，单位为毫秒，此字段必打
+    required int64 timestamp = 10;
+}
+
+// MetaData信息在提交pb配置后会自动补全minos所需信息
+// 用户请不要进行改动，系统会在提交后自动修改
+message MetaData {
+    optional uint32 log_module_id = 1 [default = 8013623];
+    optional string log_name = 2 [default = "feedas_funnel_info"];
+    optional string product_name = 3 [default = "feed"];
+}
+
+// 主message名称规则是：日志名的驼峰格式。例如：default_message（日志名） DefaultMessage（主message名字）。
+message FeedasFunnelInfo {
+    //----------------------------------------------------------------------------------------------------------------
+    //  以下字段用于描述系统级传输信息，用户不需要关心。默认保留。
+    //----------------------------------------------------------------------------------------------------------------
+    //  传输配置字段，默认需要保留
+    optional MetaData metadata                     = 25;
+    optional string   log_tag                      = 26;
+    // 统一公有字段
+    required Common common = 41;
+    //----------------------------------------------------------------------------------------------------------------
+    //  以上id小于128的字段为预留字段，不能添加。用户自有字段id从129开始。
+    //----------------------------------------------------------------------------------------------------------------
+    repeated FeedasFunnelSrcInfo feedas_funnel_src_info = 129;//一次pv的各个src纬度的过滤数据
+    //一次pv带来的用户基础信息
+    optional uint32 pid = 130;//province id
+    optional uint32 cid = 131;//city id
+    optional uint32 age = 132;
+    optional uint32 gender = 133;
+    optional uint32 os = 134;//operating system
+    optional uint32 edu = 135;//education
+    optional bytes cuid = 136;
+    optional bytes baiduid = 137;
+    optional uint64 marrage = 138;//婚姻状况
+    optional uint64 life_stage = 139;//人生阶段
+    optional bytes ipv6 = 140;//ipv6为XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX格式
+    optional bytes deviceid = 141;//上游下发的设备号，IOS是idfa，安卓是IMEI，imei长度是14、15，idfa长度36，md_5长度32
+    //面这些是各种传给proxy的信息的size，持续添加中......
+    optional uint32 interests_size = 142;
+    optional uint32 query_list_size = 143;
+    optional uint32 package_list_size = 144;
+    optional uint32 search_keyword_list_size = 145;
+    optional uint32 intent_keyword_list_size = 146;
+    optional uint32 lt_intent_crowds_size = 147;
+    optional uint32 looklike_crowds_size = 148;
+    optional uint32 otpa_package_list_size = 149;
+    optional uint32 ori_querys_size = 150;
+    optional uint32 ori_titles_size = 151;
+
+    optional bytes eid = 152;
+    optional uint32 nettype = 153;
+
+    optional uint64 passport_id = 154;
+    optional uint32 use_user_locations = 155; 
+    optional uint32 app_info_size = 156;
+    optional uint32 use_article_category_id = 157;
+    optional bytes app_version = 158;
+    optional bytes operator_type = 159;
+    optional bytes cate1 = 160;
+    optional bytes cate2 = 161;
+    optional uint32 mt_filter_list_size = 162;
+    optional uint32 mt_filter_list_new_size = 163;
+    optional uint32 mt_whitelist_size = 164;
+    optional uint32 mt_whitelist_new_size = 165;
+    optional uint32 feeduserq_size = 166;
+    optional uint32 user_dislike_userid_flt_set_size  = 167;
+    optional uint32 user_dislike_userid_dedup_set_size = 168;
+    optional uint32 user_dislike_idea_dedup_set_size = 169;
+    optional uint32 user_dislike_trade2_dedup_size = 170;
+    optional uint32 user_dislike_brand_dedup_size = 171;
+    optional uint32 dislike_high_level_trade_size = 172;
+    optional bytes refresh_count = 173;
+    optional bytes video_time_length = 174;
+    optional uint32 max_video_duration = 175;
+    optional uint32 video_file_size = 176;
+    optional bytes app_name = 177;
+    optional uint32 ip = 178;
+    optional bytes sdk_version = 179;
+    optional bytes android_id = 180;
+    optional bytes mobile_model = 181;
+    optional uint32 feedannq_res_size = 182;
+    optional uint32 roiuserq_res_size = 183;
+    optional uint32 relq_res_size = 184;
+    optional uint32 deepintentq_res_size = 185;
+    optional bytes tu = 186;
+    optional bytes app_sid = 187;
+    optional uint32 has_media_info = 188;
+    optional uint32 attention_info_size = 189;
+    optional uint32 encourage_video_pkg_size = 190;
+    repeated QValueMonitor q_value_monitor = 191;
+
+    optional uint32 bes_level = 192;
+    optional uint32 upin_winfo_dedup_set_size = 194;
+    optional uint32 upin_user_dedup_set_size = 195;
+    optional uint32 upin_query_dedup_set_size = 196;
+    optional uint32 upin_ideaid_dedup_set_size = 198;
+    optional uint32 upin_planid_dedup_set_size = 199;
+    optional uint32 upin_subject_dedup_set_size = 201;
+    optional uint32 upin_csid_dedup_set_size = 202;
+    optional uint32 upin_video_sign_dedup_set_size = 203;
+    optional uint32 upin_match_type1_dedup_set_size = 206;
+    
+    optional uint32 upin_triggered_query_dedup_set_size = 210;
+    optional uint32 upin_title_sign_dedup_set_size = 212;
+    optional uint32 upin_brand_sign_dedup_set_size = 213;
+    optional uint32 upin_trade2_dedup_set_size = 214;
+
+    optional uint32 is_uas_valid = 215;
+    optional uint32 is_ums_valid = 216;
+    optional uint32 is_kaiwu_valid = 217;
+    optional uint32 is_upin_valid = 218;
+    optional uint32 is_use_uas = 219;
+
+    optional uint64 search_id = 220;
+
+
+    optional uint32 ums_advanced_user_set_size = 221;
+    optional uint32 ums_attention_short_list_size = 222;
+    optional uint32 ums_attention_statics_list_size = 223;
+    optional uint32 ums_primary_category_list_size = 224;
+    optional uint32 ums_secondary_category_list_size = 225;
+    optional uint32 ums_news_style_super_list_size = 226;
+    optional uint32 ums_attention_dislike_list_size = 227;
+    optional uint32 ums_attention_video_list_size = 228;
+    optional uint32 ums_video_category_list_size = 229;
+    optional uint32 ums_video_sub_category_list_size = 230;
+
+    optional uint32 kaiwu_ei_query_list_size = 231;
+    optional uint32 kaiwu_30day_wise_query_list_size = 232;
+
+    optional uint32 intent_list_size = 233; //  意图
+    optional uint32 interest_list_size = 234; // 兴趣
+    optional bytes mac_md5 = 235; //mac 
+    optional uint32 uas_consum_intent_size = 236; // 消费意愿
+    optional uint32 ums_advanced_user = 237; // 高低端用户 1高端 2品质 3普通
+    optional uint32 metainfo_id_size = 238; // 资讯信息
+    optional uint32 no_metainfo_id_size = 239; // 资讯信息
+    repeated GeneralValueMonitor general_value_monitor = 240;
+    optional bytes oaid = 241; //安卓设备的oaid 
+    optional uint32 upin_tag = 242; // upin省市标签
+    repeated QValueMonitor q_value_monitor_update = 243;
+
+    optional uint32 ad_titles_size = 244;
+    optional uint32 news_titles_size = 245;
+    optional uint32 did = 246;
+}
+
+message QValueMonitor{
+    optional bytes q_name = 1;
+    optional uint32 requst_num = 2;
+    optional uint32 result_num = 3;
+    optional float avg_value = 4;
+    optional uint32 bid_type = 5;
+}
+
+message GeneralValueMonitor{//通用监控
+    optional bytes big_name = 1;
+    optional bytes small_name = 2;
+    optional float avg_value = 3;
+}
+
+//每个数据源下的一些信息
+message FeedasFunnelSrcInfo {
+    optional uint32 src_id = 1;
+    optional uint32 cmatch = 2;
+    repeated FilterReasonInfo feed_filter_info = 3;//第i个位置代表被第i个原因过滤的广告信息(第i个元素是一个结构体，里面还会细分match_type）
+    repeated FilterReasonInfo pa_filter_info = 4;//第i个位置代表被第i个原因过滤的广告信息(第i个元素是一个结构体，里面还会细分match_type）
+    repeated uint32 gd_filter_info = 5;//第i个位置代表被第i个原因过滤的广告数量
+    optional uint32 res_num = 6;//这个数据源上返回的广告数量
+    //q值list，持续添加中......
+    optional uint32 ctrq = 7;
+    optional uint32 clkq = 8;
+    optional uint32 imageq = 9;
+    optional uint32 interestq = 10;
+    optional uint32 roiq = 11;
+    repeated FilterReasonInfo feed_filter_update_info = 12; // add bid_type
+    repeated FilterReasonInfo pa_filter_update_info = 13; // add bid_type
+    repeated FilterReasonInfo store_filter_update_info = 14; //门�信�
+    repeated FilterReasonInfo onlinestore_filter_update_info = 15; //电�店�信息
+}
+
+//每个过滤原因下面包含各个macthtype纬度的信息
+message FilterReasonInfo {
+    repeated MatchtypeFilterInfo matchtype_filter_info = 1;//第j个元素记录了在某个过滤原因下的match_type的id和数量
+}
+
+message MatchtypeFilterInfo {
+    optional uint32 match_type = 1;
+    optional uint32 number = 2;
+    optional uint32 bid_type = 3; // new dimension
+}

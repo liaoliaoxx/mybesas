@@ -1,0 +1,17 @@
+1.This script run in queue fcr-model on hadoop mulan cluster,you can update hadoop dir to switch another queue and cluster
+2.You need update Input and Ouput Path to your owner path 
+3.Charge Your job priority to NORMAL
+4.run  sh -x run.sh
+5.Evalator Output like thie
+total   cpm1    ctr2    acp     acb     pbr     pvr     asn     pvr*asn
+total   44.9917         0.0269          83.8806         133.2087        0.6297      0.8382          2.3830          1.9974  
+rank    cpm2    ctr2    acp     acb     pbr     show    clk     charge
+rank=1  23.2590         0.0311          74.7849         137.9070        0.5423      143788221.0000  4471978.8492    334436446.7868
+rank=2  21.2553         0.0238          89.3772         128.2705        0.6968      126012367.0000  2996773.9522    267843210.3329
+rank=3  24.0263         0.0246          97.5463         130.9917        0.7447      57840217.0000   1424641.2785    138968424.9516
+rank=4  22.0502         0.0228          96.8801         125.1850        0.7739      3994875.0000    90924.6593      8808791.4419
+rank=5  20.5791         0.0210          98.1795         123.3849        0.7957      3837111.0000    80428.5494      7896431.5852
+rank=6  19.4169         0.0196          99.0724         122.2586        0.8104      3672501.0000    71976.3314      7130866.7265
+rank=7  19.2440         0.0185          104.1042        121.6865        0.8555      3502970.0000    64753.5516      6741117.8156
+total   pv      epv     show    orictr  ctr     psq     ocharge charge  pcharge     ocpm    cpm     pcpm  
+total   171548331.00    143788221.00    342648262.00    9201477.17      9201471.71      919993.37       771825289.64    771824640.91    77163699.47      1225716464.85      1225715521.38   122544284.09

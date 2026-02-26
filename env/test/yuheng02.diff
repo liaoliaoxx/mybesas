@@ -1,0 +1,13 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_bes_tcharge_space_support:1"
+besas_dict.conf -i "[bes_tcharge_space_support_dict]"
+besas_dict.conf -i "bes_tcharge_space_support_dict.filename:./data/bes_tcharge_space_support_dict.txt"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_bes_tcharge_space_support:0"
+
+[besas_data_diff]
+|data_type=s|key=data-im.baidu.com:/home/work/var/CI_DATA/im/static/bes_tcharge_space_support_dict.txt/bes_tcharge_space_support_dict.txt.1|deploy_name=./data/bes_tcharge_space_support_dict.txt|
+

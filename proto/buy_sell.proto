@@ -1,0 +1,9 @@
+import "xbox_option.proto";
+package feed.feedas.buy_sell;
+
+message ActiveBlacklist {
+    repeated uint32 userids = 1;
+    option (xbox.options).generate_xbox = true;
+}
+
+

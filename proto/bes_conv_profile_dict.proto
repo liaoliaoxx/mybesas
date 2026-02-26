@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BesConvProfileDict {
+    optional uint32 key_type = 1;
+    optional string key = 2;
+    optional string value = 3;
+
+    option (xbuiltin.xkey) = "key_type, key";
+}

@@ -1,0 +1,90 @@
+{
+    "fields": [
+    {
+        "text": {
+            "min_length": 1,
+            "max_length": 70,
+            "key": "title"
+        }
+    },
+    {
+        "url": {
+            "key": "targetUrl"
+        }
+    },
+    {
+        "text": {
+            "min_length": 1,
+            "max_length": 16,
+            "key": "brand"
+        }
+    },
+    {
+        "image": {
+            "width": 220,
+            "key": "imgUrl",
+            "height": 220
+        }
+    },
+    {
+        "url": {
+            "key": "app_url"
+        }
+    },
+    {
+        "text": {
+            "key": "app_name"
+        }
+    },
+    {
+        "text": {
+            "key": "apk_name"
+        }
+    },
+    {
+        "text": {
+            "key": "app_id"
+        }
+    },
+    {
+        "text": {
+            "key": "url_type"
+        }
+    },
+    {
+        "text": {
+            "key": "app_version"
+        }
+    },
+    {
+        "text": {
+            "key": "doc_id"
+        }
+    },
+    {
+        "url": {
+            "key": "userPortrait"
+        }
+    },
+    {
+        "url": {
+            "key": "exposureUrl"
+        }
+    },
+    {
+        "url": {
+            "key": "monitorUrl"
+        }
+    },
+    {
+        "url": {
+            "key": "naUrl"
+        }
+    }
+    ],
+    "title_key": "title",
+    "desc_key": "brand",
+    "click_url_key": "DOWNLOAD_IOS_APP_URL",
+    "product_num": 1,
+    "image_size": 3
+}

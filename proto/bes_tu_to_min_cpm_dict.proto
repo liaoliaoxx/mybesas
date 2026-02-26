@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message BesTuToMinCpmDict {
+    required bytes tu = 1;
+    required uint64 min_cpm = 2;
+    
+    option(xbuiltin.xkey) = "tu";  
+};

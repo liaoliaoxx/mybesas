@@ -1,0 +1,15 @@
+import "xbox_option.proto";
+package feed.feedas;
+
+message CreditAcgFeature {
+    required uint32 person_credit = 1;
+    required uint32 job_stable = 2;
+    required uint32 high_consumer = 3;
+    required uint32 bx_score_13 = 4;
+    required uint32 bx_score_10 = 5;
+    required uint32 wx_model_694 = 6;
+    required uint32 newuser = 7;
+    required uint32 za_fraud = 8;
+    required uint32 jiexin_score = 9;
+    option (xbox.options).generate_xbox = true;
+};

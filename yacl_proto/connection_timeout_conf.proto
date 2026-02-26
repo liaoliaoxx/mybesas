@@ -1,0 +1,28 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message SrcAppTimeoutDesc {
+    required uint32 timeout    = 1;
+    optional string src_app_list  = 2;
+    optional string tu_list  = 3;
+    optional string src_list  = 4;
+    optional string isp = 5[default = ""];
+    optional uint32 hedge_timeout = 6[default = 0, (yacl.yacl_field_condition) = true];
+};
+
+message SrcConditionTimeoutDesc {
+    required int32 timeout = 1;
+    optional string src_list  = 2;
+    optional string condition = 3[default = ""];
+}
+
+message ConnectionTimeoutDesc {
+    required bytes module = 1[(yacl.key) = true];
+    repeated SrcAppTimeoutDesc src_app_timeout  = 2; 
+    repeated SrcConditionTimeoutDesc src_condition_timeout = 3;
+};
+
+message ConnectionTimeoutConf {
+    repeated ConnectionTimeoutDesc connection_timeout_info = 1; 
+    option(yacl.yacl_conf_file) = true;
+}

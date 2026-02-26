@@ -1,0 +1,57 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message InnerMatchType {
+    required uint32 match_type = 1; 
+}
+
+message PaAdSlotItem {
+    // src_id
+    required uint64 src_id              = 1 [(yacl.key) = true];
+    // cmatch
+    optional uint64 cmatch_id           = 2;
+    // pa::dsp::interface::FlowType
+    // 2:app, 3:wap, 4:tieba
+    optional uint32 flow_type           = 3;
+    // pa::dsp::interface::AdType
+    // 0:search, 1:feed, 2:display
+    optional uint32 ad_type             = 4;
+    // 回传给外部的flow_type
+    // 1:wise; 6:app
+    optional uint32 external_flow_type  = 5;
+    // 能投投放的mt列表
+    repeated uint64 allowed_mt_list     = 6;
+    // 是否打开，可用于爱迪生实验
+    optional uint32 enable              = 7 [default=1];
+    // 是否可以打开pds的随机商品触发
+    optional uint32 enable_pds_random_comp = 8 [default=1];
+    // 文章详情页有两个广告位：文末商品卡片和文章下发广告位
+    // 该配置为ture时下发标记为到pds，要求在文章下方的广告位上过滤文末商品卡能展现的商品
+    // 保证同一个文章详情页不展现的两个位置不展现相同的商品
+    // owner: huhong01
+    // date: 2018-08-02
+    optional uint32 enable_content_product_filter = 9 [default=0];
+    // 支持的触发通道
+    // 如果为空，则表示支持所有广告触发通道
+    // 如果非空，则只支持列表中的广告触发通道
+    // 触发通道的定义见 dsp-interface/ pa_commom_types.proto TriggerChannel
+    // 目前仅用于控制是否下发对应通道触发的特征
+    // owner: huhong01
+    // date: 2018-08-02
+    repeated InnerMatchType allowed_inner_matchtype_list = 10;
+    // app type
+    // 0 手百app； 1 wap； 2 贴吧app； 3 好看app;  4 网盟
+    optional uint32 app_type = 11[default=0];
+    // 是否是 bes 商品卡流量
+    // owner: huhong01
+    // date: 2018-12-20
+    // 如果是，需要从透传数据中解析出文章id下发到bs和pds
+    optional uint32 is_bes_content_product_flow = 12[default=0];
+}
+
+message PaAdSlotConf {
+    repeated PaAdSlotItem items = 1;
+
+    option(yacl.yacl_conf_file) = true;
+}

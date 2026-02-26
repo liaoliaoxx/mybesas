@@ -1,0 +1,13 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+new_predictor_models.conf -i "new_predict_phases[phase_name=unified_predict_phase].models[model_name=feedbesroihq].query_schemas.@schemas:media_pv"
+new_predictor_models.conf -i "new_predict_phases[phase_name=unified_predict_phase].models[model_name=feedbesroihq_remianq].query_schemas.@schemas:media_pv"
+
+[besas_conf_nodiff]
+new_predictor_models.conf -d "new_predict_phases[phase_name=unified_predict_phase].models[model_name=feedbesroihq].query_schemas.schemas[-1]"
+new_predictor_models.conf -d "new_predict_phases[phase_name=unified_predict_phase].models[model_name=feedbesroihq_remianq].query_schemas.schemas[-1]"
+
+
+[besas_data_diff]
+

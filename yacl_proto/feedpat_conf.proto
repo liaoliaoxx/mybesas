@@ -1,0 +1,23 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message FeedpatConf {
+    optional uint64 enable_channels = 1;
+
+    optional uint32 rt_feature_limit = 11;
+    // 商品定向KT暗投默认消费占比
+    optional float dft_kt_at_budget_ratio = 12 [default = 0.2];
+    optional uint32 it_feature_limit = 13;
+    optional uint32 kt_feature_limit = 14;
+
+    // demand info
+    optional uint32 expect_product_per_pset = 21;
+    optional uint32 expect_pset_num = 22;
+    optional uint32 expect_all_product_num = 23;
+
+    optional uint64 kt_at_cpm_threshold = 24;
+    optional uint32 kt_at_cut_num = 25;
+
+    option(yacl.yacl_conf_file) = true;
+}

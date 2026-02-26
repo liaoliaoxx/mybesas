@@ -1,0 +1,22 @@
+{
+ "reserved": {
+  "siteid": ${siteid},
+  "sjhAppid": ${sjhAppid}
+ },
+ "url": "${targetUrl}",
+ "mt": 520,
+ "brand": "${brand}",
+ "title": "${title}",
+ "pictures": [
+  {
+   "image": "${imgUrl_1}",
+   "width": 370,
+   "height": 245
+  }
+ ],
+ "exposure_url": "${exposureUrl}",
+ "monitor_url": "${monitorUrl}",
+ "na_url": "${naUrl}",
+ "desc1": "${desc1}",
+ "desc2": "${desc2}"
+}

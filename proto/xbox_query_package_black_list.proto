@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message XboxQueryPackageBlackList {
+    required bytes query = 1;
+    required bytes query_package = 2;
+    option (xbuiltin.xkey) = "query,query_package";
+}

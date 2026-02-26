@@ -1,0 +1,33 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message ImagePluginParams {
+    optional uint32 image_replace_bucket_down = 1[default = 50]; 
+    optional bytes mt_list = 2[default = '3176,3177,16510,16511,16512,16513,16515']; //图片替换mt列表,英文","作为分隔符, 如3176,3177
+    repeated bytes imageq_fea = 3; // image Q 依赖的feature
+    optional uint32 image_candidate_num = 4; //图片优选候选最大图片数 
+    optional bytes forbid_srcid_list = 5[default = '1073,1269']; //禁止做图片替换src_id列表,英文","作为分隔符, 如1073,1269
+    optional float imageq_recommend_w = 6[default = 1.0];
+    optional float imageq_recommend_b = 7[default = 0.0];
+    optional float imageq_recommend_t = 8[default = 1.0];
+    optional float imageq_self_w = 9[default = 1.0];
+    optional float imageq_self_b = 10[default = 0.0];
+    optional float imageq_self_t = 11[default = 1.0];
+    optional float img_pos_1_weight = 12[default = 1.0];
+    optional float img_pos_2_weight = 13[default = 1.0];
+    optional float img_pos_3_weight = 14[default = 1.0];
+    optional string feed_image_xbox_name = 15[default = ""];
+    optional uint32 image_material_version = 16[default = 0];
+    optional bytes enable_srcid_list       = 17[default = '1092,1093']; //图片替换src_id列表,英文","作为分隔符, 如1092,1093
+    optional uint32 self_image_edit_mode = 18[default = 0]; //自提图处理mode
+    optional uint32 image_order_mask     = 19[default = 7]; //自提图推荐图混排掩码
+    optional bytes rec_reason_support_mtids = 20[default = '3176,16515,16518']; //推荐理由支持mt
+    optional bytes hot_tag_support_mtids    = 21[default = '3176,16515,16518,3177,16513,16525,16532,16538,16511,16512'];
+    optional bytes rec_reason_thompson_opt_blacklist = 22[default = '207,209,206,403,2402,2401,2202,201']; //推荐理由EE优选不支持trade
+    optional double epsilon = 23[default = 0.05];//推荐理由冷启动概率
+    optional uint64 confi_eshow = 24[default = 1];
+    optional uint64 confi_click = 25[default = 1];
+    optional bytes rec_reason_thompson_opt_blacklist_new = 26[default = '200207,200208,200205,201204,201203,201406,200201']; //推荐理由EE优选不支持trade切换MEG行业    
+    optional uint32 dynamic_display_rec_reason_limit = 27[default = 3]; // 推荐理由支持动态轮播的理由个数，默认3个
+    option(yacl.yacl_conf_file) = true;
+};

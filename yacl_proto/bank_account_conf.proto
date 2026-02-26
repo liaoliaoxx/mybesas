@@ -1,0 +1,23 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+
+message BankAccountCmatchGroupParamsDesc {
+    required uint32 cmatch_group_id = 1[(yacl.key) = true];
+    optional string budget_cmatchs = 2[default=""];
+    optional string budget_transtypes = 3[default=""];
+    optional uint32 budget_id = 4[default=0];
+    optional uint32 version_id = 5[default=0];
+    optional uint32 accel_delta_price=6[default=10000];
+    optional uint32 slowdown_delta_price=7[default=10000];
+}
+
+message BankAccountConf {
+    optional uint64 dict_timestamp_key_unitid = 1[default=0];
+    optional uint32 dict_timestamp_key_cmatch_key = 2[default=0];
+    optional uint32 dict_timestamp_expire_max_seconds = 3[default=2400]; //default 2400s=40min
+    optional uint32 dict_timestamp_today_check = 4[default=0]; //check dict_timestamp is today
+    repeated BankAccountCmatchGroupParamsDesc bank_account_cmatch_group_params = 5;
+    optional uint32 type_set_adv_info_for_nar = 6[default=0]; //0:not set; 1:all set; 2:version_id==2 not set
+    option(yacl.yacl_conf_file) = true;
+}

@@ -1,0 +1,29 @@
+{
+    "reserved": {
+        "siteid": ${siteid},
+        "sjhAppid": ${sjhAppid}
+    },
+    "mt": 16507,
+    "apk_name": "DFT",
+    "app_name": "DFT",
+    "firm_name": "DFT",
+    "url_type": "1",
+    "user_portrait": "${userPortrait}",
+    "url": "${targetUrl}",
+    "brand": "${brand}",
+    "pictures": [
+        {
+            "image": "${imgUrl_1}"
+        },
+        {
+            "image": "${imgUrl_2}"
+        },
+        {
+            "image": "${imgUrl_3}"
+        }
+    ],
+    "exposure_url": "${exposureUrl}",
+    "monitor_url": "${monitorUrl}",
+    "title": "${title}",
+    "na_url": "${naUrl}"
+}

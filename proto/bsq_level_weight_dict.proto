@@ -1,0 +1,11 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message BsqLevelWeightDict {
+    optional uint32 search_level = 1;
+    optional bytes key = 2;
+    required float alpha = 3;
+
+    option (xbuiltin.xkey) = "search_level, key";
+}

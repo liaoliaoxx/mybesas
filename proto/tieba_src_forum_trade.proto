@@ -1,0 +1,12 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message TiebaSrcForumTrade {
+    optional uint32 src_id = 1;
+    optional bytes forum = 2;
+    optional bytes trades = 3;
+    
+    option (xbuiltin.xkey) = "src_id,forum";
+
+};

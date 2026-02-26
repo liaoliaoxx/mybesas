@@ -1,0 +1,23 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message ChangshangFreqControlDict {
+    optional string tu = 1;
+    optional uint32 changshang_bes_freq_type = 2;
+    repeated uint32 changshang_cmatch_expand = 3;
+    repeated string changshang_appsid_expand = 4;
+    repeated string changshang_tu_expand = 5;
+    optional uint32 changshang_upin_time_interval  = 6;
+    optional uint32 changshang_upin_userid_time_interval  = 7;
+    optional uint32 changshang_upin_ideaid_time_interval  = 8;
+    optional uint32 changshang_upin_planid_time_interval  = 9;
+    optional uint32 changshang_upin_winfo_time_interval  = 10;
+    optional uint32 changshang_upin_title_time_interval  = 11;
+    optional uint32 changshang_upin_query_time_interval  = 12;
+    optional uint32 changshang_upin_subject_freq_time_interval  = 13;
+    optional uint32 changshang_upin_reserved1_time_interval  = 14;
+    optional uint32 changshang_upin_reserved2_time_interval  = 15;
+    optional uint32 changshang_upin_reserved3_time_interval  = 16;
+
+    option (xbuiltin.xkey) = "tu";
+};

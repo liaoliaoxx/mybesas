@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas.haokan.cuid_tag;
+
+message HaokanCuidTag {
+    required uint32 tag = 1;
+    option (xbox.options).generate_xbox = true;
+};

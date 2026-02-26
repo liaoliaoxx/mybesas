@@ -1,0 +1,17 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message NewstyleMtInfoDesc {
+    required uint32 mt_id = 1[(yacl.key) = true];
+    optional bytes input_url_name = 2[default = "newstyleTargetUrl"];
+    optional bytes output_url_name = 3[default = "newstyleRcvUrl"];
+    optional uint32 need_xst = 4[default = 0];
+    optional uint32 need_rcv_url = 5[default = 0];
+    optional uint32 need_302_to_200 = 6[default = 0];
+    optional bytes k_filed_ext_value = 8[default = "0"];
+}
+
+message NewstyleMtInfoConf {
+    repeated NewstyleMtInfoDesc newstyle_mt_info= 1;
+    option(yacl.yacl_conf_file) = true;
+}

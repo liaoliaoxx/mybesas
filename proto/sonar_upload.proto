@@ -1,0 +1,16 @@
+import "tianlu_interface.proto";
+
+package feedas.sonar;
+
+message Ad {
+    optional feed.tianlu.AdBaseInfo ad_base_info = 1;
+    optional feed.tianlu.AdExtInfo ad_ext_info = 2;
+};
+
+message BesAsResponse {
+    message SrcList {
+        optional uint32 cmatch = 1;
+        repeated Ad ad_list = 2;
+    };
+    repeated SrcList src_list  = 1;
+};

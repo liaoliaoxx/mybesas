@@ -1,0 +1,6 @@
+import "xbox_option.proto";
+package feed.feedas.cuid2refresh;
+message CuidRefreshPred {
+    required uint32 pred = 1;  
+    option (xbox.options).generate_xbox = true;
+};

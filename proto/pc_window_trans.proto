@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas.pc_window_trans;
+message PcWindowTrans {
+    optional bytes url = 1;
+    optional uint32 mtid = 2;
+    option (xbox.options).generate_xbox = true;
+}

@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message ZhitouUrlWhitelistDict {
+    optional uint64 user_id = 1;
+    optional string url_prefix = 2;
+    optional string apk_name = 3;
+
+    option (xbuiltin.xkey) = "user_id"; 
+}

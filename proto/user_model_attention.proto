@@ -1,0 +1,23 @@
+import "xbox_option.proto";
+package feed.feedas.user_model_attention;
+
+message AttentionItem {
+    optional string att_term = 1;
+    optional float weight = 2;
+    optional float score = 3;
+    optional uint64 shows_num = 4;
+    optional uint64 shows_timestamp = 5;
+    optional uint64 click_num = 6;
+    optional uint64 click_timestamp = 7;
+    optional uint64 last_click_show_num = 8;
+    optional uint64 cur_total_show = 9;
+    optional uint32 sum_show_bid = 10;
+    optional uint32 sum_click_bid = 11;
+};
+
+message UserModelAttention {
+    optional uint64 update_time = 1;
+    repeated AttentionItem att_set = 2;
+    option (xbox.options).generate_xbox = true;
+};
+

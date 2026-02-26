@@ -1,0 +1,1 @@
+123456	2	http://aod-wushuang-video.cdn.bcebos.com/tag.png	http://aod-wushuang-video.cdn.bcebos.com/tag_dark.png	4.375

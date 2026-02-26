@@ -1,0 +1,14 @@
+import "xbox_option.proto";
+package feed.feedas.bes_interested_term;
+message BesInterestedTerm {
+    optional string clks_pattern = 1[default = "-"];
+    optional string main_interest_2day = 2[default = "-"];
+    optional string general_interest_2day = 3[default = "-"];
+    optional string main_interest_7day = 4[default = "-"];
+    optional string general_interest_7day = 5[default = "-"];
+    optional string main_interest_14day = 6[default = "-"];
+    optional string general_interest_14day = 7[default = "-"];
+    optional string main_interest_30day = 8[default = "-"];
+    optional string general_interest_30day = 9[default = "-"];
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message FeedAttentionClassWeightDict {
+    optional string attention = 1;
+    optional string content = 2;
+
+    option(xbuiltin.xkey) = "attention";
+};

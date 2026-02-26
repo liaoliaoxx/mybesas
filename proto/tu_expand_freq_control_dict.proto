@@ -1,0 +1,13 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message TuExpandFreqControlDict {
+    optional string tu = 1;
+    repeated uint32 cmatch_expand = 2;
+    repeated string appsid_expand = 3;
+    repeated string tu_expand = 4;
+    optional string freq_control_id = 5;
+    optional uint32 time_interval  = 6;
+
+    option (xbuiltin.xkey) = "tu";
+};

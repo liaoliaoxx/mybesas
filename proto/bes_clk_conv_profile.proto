@@ -1,0 +1,12 @@
+import "xbox_option.proto";
+package feed.feedas.bes_clk_conv_profile;
+message BesClkConvProfile {
+    optional string bes_clk_conv_profile_day30 = 1;
+    optional string bes_clk_conv_profile_day7 = 2;
+    optional string dev_entity_clk_1m_cate_profile = 3;
+    optional string dev_entity_cv_1m_cate_profile = 4;
+    optional string dev_entity_clk_1m_profile = 5;
+    optional string dev_entity_cv_1m_profile = 6;
+    optional string bes_address_level = 7;
+    option (xbox.options).generate_xbox = true;
+};

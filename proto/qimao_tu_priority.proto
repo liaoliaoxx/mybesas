@@ -1,0 +1,12 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+
+message TuPriorityDict{
+    required uint32 cmatch = 1;
+    required bytes tu = 2;
+    required bytes tu_group = 3;
+    required uint32 priority = 4;
+    required bytes prefix = 5;
+    option (xbuiltin.xkey) = "cmatch, tu";
+};

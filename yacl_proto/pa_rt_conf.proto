@@ -1,0 +1,38 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+message PaRtTagNumLimit {
+    required uint64 source                      = 1 [(yacl.key) = true];
+    optional int32 tag_num                      = 2;
+}
+
+message PaRtConf {
+    // 发往bs的rt tag最大位数
+    optional uint32 bs_tag_max_length           = 1;
+    // 使用 cpm 词典的版本
+    optional uint32 cpm_dict_version            = 2;
+
+    optional uint32 default_cpm                 = 3;
+    // head shuffle限制
+    optional uint32 shuffle_limit               = 4;
+    // 发往pds的特征截断
+    optional uint32 rt_tags_truncate_num        = 5;
+    // 人群特征词数目截断
+    optional uint32 crowd_tags_truncate_num     = 6;
+    // otpa 历史人群tag截断数目
+    optional uint32 otpa_pkg_tag_truncate_num   = 7;
+    // 请求filter prod xbox的设备id最小长度限制，用于容错
+    optional uint32 filter_prod_xbox_key_length = 8;
+    // 请求filter prod xbox返回商品发送给pds的截断长度
+    optional uint32 filter_prod_xbox_num_limit  = 9;
+    // 使用 cmatch cpm 词典的版本
+    optional uint32 cmatch_cpm_dict_version  = 10;
+
+    // 给rt的tag数量分source增加限制
+    // 背景是looklike tag数过多，影响了唯品会的触发
+    repeated PaRtTagNumLimit rt_tag_num_limit     = 12;
+
+    option(yacl.yacl_conf_file) = true;
+}
+

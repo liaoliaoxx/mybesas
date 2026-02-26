@@ -1,0 +1,16 @@
+import "xbox_option.proto";
+package feed.feedas.bes_attention;
+
+message BesAttention {
+    optional string bes_refresh_state = 1;
+    optional string bes_refresh_count = 2;
+    optional string bes_category_profile = 3;
+    optional string bes_site_profile = 4;
+    optional string bes_feed_attention_video = 5;
+    optional string bes_feed_attention_short_attentions = 6;
+    optional string bes_realtime_total_status = 7;
+    optional string bes_realtime_ideaid_status = 8;
+    optional string bes_realtime_mtid_status = 9;
+
+    option (xbox.options).generate_xbox = true;
+};

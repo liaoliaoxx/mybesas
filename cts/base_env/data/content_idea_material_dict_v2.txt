@@ -1,0 +1,3 @@
+1111	0.8	[	title1	1111	url1	csid1	3177				0	0	title1	1111	url1	csid1%csid2	3177	11,2			0	0	title1	1111	url1	csid1	3177	3			0	0	title1	1111	url1	csid1	16151				0	0	]
+2222	0.6	[	title2	2222	url2	csid2	3177		targeturl	videourl	777777	20	]
+4444	-0.5	[	title4	4444	url4	cisd4	3177		targeturl4	videourl4	999999	15	]

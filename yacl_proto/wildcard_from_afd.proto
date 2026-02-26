@@ -1,0 +1,13 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message WildcardFromAfd {
+    required uint32 alive = 1;
+    required bytes wildcard_key = 2;
+    required bytes general_trans_map_key = 3;
+}
+
+message WildcardFromAfdConf {
+    repeated WildcardFromAfd wildcard_from_afd = 1;
+    option(yacl.yacl_conf_file) = true;
+}

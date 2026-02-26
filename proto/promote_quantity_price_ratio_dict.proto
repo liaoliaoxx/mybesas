@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message PromoteQuantityPriceRatioDict {
+    optional uint64 unit_id = 1;
+    optional float price_ratio = 2;
+    option(xbuiltin.xkey) = "unit_id";
+};

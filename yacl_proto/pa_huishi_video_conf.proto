@@ -1,0 +1,9 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message PaHuishiVideoConf {
+    optional uint32 huishi_video_dict_version = 1;
+    optional uint32 base_video_dict_version = 2;
+
+    option(yacl.yacl_conf_file) = true;
+}

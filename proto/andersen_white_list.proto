@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message AndersenWhiteList {
+    optional uint32 id_type = 1;
+    optional uint64 white_list_id = 2;
+    option (xbuiltin.xkey) = "id_type, white_list_id";
+}

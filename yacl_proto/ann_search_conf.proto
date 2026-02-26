@@ -1,0 +1,25 @@
+import "yacl-options.proto";
+package feed.feedas.conf;
+
+message SearchSelector {
+    required int32 id              = 1;
+    required int32 branch          = 2; // branch id
+    required int32 key_type        = 3; // 标记ann文本出处
+    optional uint32 max_key_num    = 4 [default = 1]; // 最大检索文本量
+    optional int32 truncate_num    = 5 [default = 3]; // 整体截断数
+    optional int32 extract_type    = 6 [default = 0]; // 返回结果提取方式
+};
+
+message AnnSrcConfig {
+    required int32 src_id         = 1;
+    repeated int32 selector        = 2;
+    optional int32 ann_search_num  = 3 [default = 5];
+    optional int32 ann_search_k    = 4 [default = -1];
+};
+
+message AnnSearchConf {
+    repeated SearchSelector ann_selector     = 1;
+    repeated AnnSrcConfig ann_src_config     = 2;
+    
+    option(yacl.yacl_conf_file) = true;
+};

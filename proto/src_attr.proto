@@ -1,0 +1,12 @@
+import "xbuiltin-options.proto";
+
+package feed.as.dict;
+
+message SrcAttr {
+    optional uint32 src_id = 1;
+    optional uint32 cmatch = 2;
+    optional uint32 ad_num = 3;
+    optional uint32 ad_mode = 4;
+    repeated uint32 mts = 5;
+    option (xbuiltin.xkey) = "src_id";
+};

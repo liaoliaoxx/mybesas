@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message UasAttributeThresholdDict {
+    optional string attribute_name = 1;
+    optional uint32 attribute_threshold = 2;
+
+    option (xbuiltin.xkey) = "attribute_name";
+};

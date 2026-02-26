@@ -1,0 +1,16 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message KfieldKeysInfo {
+    required bytes key               = 1;
+    required bytes rd                = 2;
+    required bytes sample            = 3;
+    required bytes meaning           = 4;
+    optional int32 max_value_length  = 5[default = 0];
+    optional int32 kfield_flow_type  = 6[default = 0];
+};
+
+message KfieldKeysInfoConf {
+    repeated KfieldKeysInfo kfield_keys_info = 1;
+    option(yacl.yacl_conf_file) = true;
+};

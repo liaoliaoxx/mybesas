@@ -1,0 +1,25 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message AutoMediaMiningtypeUseridDict {
+    optional uint32 bes_target_tag = 1;
+    optional uint32 tag_priority = 2;
+    optional uint32 tag_mining_type = 3;
+    repeated uint64 user_id = 4;
+
+    option (xbuiltin.xkey) = "bes_target_tag";
+}
+
+message AutoMediaTagToAppsidDict {
+    optional uint32 bes_target_tag = 1;
+    optional bytes app_sid = 2[default = ""];
+
+    option (xbuiltin.xkey) = "bes_target_tag";
+}
+
+message BesRemarkTagDict {
+    required bytes device_id = 1;
+    optional uint32 bes_target_tag = 2;
+
+    option (xbuiltin.xkey) = "device_id";
+}

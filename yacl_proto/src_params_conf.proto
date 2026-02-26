@@ -1,0 +1,14 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message SrcParamsDesc {
+    required int32 src_id = 1[(yacl.key) = true];
+    optional uint32 minbid = 2[default=0];
+    optional float src_bid_ratio = 3[default=0];
+    optional float src_bid_ratio_default = 4[default=0];
+    optional float prog_ad_bid_ratio = 5[default=1.0];
+};
+message SrcParamsConf {
+    repeated SrcParamsDesc src_params = 1;
+    option(yacl.yacl_conf_file) = true;
+}

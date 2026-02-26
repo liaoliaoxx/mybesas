@@ -1,0 +1,7 @@
+import "xbox_option.proto";
+package feed.feedas.style_optimization_ctrq;
+
+message StyleOptimizationCtrq {
+    optional float ctrq = 1;
+    option (xbox.options).generate_xbox = true;
+};

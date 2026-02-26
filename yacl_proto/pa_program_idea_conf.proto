@@ -1,0 +1,20 @@
+import "yacl-options.proto";
+
+package feed.feedas;
+
+// etype到mt的映射表
+message PaEtypeMtInfo {
+    // 程序化创意mtid,528/529
+    optional uint64 mt_id = 1;
+    // 元素mtid(目前只会有一个)
+    repeated uint64 element_mt_ids = 2;
+    // 元素类型：1标题，2小图，3大图，4三图, 5视频
+    optional uint32 etype = 3;
+}
+
+// 程序化创意相关配置
+message PaProgramIdeaConf {
+    repeated PaEtypeMtInfo etype_mt_infos = 1;
+
+    option(yacl.yacl_conf_file) = true;
+}

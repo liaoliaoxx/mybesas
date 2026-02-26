@@ -1,0 +1,9 @@
+import "xbox_option.proto";
+package feed.feedas.feed_graph_user_vec_xbox;
+
+message FeedGraphUserVec {
+    required int32 version              = 1;
+    required int32 dim                  = 2;   
+    repeated float weight               = 3; 
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,17 @@
+import "xbox_option.proto";
+package feed.feedas.xbox_ue_threshold;
+
+message EntityItem {
+    optional bytes entity = 1;  // 实体名
+    optional uint32 thr = 2;    // 次数阈值
+};
+message MegTradeItem {
+    optional uint32 trade2 = 1; // 行业名
+    optional float thr = 2;     // 比例阈值
+};
+
+message UeThreshold {
+    repeated EntityItem entity_items = 1;
+    repeated MegTradeItem meg_trade_items = 2;
+    option (xbox.options).generate_xbox = true;
+};

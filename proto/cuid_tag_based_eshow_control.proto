@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message CuidTagBasedEshowControlRatioDict {
+    required string tag = 1;
+    required uint32 level = 2;
+    required float ratio = 3;
+    option (xbuiltin.xkey) = "tag, level";
+};

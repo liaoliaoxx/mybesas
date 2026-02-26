@@ -1,0 +1,10 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message CoecTranstypeTrade2CmatchDict {
+    optional uint32 transtype = 1;
+    optional uint32 trade2 = 2;
+    optional uint32 cmatch = 3;
+    optional uint32 cvr = 4;
+    optional float pcvr = 5;
+    option (xbuiltin.xkey) = "transtype, trade2, cmatch";
+}

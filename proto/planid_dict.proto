@@ -1,0 +1,6 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message PlanidDict{
+    required uint64 plan_id = 1;
+    option (xbuiltin.xkey) = "plan_id";
+};

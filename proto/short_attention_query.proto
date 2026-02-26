@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+
+package feed.feedas.dict;
+message ShortAttentionQuery {
+    optional bytes attention = 1;
+    repeated bytes query     = 2;
+
+    option (xbuiltin.xkey) = "attention";
+};

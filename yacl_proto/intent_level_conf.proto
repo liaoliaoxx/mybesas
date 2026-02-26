@@ -1,0 +1,18 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message IntentLevel {
+    required uint32 level               = 1[default=0];
+    required double min_weight          = 2[default=-1];
+    required double max_weight          = 3[default=1];
+    optional double similarity_weight   = 4[default=0];
+    optional double similarity_max      = 5[default=0];
+    optional double normalize_min       = 6[default=0];
+    optional double normalize_max       = 7[default=1];
+    
+}
+
+message IntentLevelConf {
+    repeated IntentLevel intent_level   = 1;
+    option(yacl.yacl_conf_file) = true;
+}

@@ -1,0 +1,525 @@
+import "user_locations.proto";
+import "redis_info.proto";
+package baidu.feedas;
+
+// 语言种类枚举，需要持续补充
+enum LanguageType {
+    ZN_CH = 0;   // 中文
+    THAI = 1;    // 泰文
+    // 以下补充标准列表
+}
+
+// 日志字符编码枚举
+enum CodeType {
+    CODE_TYPE_UNKNOWN = 0;   // 未知
+    UTF8 = 1;      // utf8，建议选用此编码打印
+    GBK = 2;       // gbk
+    GB18030 = 3;   // gb18030
+}
+
+message Common {
+
+//--------------------以下描述日志基础信息--------------------
+
+    // 日志所属产品线名称，此名称不会自动生成
+    optional string product_name = 1;
+
+    // 日志名称，此名称不会自动生成
+    optional string module_name = 2;
+
+    // 标识用户request的唯一id。logid主要用处将处理逻辑能够串联起来。我们强烈建议one action one logid。如果上游传入logid，本地将不要再重复生成，而是将上游的logid设置本字段中。
+    required string logid = 3;
+
+    // 此日志中使用的语言，默认为中文，不需要每行都打印，修改default来实现设置。
+    optional LanguageType language = 4[default = ZN_CH];
+
+    // 日志的字符编码，默认为未知，不需要每行都打印，修改default来实现设置。
+    optional CodeType code_type = 5[default = CODE_TYPE_UNKNOWN];
+
+//--------------------以下描述日志时间信息--------------------
+
+    // 服务器端记录的日志时间戳，单位为毫秒，此字段必打
+    required int64 timestamp = 10;
+}
+
+message AssistQ {
+    optional uint32 valid = 1;
+    optional uint32 qvalue = 2;
+    optional float bid_ratio = 3;
+    optional float k = 4;
+    optional int32 model_id = 5; 
+}
+
+message SimulationAdv {
+    optional uint32 user_id = 1;
+    optional uint64 plan_id = 2;
+    optional uint64 unit_id = 3;
+    optional uint64 winfo_id = 4;
+    optional uint64 idea_id = 5;
+    optional uint64 word_id = 6;
+    optional uint32 bid = 7;
+    optional uint32 minbid = 8;
+    optional uint32 ori_bid = 9;
+    optional uint32 bsq_value = 10;
+    optional uint32 is_authentic_q = 11;
+    optional uint32 ctrq = 12;
+    optional uint32 orig_ctrq = 13;
+    optional uint64 pricesort_q = 14;
+    optional uint32 price = 15;
+    optional uint32 vcg_reverse_price = 16;
+    optional uint32 rank = 17;
+    optional uint32 match_type = 18;
+    optional uint32 word_type = 19;
+    optional uint32 ad_flag = 20;
+    optional uint32 filter_id = 21;
+    optional bytes  word = 22;
+    optional bytes  target_url = 23;
+    optional bytes  title = 24;
+    optional bytes  desc1 = 25;
+    optional bytes  desc2 = 26;
+    optional uint32 blacklist_status = 27;
+    optional uint32 roi_status = 28;
+    optional float bid_ratio = 29;
+
+    //投放状态,账户预算,账户消费,计划预算,计划消费,是否来自词典
+    optional uint32 delivery_status = 30;//标准,加速,匀速
+    optional uint64 user_feed_budget = 31; //账户预算
+    optional uint32 user_total_consume = 32; //账户消费 与feedas数据类型一致
+    optional uint64 plan_feed_budget = 33; //计划预算
+    optional uint32 plan_total_consume = 34; //计划消费 与feedas数据类型一致
+    optional uint32 is_hit_delivery_plan_exp_dict = 35; //0 没有命中，1 命中
+
+    optional float transfer_ratio = 36;
+    optional double ctr_thr = 37;
+    optional double cpm_thr = 38;
+    
+    //预算控制补充字段
+    optional double pass_consume_ratio = 39; //匀速投放使用
+    optional double all_day_consume_ratio = 40; // 匀速投放使用
+    optional double coefficient_a = 41; //匀速投放时消费系数A
+    optional uint32 is_accelerate_successful = 42; //加速是否成功 0 否, 1 是
+    optional float  punish_price_ratio = 43; //加速投放成功后惩罚计费比
+    
+    optional double cpm_ue_thresh = 44; //用户体验作用于ranking_score的范围
+    optional double wctr = 45; //cpm和ctr的兑换值
+    optional double ctrq_decay_ratio = 46; //vcg计费的衰减因子
+
+    optional bytes subject = 47; //adv subject
+    optional bytes brand = 48; //adv brand
+
+    optional uint32 roiq = 49;
+    optional uint32 avg_roiq = 50;
+    optional float roiq_bid_ratio = 51;
+    optional uint32 roiq_thrd = 52;
+    optional uint32 mt_id = 53;
+
+    optional uint32 clkq = 54;
+    optional uint32 orig_clkq = 55;
+
+    optional double wclkq = 57; //多目标排序clkq因子的权重
+    optional double clkq_sort_t = 58; //多目标排序clkq变换的t因子
+    optional double pricesort_clkq = 59; //多目标排序经过t变换后的clkq
+
+    optional uint32 wconvq = 60;
+    optional uint32 avg_wconvq = 61;
+    optional uint32 wconvq_thrd = 62;
+
+    optional uint32 cyc_today = 63; //投放时段
+    optional bool   is_filter_by_bc = 64;
+    optional uint32 feed_ori_mt_id = 65;
+    
+    optional double oc_ori_chrg_speed = 66;
+    optional double oc_chrg_speed = 67;
+
+    optional uint32 bid_type = 70; // 1:cpc, 2:cpm, 3:ocpc
+    optional uint32 ocpc_bid = 71;
+    optional uint32 ocpc_level = 72;
+    
+    optional float cookie_brand_ctrq_ratio = 73;
+    optional int32 src_id = 74;
+
+    optional uint32 ecpc_mode = 75;
+    repeated uint32 newstyle_mts = 76;
+    
+    optional uint32 mining_type = 77;
+
+    optional uint32 ocpm_level = 78;
+    
+    optional uint32 cpm_unitid_type = 79;
+    repeated uint32 virtual_mt_ids = 80;
+    optional uint32 charge_mode = 81;
+    optional uint32 ocpc_click_mode = 82;
+    optional uint32 max_roiq = 83;
+    optional uint32 min_roiq = 84;
+    optional float ocpc_bid_ratio = 85;
+    optional uint32 orig_roiq = 86;
+    optional float reach_adjust_coe = 87;
+    optional float price_adjust_coe = 88;
+    optional uint32 ocpc_plus_strategy_type = 89;
+    optional uint32 is_ocpc_cancel_1stage = 90;
+    optional bytes last_ad_ideaid_ctrq_info = 91;
+    optional uint32 feedctrq_for_flt = 92;
+    optional uint64 scvr = 93;
+    optional uint64 ori_scvr = 94;
+
+    optional float tag_usersource_ocpc_discount_ratio = 95;
+    optional float tag_usersource_cpc_discount_ratio = 96;
+    optional uint32 tag_usersource_discount_type = 97;
+    optional uint32 pay_type = 98;
+    optional uint32 ad_channel                   = 99;
+    optional uint32 ocpc_explore_status = 100;
+    optional uint32 bsroiq = 101;
+    optional uint32 ctcvrq_value = 102;
+    optional uint64 cpm_transfer = 103;
+    optional uint32 matchtype_priority = 104;
+    optional uint32 ubmq           = 107;
+    optional int32 video_quality_score = 108;
+
+    optional uint32 deeproiq = 109;
+    optional uint32 is_ocpc_deep = 110;
+    optional uint32 deep_ocpc_bid = 111;
+    optional uint32 deep_trans_type = 112;
+    optional uint32 shallow_bid = 113;
+    optional uint32 deep_bid = 114;
+    optional float rrate = 115;
+    optional uint64 ad_cpm = 116;
+    optional int32  word_branch = 117;
+    optional uint32 ocpc_feedback_type = 118;
+    optional float ori_reach_adjust_coe = 119;
+    optional float customer_center_reach_adjust_coe = 120; 
+    optional float customer_center_cpa = 121;
+    optional float customer_center_ocpc_bid_avg = 122;
+    optional uint32 customer_center_convert_num = 123; 
+    optional uint32 dislikeq = 124;
+    optional double churn_ratio = 125;
+    optional double actionq_based_mincpm = 128;
+    optional uint32 eplayq = 131;
+    optional float eplayq_loss_cpm_delta = 132;
+    optional bool new_adv_flag = 133;
+    optional uint32 ideaid_created_time = 134;
+    optional double wdislikeq = 135;
+    optional double pricesort_dislikeq = 136;
+    optional double dislikeq_sort_t = 137;
+    optional bytes ctr_thr_map = 138;
+    optional bytes cpm_thr_map = 139;
+    optional uint32 unitid_created_time = 140;
+    optional double ue_loss = 141;
+    optional bool is_bes_cold_boot = 142;
+    optional float adv_sort_ratio = 143;
+    optional float adv_price_ratio = 144;
+    optional float ad_cpm_ratio = 145;
+    optional float bes_support_top1_ratio = 146;
+    optional uint32 cold_boot_tag = 147;
+    optional bool is_cache = 148;
+    optional int32 ad_type = 149;
+    optional bool is_rta = 150;
+    optional uint64 bes_cold_boot_cpm_decay = 151;
+    optional bool is_bes_cold_boot_rank_first = 152;
+    optional bytes query_trigger = 153;
+    optional bool is_remarket_adv = 154;
+    optional uint32 bes_remarket_adv = 155;
+    optional uint32 unit_day_clicks = 156;
+    optional uint32 unit_day_convs = 157;
+    optional uint64 unit_day_cold_boot_cpm_decay = 158;
+    optional bool is_bes_rank_first = 159;
+    optional uint32 coldboot_ori_bid = 160;
+    optional uint32 coldboot_ori_price = 161;
+    optional uint32 coldboot_ori_ctrq = 162;
+    optional double coldboot_ori_multarget_pricesort_score = 163;
+    optional uint64 coldboot_ori_pricesort_q = 164;
+    optional double coldboot_ori_gsp_score = 165;
+    optional uint64 coldboot_ori_ad_cpm = 166;
+    optional float ocpc_deep_ad_coef = 167;
+    optional float ocpc_deep_bid_weight = 168;
+    optional bool is_bes_cpmdelta_support = 169;
+    optional bool is_bes_strong_support = 170;
+    optional bool is_bes_weak_support = 171;
+    optional uint64 bes_cpm_delta = 172;
+    optional float cur_conv_ratio = 173;
+    optional float bes_cpmdelta_support_ratio = 174;
+    optional uint64 boost_id = 175;
+    optional uint32 boost_type = 176;
+    optional uint64 boost_target_budget = 177;
+    optional uint64 boost_budget_cost = 178;
+    optional bool is_boost_budget = 179;
+    optional uint32 boost_exit_status = 180;
+    optional bool is_boost_adv = 181;
+    optional int32 boost_spend_budget = 182;
+    optional int64 boost_target_effect = 183;
+    optional double boost_cpm_delta = 184;
+    optional uint32 trade2_meg = 185;
+    optional uint32 cold_hot_adv_type = 186;
+    optional uint32 bes_unit_support_ori_bid = 187;
+    optional uint32 bes_unit_support_ori_price = 188;
+    optional uint32 bes_unit_support_ori_ctrq = 189;
+    optional double bes_unit_support_ori_multarget_pricesort_score = 190;
+    optional uint64 bes_unit_support_ori_pricesort_q = 191;
+    optional double bes_unit_support_ori_gsp_score = 192;
+    optional uint64 bes_unit_support_ori_ad_cpm = 193;
+    optional uint64 bes_unit_support_cpm_decay = 194;
+    optional bool is_bes_unit_support_rank_first = 195;
+    optional uint32 adcpm_type = 196;
+    optional uint32 k12flq = 197;
+    optional bool is_need_cpm_support = 198;
+    optional uint32 bes_support_type = 199;
+    optional bool is_bes_cpmdelta_support_rank_first = 200;
+    optional bool is_bes_support_rank_first = 201;
+    optional bool is_need_strong_support = 202;
+    optional uint64 com_idea_id = 203;
+    optional bytes csid_list = 204;
+    optional uint64 video_sign = 205;
+    optional uint64 compose_id = 206;
+    optional bool is_win_ad = 207;
+    optional uint32 entity_id = 208;
+    optional float cold_hot_adv_sortq = 211;
+    optional double multarget_pricesort_score = 212;
+    optional bool is_bes_support_select = 213;
+    optional float coldboot_ori_adcpm_ratio = 214;
+    optional float coldboot_ori_price_ratio = 215;
+    optional float bes_support_cpm_a = 216;
+    optional uint64 bes_support_cpm_b = 217;
+    optional double bes_support_sort_cpm = 218;
+    optional double bes_support_under_cpm = 219;
+    optional float bes_support_price_ratio = 220;
+    optional float bes_support_top1_ratio1 = 221;
+    optional float bes_support_top1_ratio2 = 222;
+    optional float bes_support_adcpm_ratio = 223;
+    optional uint64 bes_support_cpm_decay = 224;
+    optional uint32 bes_assistq = 225;
+    optional float bes_assistq_k_val = 226;
+    optional uint32 assistq = 227;
+    optional float assistq_bid_ratio = 228;
+    repeated AssistQ assist_q = 229;
+    optional uint32 ori_ocpc_bid = 230;
+    optional uint32 rta_bid_type = 231;
+    optional bool is_video_coldboot_support = 232;
+    optional uint32 bes_boost_sort_target = 233;
+    optional float bes_boost_bs_cpm_ratio = 234;
+    optional float bes_boost_as_cpm_ratio = 235;
+    optional uint32 bes_bs_assistq_qvalue = 236;
+    optional float bes_boost_bid_ratio = 237;
+    optional uint32 bes_boost_before_bid = 238;
+    optional uint32 bes_boost_after_bid = 239;
+    optional uint32 bes_boost_cpm_delta = 240;
+    optional uint32 multarget_sort_loc = 241;
+    optional bool rta_convs_control = 242;
+    optional float bes_support_top1_ratio3 = 243;
+    optional bool is_bes_under_cpm_adv = 244;
+    optional uint32 rta_origin_bid = 245;
+    optional uint32 rta_expid = 246;
+    optional bool is_cache_rank_first = 247;
+    optional bool is_cache_select_first = 248;
+    optional uint64 rta_cache_qid = 249;
+    optional uint64 bes_boost_eshow = 250;
+    optional uint64 bes_boost_click = 251;
+    optional uint32 bes_boost_select_qvalue = 252;
+    optional uint32 bes_boost_select_qtype = 253;
+    optional uint32 bes_boost_deeproiq_thr = 254;
+    optional uint32 bes_boost_assistq_thr = 255;
+    optional uint32 bes_boost_roiq_thr = 256;
+    optional uint32 bes_boost_ctrq_thr = 257;
+    optional uint32 bes_boost_bid_delta = 258;
+    optional uint32 bes_boost_before_price = 259;
+    optional uint32 bes_boost_after_price = 260;
+    optional bool bes_mvp = 261;
+    optional uint32 rta_ori_bid = 262;
+    optional float rta_bid_rise = 263;
+    optional uint32 bes_boost_fillback_bid_delta = 264;
+    optional uint64 bes_boost_fillback_cpm_delta = 265;
+    optional uint32 bes_support_fillback_rank = 266;
+    optional uint64 bes_mvp_budget = 267;
+    optional uint32 bes_mvp_price = 268;
+    optional uint32 bid_before_trunc = 269;
+    optional double gsp_score = 270;
+    optional double gsp_score_without_assist = 271;
+    optional uint32 collaborate_recall_repeat_type = 272;
+    optional uint64 bes_near_under_cpm = 273;
+    optional uint32 cache_adv_type = 274;
+    optional bytes cache_predictor_qdiff = 275;
+    optional double bes_mvp_price_ratio = 276;
+    optional int32 user_bank = 277;
+    optional int64 tu_bank = 278;
+    optional bool bes_mvp_save = 279;
+    optional double bes_mvp_under_ratio = 280;
+    optional double bes_mvp_push_ratio = 281;
+    optional double bes_mvp_save_ratio = 282;
+    optional double bes_mvp_tu_ratio = 283;
+    optional uint32 mvp_backfill_select_qvalue = 284;
+    optional uint32 mvp_backfill_select_qtype = 285;
+    optional uint32 mvp_filled_select_qvalue = 286;
+    optional uint32 mvp_filled_select_qtype = 287;
+    optional string bes_boost_cpm_delta_list = 288;
+    optional string bes_boost_cpm_ratio_list = 289;
+    optional string bes_boost_bid_delta_list = 290;
+    optional string bes_boost_bid_ratio_list = 291;
+    optional string bes_boost_price_ratio_list = 292;
+    optional string bes_boost_adcpm_ratio_list = 293;
+    optional bool is_low_bid_bsroiq_replace_asroiq = 294;
+    optional double multarget_score = 295;
+    optional uint32 unify_rank_type = 296;
+    optional string multarget_score_list = 297;
+    optional string rank_q_value_list = 298;
+    optional string rank_base_ratio_list = 299;
+    optional string rank_w_cpm_list = 300;
+    optional uint32 bes_low_roiq_bid = 301;
+    optional uint32 bes_low_bid_threshold = 302;
+    optional uint32 bes_low_bid_upper_bound = 303;
+    optional double bes_low_bid_ratio = 304;
+    optional double before_multarget_score = 305;
+    optional double bes_scene_ratio = 306;
+    optional uint32 bes_match_scene_before_bid = 307;
+    optional float bes_match_scene_bid_ratio = 308;
+    optional string new_assistq_info = 309;
+    optional bool need_apply_assistq_strategy = 310;
+    optional double suppress_ratio = 311;
+    optional double suppress_cpm = 312;
+    optional bool bes_mvp_cost_flag = 313;
+    optional double bes_mvp_bid_delta_limit_ratio = 314;
+    optional uint32 bes_mvp_bid_delta_limit = 315;
+    optional uint32 bes_mvp_fillback_bid_delta_limit = 316;
+    optional uint64 bes_near_push_cpm = 317;
+    optional bool bes_mvp_save_flag = 318;
+    optional double bes_mvp_save_ratio1 = 319;
+    optional double bes_mvp_save_ratio2 = 320;
+    optional bytes cache_trunc_info_str = 321;
+    optional uint64 boost_top_ad_cpm = 322;
+    optional float boost_top_ad_cpm_ratio = 323;
+    optional uint64 bes_boost_extra_cpm_delta = 324;
+    optional float ad_cpm_top_thr_ratio = 325;
+    optional uint32 trans_type = 326;
+    optional double reach_adjust_coe_boost = 327;
+    optional uint32 mt_comp_level = 328;
+    optional uint32 bes_effective_interaction = 329;
+    optional bytes compet_info_simu = 330;
+    optional uint32 orig_deeproiq = 331;
+    optional uint32 remain_deeproiq = 332;
+    optional bytes adx_adcpm_info = 333;
+    optional uint32 bid_delta = 334;
+    optional string one_click_lift = 335;
+    optional uint32 persuit_comp_level = 336;
+    optional float prog_support_ratio = 337;
+    optional bool is_profit_rank_first = 338;
+    optional bool is_profit_select_first = 339;
+    optional string one_click_inherit = 340;
+    optional bool allow_shows_interaction = 341;
+    optional int32 bes_effective_q_tag = 342;
+    optional string bes_effective_q_whitelist = 343;
+    optional uint32 mock_cvrq = 344;
+    optional bool is_filtered_forward = 345;
+};
+
+message BesFreqControlTag {
+    optional uint32 tag = 1;
+    optional uint32 freq_type = 2;
+};
+
+// 主message名称规则是：日志名的驼峰格式。例如：default_message（日志名） DefaultMessage（主message名字）。
+message SimulationPblog {
+
+    //----------------------------------------------------------------------------------------------------------------
+    //  以下字段用于描述系统级传输信息，用户不需要关心。默认保留。
+    //----------------------------------------------------------------------------------------------------------------
+
+    //  传输配置字段，默认需要保留
+    optional MetaData metadata                     = 25;
+    optional string   log_tag                      = 26;
+
+
+    // 统一公有字段
+    required Common common = 41;
+
+    //----------------------------------------------------------------------------------------------------------------
+    //  以上id小于128的字段为预留字段，不能添加。用户自有字段id从129开始。
+    //----------------------------------------------------------------------------------------------------------------
+    repeated uint32 src_id = 129;
+    repeated uint32 cmatch = 130;
+    optional uint64 gid = 131;
+    repeated uint32 req_num = 132;
+    repeated string ovlexp_id_list = 133;
+    optional uint32 dt_age_id = 134;
+    optional uint32 dt_gender_id = 135;
+    optional uint32 pid = 136;
+    optional uint32 cid = 137;
+    optional uint32 nettype = 138;
+    optional uint32 os_id = 139;
+    optional double pre_pv_win_ratio = 140;
+    optional uint32 truncate_num = 141;
+    optional uint32 res_num = 142;
+
+    // query级别信息加在adv前
+    repeated SimulationAdv simulation_adv = 143;
+    repeated SimulationAdv multi_simulation_adv = 144;
+    optional string func_time = 145;
+    optional string refresh_count = 146;
+    optional string refresh_state = 147;
+    optional string cuid_info = 148;
+    
+    // last_ad_ideaid_info
+    optional bytes last_ad_ideaid_info = 149;
+    optional bytes tu                  = 151;
+    optional bytes app_sid             = 152;
+    optional string cuid_whitelist_tag    = 153;
+    repeated uint64 remain_idea_list    = 154;
+    optional uap.utility.ei_transformer.mizong.Location cur_location = 155;
+    optional uint32 cache_type = 156;
+    optional string device_id = 157;
+    optional uint64 min_cpm  = 158;
+    optional int32 bes_deviceid_pv = 159;
+    optional bool bes_pv_need_strong_support = 160;
+    optional bool bes_pv_need_cpm_support = 161;
+    optional uint32 bes_pv_support_sort = 162;
+    optional string channel_id = 163;
+    optional bytes app_version = 164;
+    optional bool bes_pv_need_coldboost_support = 166;
+    repeated BesFreqControlTag bes_freq_control_tag = 167;
+    optional string looklike_crowds = 168;
+    optional double bes_under_cpm = 169;
+    optional bool bes_pv_need_under_cpm = 170;
+    optional uint32 bes_boost_pv_level = 171;
+    optional uint32 bes_pv_need_backfill_support = 172;
+    optional uint32 bes_pv_backfill_truncate_num = 173;
+    optional uint64 bes_pv_backfill_adcpm_sum = 174;
+    optional string bes_cpm_thr_list = 175;
+    optional uint32 bes_boost_black_support_type = 176;
+    optional uint32 bes_flow_adcpm_type = 177;
+    optional uint32 is_feed_async_ad = 178;
+    optional bool bes_pv_bsroiq_replace_asroiq = 179;
+    optional bool bes_adv_bsroiq_replace_asroiq = 180;
+    // predictor cache
+    optional redis.PredictorCacheRedisItem result_from_cache = 181;
+    optional redis.PredictorCacheRedisItem result_from_predictor = 182;
+    optional uint32 bes_flow_price_methon = 183;
+    optional float cpx_price_ratio = 184;
+    optional bool bes_pv_need_top_support = 185;
+    optional bool deviceid_null = 186;
+    optional uint32 comp_price = 187;
+    optional bool pv_mt_comp_whitelist = 188;
+    optional bool pv_mt_comp_blacklist = 189;
+    optional uint32 bes_adcpm_flow_type = 190;
+    optional int32 device_first_pv_interval_days = 191;
+    optional bool compet_status = 192;
+    optional uint64 compet_price = 193;
+    optional uint32 cvt_crowd = 194; // tag by appsid x device_id
+    optional string bes_shop_increase_ratios = 195;
+    optional bool compet_boost_v1 = 196;
+    optional float compet_fc_ratio = 197;
+    optional uint32 is_use_persuit_comp = 198;
+    optional uint32 trochi_index = 199;
+    optional string mobads_info_str = 200;
+    optional string comp_info_str = 201;
+    optional uint32 bes_level = 202;
+    optional string cache_lookalike_tag = 203;
+    optional string befor_minning_original_query = 204;
+    repeated uint64 iad_ex = 205;
+}
+
+
+// MetaData信息在提交pb配置后会自动补全minos所需信息
+// 用户请不要进行改动，系统会在提交后自动修改
+
+// MetaData信息请不要进行修改，保留原始状态
+message MetaData {
+    optional int32 log_module_id = 1 [default = 5813];
+    optional string log_name = 2 [default = "simulation_pblog"];
+    optional string product_name = 3 [default = "fengchao"];
+}

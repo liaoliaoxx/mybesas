@@ -1,0 +1,8 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message BesMincpmAdjustRatioDict {
+    required bytes tu = 1;
+    required float min_cpm_ratio = 2;
+    
+    option(xbuiltin.xkey) = "tu";  
+};

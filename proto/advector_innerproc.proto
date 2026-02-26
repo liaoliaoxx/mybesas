@@ -1,0 +1,9 @@
+import "xbox_option.proto";
+
+package feed.feedas.advector_inner_xbox;
+
+message AdVectorInnerProc {
+    required float ctr_innerproc = 1;
+    required float cvr_innerproc = 2;
+    option (xbox.options).generate_xbox = true;
+};

@@ -1,0 +1,17 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message PaAdrestConfig {
+    // 解析json数据方式，0:json_2_pb, 1:json, 2:raw
+    required uint32 parse_adrest_meta_type  = 1;
+    
+    required uint32 parse_mt_content_type   = 2;
+
+    required bytes product_material_xbox_table_name = 3;  
+
+    repeated uint32 vertical_video_trans_src_ids = 4;  
+
+    required bytes huitu_base_url = 5;  
+
+    option(yacl.yacl_conf_file) = true;
+};

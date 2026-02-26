@@ -1,0 +1,10 @@
+## -- coding: gbk --
+
+[besas_conf_diff]
+switches.conf -i "DYNC_rtaserver_add_bundle_tu:1"
+
+[besas_conf_nodiff]
+switches.conf -u "DYNC_rtaserver_add_bundle_tu:0"
+
+[besas_data_diff]
+

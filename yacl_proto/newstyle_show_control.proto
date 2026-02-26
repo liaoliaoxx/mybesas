@@ -1,0 +1,22 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message NewStyleDesc {
+    required uint32 newstyle_id                 = 1;
+    optional bytes  multi_rule                  = 2; // 支持叠加的新样式列表, 英文","作为分隔符, 如3,4
+};
+
+message MtDesc {
+    required uint32 mt_id                       = 1;
+    optional bytes newstyle_prioriy             = 2; // 新样式列表优先级列表, 英文","作为分隔符, 如3,4 
+    optional uint32 newstyle_truncate_num                = 3; 
+    repeated NewStyleDesc newstyle_desc         = 4;
+    optional uint32 auto_add_newstyle           = 5 [default = 0];
+    optional uint32 download_mt_enlarge           = 6 [default = 0];
+};
+
+message NewStyleShowControlConf {
+    repeated MtDesc mt_desc = 1;
+    option(yacl.ovlexp_accelerate_array_depth) = 3; 
+    option(yacl.yacl_conf_file) = true;
+};

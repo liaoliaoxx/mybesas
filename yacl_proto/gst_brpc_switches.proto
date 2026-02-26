@@ -1,0 +1,13 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message GstBrpcSwitch {
+    required bytes gst_tag = 1[(yacl.key) = true];
+    optional uint32 switch_type  = 2;
+}
+
+message GstBrpcSwitches {
+    repeated GstBrpcSwitch switches = 1;
+
+    option(yacl.yacl_conf_file) = true;
+}

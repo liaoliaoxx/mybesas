@@ -1,0 +1,17 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message AdcpmFeaSignDesc {
+    required bytes name = 1[(yacl.key) = true];
+    optional bytes fea_class = 2;
+    required int32 slot = 3;
+    required uint32 is_combined_fea = 4;
+    required uint32 is_latent_fea = 5;
+    optional bytes depend = 6;
+    optional bytes class_arg = 7;
+};
+
+message AdcpmFeaSignConf {
+    repeated AdcpmFeaSignDesc adcpm_fea_sign_desc = 1;
+    option(yacl.yacl_conf_file) = true;
+};

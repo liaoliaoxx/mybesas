@@ -1,0 +1,15 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message GetuiApplistCategoryDict{
+    optional uint64 appid = 1;
+    optional string category = 2;
+    option(xbuiltin.xkey) = "appid";
+};
+
+message GetuiApplistTradenameDict{
+    optional uint64 appid = 1;
+    optional string trade1 = 2;
+    optional string trade2 = 3;
+    option(xbuiltin.xkey) = "appid";
+};
+

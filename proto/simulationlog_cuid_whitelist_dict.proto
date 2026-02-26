@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message SimulationlogCuidWhitelistDict {
+    required string cuid = 1;
+    option (xbuiltin.xkey) = "cuid";
+};

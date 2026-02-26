@@ -1,0 +1,12 @@
+import "xbox_option.proto";
+package feed.feedas.querytointent;
+
+message QueryToIntentsItem{
+    required bytes query = 1;
+    required double weight = 2;
+};
+
+message QueryToIntents {
+    repeated QueryToIntentsItem query_item = 1;
+    option (xbox.options).generate_xbox     = true;
+};

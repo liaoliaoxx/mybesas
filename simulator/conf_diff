@@ -1,0 +1,132 @@
+#说明
+#1.实验名称使用[]标签括起来，其中的每一项INCLUDE/include表示一个独立的实验对照组，每个实验对照组会自动生成独立的配置并运行hadoop任务
+#2.每个实验会自动生成一个基准对照组，其配置与线上production配置相同，用于和实验对照组进行对比
+#3.自动生成命令：sh autogen.sh exper_name，其中exper_name是由[]括起来的本次实验名称标签
+
+<base>
+
+#线上小流量实验
+<param1>
+
+#下调query mincpm门槛，词包稍微放下，下调通投ctr门槛
+<param3>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:80000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:80000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:9000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:5000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+<param4>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.ctr_thr:1500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.cpm_thr:74600"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.exp_ctr_thr:1500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:90000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:90000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:10000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:6000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+<param5>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:100000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:100000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:11000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:7000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+<param6>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.ctr_thr:1500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.cpm_thr:74600"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.exp_ctr_thr:1500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:110000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:110000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:12000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:8000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+<param7>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:115000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:115000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:13000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:9000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+<param8>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:120000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:120000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:14000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:10000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+<param9>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:120000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:120000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:15000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:11000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+#query与package下调mincpm（幅度大->小）与通投下调mincpm(幅度小->大)
+<param10>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:80000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:80000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:15000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:11000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+<param11>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:90000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:90000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:14000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:10000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+<param12>
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].ctr_thr:1300"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].cpm_thr:100000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=1].exp_ctr_thr:1200"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].ctr_thr:4000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].cpm_thr:100000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=2].exp_ctr_thr:3500"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].ctr_thr:13000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].exp_ctr_thr:9000"
+strategy_plugin_gid_1.conf -u "gid_conf[gid=1].stra_desc[name=filter].plugin_desc[plugin_name=thr_filter].plugin_params.match_type_params[match_type=8].cpm_thr:74900"
+
+[thrd_exp]
+INCLUDE param1
+#INCLUDE param3
+INCLUDE base    

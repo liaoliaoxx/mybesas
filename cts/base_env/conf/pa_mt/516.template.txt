@@ -1,0 +1,33 @@
+{
+ "reserved": {
+  "siteid": ${siteid},
+  "sjhAppid": ${sjhAppid}
+ },
+ "app_url": "${DOWNLOAD_IOS_APP_URL}",
+ "app_name": "${DOWNLOAD_APP_NAME}",
+ "title": "${title}",
+ "apk_name": "${DOWNLOAD_APK_NAME}",
+ "user_portrait": "${userPortrait}",
+ "pictures": [
+  {
+   "image": "${imgUrl_1}"
+  },
+  {
+   "image": "${imgUrl_2}"
+  },
+  {
+   "image": "${imgUrl_3}"
+  }
+ ],
+ "brand": "${brand}",
+ "app_id": "${DOWNLOAD_APP_ID}",
+ "mt": 516,
+ "url_type": "${DOWNLOAD_URL_TYPE}",
+ "app_version": "${DOWNLOAD_APP_VERSION}",
+ "doc_id": "${DOWNLOAD_DOC_ID}",
+ "exposure_url": "${exposureUrl}",
+ "monitor_url": "${monitorUrl}",
+ "firm_name": "DFT",
+ "isSmartUrl":false,
+ "url": "${DOWNLOAD_IOS_APP_URL}"
+}

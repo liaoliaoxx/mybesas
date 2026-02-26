@@ -1,0 +1,9 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message IntentServiceTuAppsidWhiteListDict {
+    optional uint32 cmatch = 1;
+    repeated bytes tu = 2;
+    repeated bytes appsid = 3;
+    option (xbuiltin.xkey) = "cmatch";
+}

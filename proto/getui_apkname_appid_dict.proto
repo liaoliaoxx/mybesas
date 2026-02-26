@@ -1,0 +1,7 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+message GetuiApknameAppidDict{
+    optional string apkname = 1;
+    optional uint64 appid = 2;
+    option(xbuiltin.xkey) = "apkname";
+};

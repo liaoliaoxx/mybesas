@@ -1,0 +1,18 @@
+import "xbox_option.proto";
+package feed.feedas.xboxfreqcontrol;
+
+message SessionLog {
+    required uint64 ideaid = 1;
+    required uint64 time = 2;
+};
+
+message UserSession {
+    repeated SessionLog sessionlog= 1;
+    option (xbox.options).generate_xbox = true;
+};
+
+message SsgEshowItem {
+    required uint32 ssg = 1;
+    required uint64 last_eshow_time = 2;
+    required uint32 eshow_count = 3;
+};

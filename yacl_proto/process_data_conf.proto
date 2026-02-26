@@ -1,0 +1,24 @@
+import "yacl-options.proto";
+package feed.feedas;
+
+message ProcessDataConf {
+    optional uint32 INIT_ADVPOOL_SIZE = 1;
+    optional uint32 MEMPOOL_BLOCK_SIZE = 2;
+    optional uint32 MEMPOOL_ALIGN_SIZE = 3;
+    optional uint32 MEMPOOL_INIT_BLOCK = 4;
+    optional string UNIFIED_PREDICT_PHASE = 5;
+    optional string FEEDCS_PLATFORM_TAG = 6;
+    optional string FEEDBS_PLATFORM_TAG = 7;
+    optional string PAMIXER_PLATFORM_TAG = 8;
+    
+    optional string ADREST_PLATFORM_TAG = 10;
+    optional string SCVRQ_PHASE = 12;
+    optional string USERCENTER_PLATFORM_TAG = 13;
+    optional string PREDICTOR_PLATFORM_TAG = 14;
+    optional string CUSTOMERCENTER_PLATFORM_TAG = 16;
+    optional uint32 PREDICTOR_KPI_INTERVAL = 17[default=0];
+    optional string INTENT_PLATFORM_TAG = 19;
+    optional string PAT_PLATFORM_TAG = 20;
+    
+    option(yacl.yacl_conf_file) = true;
+};

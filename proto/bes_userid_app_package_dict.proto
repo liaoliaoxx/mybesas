@@ -1,0 +1,11 @@
+import "xbuiltin-options.proto";
+package feed.feedas.dict;
+
+message BesUseridAppPackageDict {
+    optional bytes app_sid = 1;
+    optional bytes tu = 2;
+    optional uint32 user_id = 3;
+    optional bytes package_name = 4;
+    option(xbuiltin.xkey) = "app_sid, tu, user_id";
+};
+
